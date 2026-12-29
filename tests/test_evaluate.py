@@ -76,6 +76,7 @@ def test_compare_end_to_end_picks_the_rule_when_readings_matter():
     r = compare(ev, "早上", date(2019, 5, 1), (date(2019, 5, 1), date(2019, 6, 30)),
                 (date(2019, 7, 1), date(2019, 8, 31)), names=["每个区一个数", "速度规则", "提升树"])
     assert r["methods"]["每个区一个数"]["mean_lead"] == 42 and r["methods"]["速度规则"]["ready"] == 1.0
+    assert r["methods"]["提升树"]["mean_lead"] < 35               # 树也学得会：比写死的 42 短
     assert r["judge"]["速度规则换掉每个区一个数"]["interval"]["diff"] == pytest.approx(20, abs=1)
     assert r["chosen"] == "速度规则"
 
