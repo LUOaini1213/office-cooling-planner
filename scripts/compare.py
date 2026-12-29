@@ -9,7 +9,7 @@ import sys
 from _path import ROOT
 from cooling import events
 from cooling.config import ADJUST, EXAM, LEARN_END, REHEARSALS
-from cooling.evaluate import compare
+from cooling.evaluate import compare, later_by_ten
 
 EVENTS = [ROOT / "results/events.csv"]
 
@@ -47,6 +47,9 @@ def rehearsal():
                                            "pass": o["judge"]["速度规则换掉每个区一个数"]["pass"]})
             if name == "7到8月":
                 out["target26"].append(compare(at26, kind, *days, target=26))
+    before = [e for e in at25 if e["day"] < EXAM[0]]
+    out["later_by_ten"] = {kind: later_by_ten(before, kind) for kind in events.KINDS}
+    print(out["later_by_ten"])
     save("rehearsal.json", out)
 
 

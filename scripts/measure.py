@@ -49,6 +49,7 @@ def august(con):
         "cold_list": cold_list(con, first, last),
         "night_units": rows(con, "09_night_units", last_night=date(2019, 8, 29)),
         "kwh_by_reading": rows(con, "10_kwh_by_reading", first_day=first, last_day=last)[0],
+        "kwh_by_area": rows(con, "15_kwh_by_area", first_day=first, last_day=last),
         "nonstop": {"area_days": nonstop[0], "share": nonstop[1]},
         "before_opening": rows(con, "11_before_opening", first_day=first, last_day=last),
         "after_lunch_stop_2019": rows(con, "12_after_lunch_stop", first_day=first)[0],

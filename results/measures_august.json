@@ -102,22 +102,22 @@
    "advice": "建议调高"
   },
   {
-   "area": "4楼4区",
+   "area": "7楼1区",
    "days": 115,
-   "days_with_reading": 95,
+   "days_with_reading": 115,
    "cold_share": 1.0,
-   "nonstop_share": 0.948,
+   "nonstop_share": 1.0,
    "usual_reading": 18.9,
    "sign_reading": true,
    "sign_nonstop": true,
    "advice": "建议调高"
   },
   {
-   "area": "7楼1区",
+   "area": "4楼4区",
    "days": 115,
-   "days_with_reading": 115,
+   "days_with_reading": 95,
    "cold_share": 1.0,
-   "nonstop_share": 1.0,
+   "nonstop_share": 0.948,
    "usual_reading": 18.9,
    "sign_reading": true,
    "sign_nonstop": true,
@@ -168,17 +168,6 @@
    "advice": "建议调高"
   },
   {
-   "area": "5楼2区",
-   "days": 115,
-   "days_with_reading": 78,
-   "cold_share": 1.0,
-   "nonstop_share": 0.93,
-   "usual_reading": 20.9,
-   "sign_reading": true,
-   "sign_nonstop": true,
-   "advice": "建议调高"
-  },
-  {
    "area": "3楼2区",
    "days": 107,
    "days_with_reading": 105,
@@ -190,12 +179,12 @@
    "advice": "建议调高"
   },
   {
-   "area": "6楼1区",
+   "area": "5楼2区",
    "days": 115,
-   "days_with_reading": 110,
-   "cold_share": 0.918,
-   "nonstop_share": 0.983,
-   "usual_reading": 21.3,
+   "days_with_reading": 78,
+   "cold_share": 1.0,
+   "nonstop_share": 0.93,
+   "usual_reading": 20.9,
    "sign_reading": true,
    "sign_nonstop": true,
    "advice": "建议调高"
@@ -217,6 +206,17 @@
    "days_with_reading": 115,
    "cold_share": 1.0,
    "nonstop_share": 0.974,
+   "usual_reading": 21.3,
+   "sign_reading": true,
+   "sign_nonstop": true,
+   "advice": "建议调高"
+  },
+  {
+   "area": "6楼1区",
+   "days": 115,
+   "days_with_reading": 110,
+   "cold_share": 0.918,
+   "nonstop_share": 0.983,
    "usual_reading": 21.3,
    "sign_reading": true,
    "sign_nonstop": true,
@@ -356,6 +356,176 @@
   "share_below_24": 0.8975,
   "share_below_22": 0.7472
  },
+ "kwh_by_area": [
+  {
+   "area": "1楼2区",
+   "kwh": 162308.0,
+   "building_kwh": 626358.0,
+   "share": 0.2591,
+   "night_kwh": 56466.0
+  },
+  {
+   "area": "2楼2区",
+   "kwh": 51335.0,
+   "building_kwh": 626358.0,
+   "share": 0.082,
+   "night_kwh": 6239.0
+  },
+  {
+   "area": "7楼1区",
+   "kwh": 40658.0,
+   "building_kwh": 626358.0,
+   "share": 0.0649,
+   "night_kwh": 277.0
+  },
+  {
+   "area": "2楼1区",
+   "kwh": 40638.0,
+   "building_kwh": 626358.0,
+   "share": 0.0649,
+   "night_kwh": 71.0
+  },
+  {
+   "area": "7楼2区",
+   "kwh": 29324.0,
+   "building_kwh": 626358.0,
+   "share": 0.0468,
+   "night_kwh": 185.0
+  },
+  {
+   "area": "7楼4区",
+   "kwh": 27224.0,
+   "building_kwh": 626358.0,
+   "share": 0.0435,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "5楼1区",
+   "kwh": 24053.0,
+   "building_kwh": 626358.0,
+   "share": 0.0384,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "4楼1区",
+   "kwh": 23355.0,
+   "building_kwh": 626358.0,
+   "share": 0.0373,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "4楼4区",
+   "kwh": 21090.0,
+   "building_kwh": 626358.0,
+   "share": 0.0337,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "3楼1区",
+   "kwh": 20509.0,
+   "building_kwh": 626358.0,
+   "share": 0.0327,
+   "night_kwh": 11.0
+  },
+  {
+   "area": "6楼1区",
+   "kwh": 18253.0,
+   "building_kwh": 626358.0,
+   "share": 0.0291,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "5楼4区",
+   "kwh": 18011.0,
+   "building_kwh": 626358.0,
+   "share": 0.0288,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "6楼4区",
+   "kwh": 17753.0,
+   "building_kwh": 626358.0,
+   "share": 0.0283,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "3楼4区",
+   "kwh": 16999.0,
+   "building_kwh": 626358.0,
+   "share": 0.0271,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "6楼2区",
+   "kwh": 16285.0,
+   "building_kwh": 626358.0,
+   "share": 0.026,
+   "night_kwh": 19.0
+  },
+  {
+   "area": "5楼2区",
+   "kwh": 16191.0,
+   "building_kwh": 626358.0,
+   "share": 0.0258,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "3楼2区",
+   "kwh": 15739.0,
+   "building_kwh": 626358.0,
+   "share": 0.0251,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "4楼2区",
+   "kwh": 14647.0,
+   "building_kwh": 626358.0,
+   "share": 0.0234,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "7楼5区",
+   "kwh": 11463.0,
+   "building_kwh": 626358.0,
+   "share": 0.0183,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "2楼4区",
+   "kwh": 10031.0,
+   "building_kwh": 626358.0,
+   "share": 0.016,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "4楼5区",
+   "kwh": 8208.0,
+   "building_kwh": 626358.0,
+   "share": 0.0131,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "5楼5区",
+   "kwh": 7966.0,
+   "building_kwh": 626358.0,
+   "share": 0.0127,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "3楼5区",
+   "kwh": 7684.0,
+   "building_kwh": 626358.0,
+   "share": 0.0123,
+   "night_kwh": 0.0
+  },
+  {
+   "area": "6楼5区",
+   "kwh": 6636.0,
+   "building_kwh": 626358.0,
+   "share": 0.0106,
+   "night_kwh": 0.0
+  }
+ ],
  "nonstop": {
   "area_days": 2617,
   "share": 0.781

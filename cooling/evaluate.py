@@ -63,6 +63,19 @@ def verdict(new, interval):
     return {"checks": checks, "pass": all(checks.values())}
 
 
+def later_by_ten(events, kind):
+    """晚开 10 分钟，会不会热得多、降得慢？用关着的时候读数升多快来估。返回升几度、因此多用几分钟。"""
+    rises, paces = [], []
+    for e in events:
+        if e["kind"] == kind and e["pace"] is not None:
+            waited = 15 if kind == "午休" else (e["start_ts"].hour * 60 + e["start_ts"].minute) - 390
+            if waited >= 10:
+                rises.append((e["temp_start"] - e["temp_known"]) / waited * 10)
+                paces.append(e["pace"])
+    rise, pace = float(np.median(rises)), float(np.median(paces))
+    return {"starts": len(rises), "rise": round(rise, 2), "pace": round(pace, 1), "extra_minutes": round(rise * pace, 1)}
+
+
 def choose(judge):
     """过了线才换。一级一级来：先看规则能不能换掉固定的数，再看树能不能换掉规则。"""
     if not judge["速度规则换掉每个区一个数"]["pass"]:

@@ -4484,5 +4484,19 @@
    },
    "chosen": "速度规则"
   }
- ]
+ ],
+ "later_by_ten": {
+  "早上": {
+   "starts": 3028,
+   "rise": 0.07,
+   "pace": 8.9,
+   "extra_minutes": 0.6
+  },
+  "午休": {
+   "starts": 2349,
+   "rise": 0.23,
+   "pace": 8.7,
+   "extra_minutes": 2.0
+  }
+ }
 }
