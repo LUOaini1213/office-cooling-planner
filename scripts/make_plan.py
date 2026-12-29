@@ -39,7 +39,7 @@ def one_day(con, all_events, day):
         bad = area in BAD_SENSOR
         row = {"area": area, "advice": "温度计不可信，不判" if bad else c["advice"],
                "reading": None if bad or c["usual_reading"] is None else c["usual_reading"],
-               "nonstop_share": c["nonstop_share"], "days": c["days"], "plan": plan}
+               "cold": bool(c["sign_reading"]) and not bad, "nonstop_share": c["nonstop_share"], "days": c["days"], "plan": plan}
         if plan is None:
             row["no_plan"] = ("温度计不可信，照现在的时间开" if bad else "这个区没有温度计" if area == "1楼2区"
                               else "这天早上没有可用的读数，照现在的时间开")

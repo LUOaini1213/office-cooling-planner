@@ -25,22 +25,25 @@ def next_setpoint(now, direction):
     return new, f"还高于 {HIGH} 度，明天再调" if new > HIGH else "改一次，先看一天"
 
 
-def decide(cold_advice, comments):
-    """一个区一天只出一个意见。comments 是读懂了的留言：[{"direction":…, "needs_engineer":…}]。
+def decide(cold_advice, reads_cold, comments):
+    """一个区一天只出一个意见。拿不准的一律不改，交给工程师。
 
-    返回 {"direction", "to_engineer", "why"}。拿不准的一律不改，交给工程师。
+    cold_advice 是太冷名单上写的，reads_cold 是平时读数是不是偏低，
+    comments 是读懂了的留言：[{"direction":…, "needs_engineer":…}]。返回 {"direction", "to_engineer", "why"}。
     """
+    def engineer(why):
+        return {"direction": NONE, "to_engineer": True, "why": why}
     wants = {c["direction"] for c in comments} - {NONE}
     if any(c.get("needs_engineer") for c in comments):
-        return {"direction": NONE, "to_engineer": True, "why": "有留言自相矛盾，或者说的是设备坏了"}
+        return engineer("有留言自相矛盾，或者说的是设备有毛病")
     if len(wants) == 2:
-        return {"direction": NONE, "to_engineer": True, "why": "有人说冷，有人说热"}
-    data = WARMER if cold_advice == RAISE else NONE
-    if wants == {COOLER} and data == WARMER:
-        return {"direction": NONE, "to_engineer": True, "why": "读数偏冷，可是有人说热"}
-    if wants:
-        both = "，和数据一致" if data != NONE else ""
-        return {"direction": wants.pop(), "to_engineer": False, "why": "有人留言" + both}
-    if data == WARMER:
-        return {"direction": WARMER, "to_engineer": False, "why": "读数偏冷，大压缩机几乎不停"}
+        return engineer("有人说冷，有人说热")
+    if wants == {COOLER}:
+        if reads_cold:
+            return engineer("平时读数偏低，可是有人说热")
+        return {"direction": COOLER, "to_engineer": False, "why": "有人说热"}
+    if wants == {WARMER}:
+        return {"direction": WARMER, "to_engineer": False, "why": "有人说冷" + ("，平时读数也偏低" if reads_cold else "")}
+    if cold_advice == RAISE:
+        return {"direction": WARMER, "to_engineer": False, "why": "读数偏低，大压缩机几乎不停"}
     return {"direction": NONE, "to_engineer": False, "why": ""}

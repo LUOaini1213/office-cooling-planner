@@ -66,7 +66,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 <p id="summary"></p>
 
 <h2>各层各区</h2>
-<p class="key"><span><i class="raise"></i>建议调高：读数偏冷，大压缩机也几乎不停</span><span><i></i>先去看一眼，或者没法判</span></p>
+<p class="key"><span><i class="raise"></i>建议调高：读数偏低，大压缩机也几乎不停</span><span><i></i>先去看一眼，或者没法判</span></p>
 <div class="floors" id="floors"></div>
 <div class="panel chart" id="detail"></div>
 
@@ -124,7 +124,7 @@ function keep(a, change) {
 // 这个区今天的留言和名单合起来听谁的。表是 Python 算好的，网页只查表
 function decision(a) {
   const mine = said.map(i => D.comments.examples[i].read).filter(r => r.area === a.area);
-  const key = [a.advice === "建议调高" ? 1 : 0, +mine.some(r => r.direction === "warmer"), +mine.some(r => r.direction === "cooler"), +mine.some(r => r.needs_engineer)].join("");
+  const key = [+(a.advice === "建议调高"), +a.cold, +mine.some(r => r.direction === "warmer"), +mine.some(r => r.direction === "cooler"), +mine.some(r => r.needs_engineer)].join("");
   return { ...D.decide[key], comments: mine.length };
 }
 
@@ -217,7 +217,7 @@ function fillList() {
     const d = decision(a), n = note(a), why = el("div", { class: "why" });
     if (a.plan) why.append(el("p", {}, a.plan[version].why)); else why.append(el("p", {}, a.no_plan + "。"));
     const tag = d.to_engineer ? ["ask", "交给工程师"] : d.direction === "none" ? (a.advice === "先去看一眼" ? ["look", "先去看一眼"] : a.advice === "建议调高" || a.advice === "不动" ? ["look", a.advice] : ["look", "没法判"]) : ["raise", d.direction === "warmer" ? "建议调高 1 度" : "建议调低 1 度"];
-    const reason = d.why || (a.advice === "先去看一眼" ? "读数一样偏冷，不过压缩机会停，说明已经到了设定的温度。去看一眼设的是几度" : a.advice);
+    const reason = d.why || (a.advice === "先去看一眼" ? "读数一样偏低，不过压缩机会停，说明已经到了设定的温度。去看一眼设的是几度" : a.advice);
     why.append(el("p", {}, el("span", { class: "tag " + tag[0] }, tag[1]), reason + "。"));
     if (d.direction !== "none") why.append(setLine(a, d));
     const state = el("div", { class: "state" }, n.state || "还没确认");
@@ -242,7 +242,7 @@ function fillSay() {
     if (!on) return;
     const a = day.areas.find(y => y.area === r.area), d = a ? decision(a) : null;
     list.append(el("div", { class: "panel" }, el("p", {}, `读成：${r.area || "没说哪个区"}，${{ warmer: "想暖一点", cooler: "想凉一点", none: "不用改温度" }[r.direction]}${r.strength ? "，" + { mild: "语气一般", strong: "语气重" }[r.strength] : ""}${r.needs_engineer ? "，要交给工程师" : ""}。`),
-      el("p", {}, d ? `单子上${a.area}现在是：${d.to_engineer ? "交给工程师" : { warmer: "建议调高 1 度", cooler: "建议调低 1 度", none: "不改温度" }[d.direction]}${d.why ? "，因为" + d.why : ""}。` : "没说是哪个区，或者那个区没有空调，单子不变，要回头问一句。")));
+      el("p", {}, r.direction === "none" && !r.needs_engineer ? "和冷热无关，单子不变。" : d ? `单子上${a.area}现在是：${d.to_engineer ? "交给工程师" : { warmer: "建议调高 1 度", cooler: "建议调低 1 度", none: "不改温度" }[d.direction]}${d.why ? "，因为" + d.why : ""}。` : "没说清是哪个区，单子不变，先回头问一句是哪里。")));
   });
   box.append(list);
 }

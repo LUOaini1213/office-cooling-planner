@@ -1,9 +1,10 @@
 """把 results/ 里的数写进网页和说明。数只从这里进去，正文里不手写。"""
+import itertools
 import json
 import re
 from pathlib import Path
 
-from .comments import SCORE_HEAD, score_rows
+from .comments import SCORE_HEAD, keyword_read, score_rows
 from .limits import COOLER, NONE, RAISE, WARMER, decide, next_setpoint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,10 +57,10 @@ def judged(r):
 
 
 def tables():
-    return {"decide": {f"{int(raise_)}{int(w)}{int(c)}{int(e)}": decide(
-                RAISE if raise_ else "", [{"direction": WARMER}] * w + [{"direction": COOLER}] * c
-                + [{"direction": NONE, "needs_engineer": True}] * e)
-                for raise_ in (0, 1) for w in (0, 1) for c in (0, 1) for e in (0, 1)},
+    bits = [(0, 1)] * 5                                          # 建议调高、读数偏低、有人说冷、有人说热、要交给工程师
+    return {"decide": {"".join(map(str, k)): decide(
+                RAISE if k[0] else "", bool(k[1]), [{"direction": WARMER}] * k[2] + [{"direction": COOLER}] * k[3]
+                + [{"direction": NONE, "needs_engineer": True}] * k[4]) for k in itertools.product(*bits)},
             "setpoint": {d: {f"{x / 2:g}": next_setpoint(x / 2, d) for x in range(32, 61)} for d in (WARMER, COOLER)}}
 
 
@@ -79,9 +80,22 @@ def page_methods():
     return out
 
 
+EXAMPLES = ["dev001", "dev025", "dev028", "dev033", "dev002", "dev045", "dev061", "dev059"]
+
+
+def examples():
+    """网页上的几条例子，和现在用的那种读法读出来的结果。模型过了线才换成模型的。"""
+    with open(ROOT / "data_comments/dev.jsonl", encoding="utf-8") as f:
+        text = {r["id"]: r["text"] for r in map(json.loads, f)}
+    exam, dev = load("comments_exam.json"), load("comments_dev.json")
+    by_model = bool(exam and exam["verdict"]["pass"] and dev)
+    said = {r["id"]: r["model_said"] for r in dev["rows"]} if by_model else {i: keyword_read(text[i]) for i in EXAMPLES}
+    return {"intro": "下面是练手用的留言，AI 助手写的，不是真有人说的。现在由" + ("本机小模型" if by_model else "关键词规则") + "来读，读完由写死的规则决定单子变不变。",
+            "examples": [{"text": text[i], "read": said[i]} for i in EXAMPLES]}
+
+
 def page():
-    comments = load("comment_examples.json")
-    data = {"days": load("page_data.json"), "methods": page_methods(), "comments": comments, **tables()}
+    data = {"days": load("page_data.json"), "methods": page_methods(), "comments": examples(), **tables()}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (ROOT / "templates/page.html").read_text(encoding="utf-8").replace("/*DATA*/", text)
 

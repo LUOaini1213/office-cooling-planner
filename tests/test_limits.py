@@ -31,16 +31,18 @@ def said(*directions, engineer=False):
     return [{"direction": d, "needs_engineer": engineer} for d in directions]
 
 
-@pytest.mark.parametrize("advice, comments, direction, engineer", [
-    ("建议调高", [], WARMER, False),
-    ("先去看一眼", [], NONE, False),
-    ("建议调高", said(WARMER), WARMER, False),
-    ("先去看一眼", said(COOLER, COOLER), COOLER, False),
-    ("先去看一眼", said(WARMER, COOLER), NONE, True),             # 有人冷有人热
-    ("建议调高", said(COOLER), NONE, True),                       # 读数偏冷，可是有人说热
-    ("先去看一眼", said(NONE), NONE, False),                      # 和温度无关
-    ("建议调高", said(NONE), WARMER, False),
-    ("建议调高", said(WARMER, engineer=True), NONE, True)])
-def test_decide(advice, comments, direction, engineer):
-    got = decide(advice, comments)
+@pytest.mark.parametrize("advice, reads_cold, comments, direction, engineer", [
+    ("建议调高", True, [], WARMER, False),
+    ("先去看一眼", True, [], NONE, False),
+    ("建议调高", True, said(WARMER), WARMER, False),
+    ("先去看一眼", True, said(WARMER), WARMER, False),
+    ("不动", False, said(COOLER, COOLER), COOLER, False),
+    ("先去看一眼", True, said(COOLER), NONE, True),               # 读数偏低，可是有人说热
+    ("建议调高", True, said(COOLER), NONE, True),
+    ("不动", False, said(WARMER, COOLER), NONE, True),            # 有人冷有人热
+    ("先去看一眼", True, said(NONE), NONE, False),                # 和温度无关
+    ("建议调高", True, said(NONE), WARMER, False),
+    ("建议调高", True, said(WARMER, engineer=True), NONE, True)])
+def test_decide(advice, reads_cold, comments, direction, engineer):
+    got = decide(advice, reads_cold, comments)
     assert (got["direction"], got["to_engineer"]) == (direction, engineer)

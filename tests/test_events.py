@@ -62,6 +62,20 @@ def test_gap_in_the_data_is_not_a_stop(con):
     assert len(find(con, "早上")) == 29                          # 前面断过数，不知道几点开的
 
 
+def test_gap_in_the_night_means_we_do_not_know_how_long_it_was_off(con):
+    con.execute("""DELETE FROM unit_minute WHERE area = '3楼1区'
+                   AND ts BETWEEN TIMESTAMP '2019-06-04 05:00' AND TIMESTAMP '2019-06-04 06:00'""")
+    events.prepare(con)
+    assert len(find(con, "早上")) == 29                          # 断数以后只看得到关了 106 分钟
+
+
+def test_short_pause_in_the_morning_is_not_a_second_start(con):
+    con.execute("""UPDATE unit_minute SET kw = 0 WHERE area = '3楼1区' AND unit = 'AC4'
+                   AND ts BETWEEN TIMESTAMP '2019-06-04 08:30' AND TIMESTAMP '2019-06-04 09:29'""")      # 停 1 小时
+    events.prepare(con)
+    assert len(find(con, "早上")) == 30
+
+
 def test_never_cooled_is_999(con):
     con.execute("UPDATE area_minute SET temp = 27 WHERE area = '3楼1区' AND ts::DATE = DATE '2019-06-05'")
     events.prepare(con)

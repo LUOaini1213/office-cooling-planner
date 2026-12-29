@@ -82,9 +82,9 @@ def test_page_works_offline_and_uses_python_tables():
     text, data = page_data()
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?:', text)
     tables = json.loads(json.dumps(render.tables()))
-    assert data["decide"] == tables["decide"] and len(data["decide"]) == 16
+    assert data["decide"] == tables["decide"] and len(data["decide"]) == 32
     assert data["setpoint"] == tables["setpoint"] and data["setpoint"]["warmer"]["20"][0] == 21
-    assert data["decide"]["1010"]["to_engineer"] and data["decide"]["1000"]["direction"] == "warmer"
+    assert data["decide"]["11010"]["to_engineer"] and data["decide"]["11000"]["direction"] == "warmer"
 
 
 def test_page_never_shows_exam_days_or_the_bad_sensor():
@@ -93,7 +93,8 @@ def test_page_never_shows_exam_days_or_the_bad_sensor():
     for d in data["days"]:
         assert d["day"] < "2019-09-01" and len(d["areas"]) == 24
         bad = next(a for a in d["areas"] if a["area"] == "5楼1区")
-        assert bad["reading"] is None and bad["plan"] is None
+        assert bad["reading"] is None and bad["plan"] is None and not bad["cold"]
+        assert sum(a["cold"] for a in d["areas"]) == 22
         for a in d["areas"]:
             if a["plan"]:
                 lead = a["plan"]["morning"]["lead"]
