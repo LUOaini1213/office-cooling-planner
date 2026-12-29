@@ -1,0 +1,673 @@
+{
+ "tests": 156,
+ "total": 74,
+ "caught": 74,
+ "mutants": [
+  {
+   "key": [
+    "cooling/load.py",
+    "WHERE ts IS NOT NULL AND kw IS NOT NULL",
+    "WHERE ts IS NOT NULL"
+   ],
+   "caught": true,
+   "by": "load"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "count(ts), count(*) - count(ts)",
+    "count(ts), 0"
+   ],
+   "caught": true,
+   "by": "load"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "coalesce({p}, 0)",
+    "{p}"
+   ],
+   "caught": true,
+   "by": "load"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "if con.execute(\"SELECT 1 FROM load_log WHERE file = ?\", [path.name]).fetchone():",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "load"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "raise ValueError(f\"{path} 有不认识的列：{name}\")",
+    "continue"
+   ],
+   "caught": true,
+   "by": "load"
+  },
+  {
+   "key": [
+    "sql/01_main_unit.sql",
+    "ORDER BY kwh DESC) = 1",
+    "ORDER BY kwh) = 1"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/01_main_unit.sql",
+    "high_kw / 4",
+    "high_kw / 40"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/02_run.sql",
+    "AND ts = lag(ts) OVER w + INTERVAL 1 MINUTE",
+    ""
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/03_morning_start.sql",
+    "off_minutes >= 180",
+    "off_minutes >= 20"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/03_morning_start.sql",
+    "isodow(first_ts) <= 5",
+    "isodow(first_ts) <= 4"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/04_lunch_restart.sql",
+    "off_minutes BETWEEN 20 AND 150",
+    "off_minutes BETWEEN 10 AND 150"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "k >= 0 AND temp <= 25",
+    "k >= 0 AND temp < 25"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "k >= 0 AND temp <= 25), 999",
+    "k >= 0 AND temp <= 25), 60"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "median(temp) FILTER (j BETWEEN -4 AND 0)",
+    "median(temp) FILTER (k BETWEEN -4 AND 0)"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    "w AS (PARTITION BY kind, area ORDER BY start_ts ROWS BETWEEN $recent PRECEDING AND 1 PRECEDING)",
+    "w AS (PARTITION BY kind, area ORDER BY start_ts ROWS BETWEEN $recent PRECEDING AND CURRENT ROW)"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    "need <= 60 AND temp_known > $target AS ok",
+    "temp_known > $target AS ok"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    ">= 5 THEN",
+    ">= 1 THEN"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "if kind == \"午休\" and not exam and last_day >= EXAM[0]:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "e[\"comp_after\"] > MAX_COMP_AFTER",
+    "e[\"comp_after\"] > 60"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "e[\"temp_start\"] is None or",
+    ""
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "WHERE dropped IS NULL",
+    ""
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "start_ts - INTERVAL 15 MINUTE",
+    "start_ts - INTERVAL 1 MINUTE"
+   ],
+   "caught": true,
+   "by": "events"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "return max(0.0, reading - target) * pace",
+    "return (reading - target) * pace"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "short[max(0, math.ceil(share * len(short) - 1e-9) - 1)]",
+    "short[max(0, math.floor(share * len(short)) - 2)]"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "usable = [e for e in adjust if cooled(e)]",
+    "usable = list(adjust)"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "usable = [e for e in adjust if cooled(e)]",
+    "usable = [e for e in test if cooled(e)]"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "margins.get(e[\"area\"], everyone) + spare",
+    "everyone + spare"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "margins.get(e[\"area\"], everyone) + spare",
+    "margins.get(e[\"area\"], everyone)"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "min(MAX_LEAD, max(0, g +",
+    "min(999, max(0, g +"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "fallback, target, \"usual_known\"",
+    "fallback, target, \"temp_known\""
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "model.fit(tree_inputs(learn, areas, fallback, target), [min(e[\"need\"], MAX_LEAD) for e in learn])",
+    "model.fit(tree_inputs(learn, areas, fallback, target), [0 for e in learn])"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "e[\"need\"] <= x for e, x in ok",
+    "e[\"need\"] < x for e, x in ok"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "ok = [(e, x) for e, x in zip(test, lead) if cooled(e)]\n    by_area",
+    "ok = list(zip(test, lead))\n    by_area"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "if v[\"n\"] >= MIN_AREA_COUNT",
+    "if v[\"n\"] >= 1"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "e[\"day\"] < learn_end",
+    "e[\"day\"] <= learn_end"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "total[e[\"day\"]] += a - b",
+    "total[id(e)] += a - b"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "\"区间不含 0\": interval[\"low\"] > 0",
+    "\"区间不含 0\": True"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "new[\"worst_area\"] >= PASS_AREA",
+    "new[\"ready\"] >= PASS_AREA"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "interval[\"diff\"] >= PASS_MINUTES",
+    "interval[\"diff\"] > 0"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "if not judge[\"速度规则换掉每个区一个数\"][\"pass\"]:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "evaluate"
+  },
+  {
+   "key": [
+    "sql/07_area_day.sql",
+    "u.kw < m.comp_kw",
+    "u.kw < m.off_kw"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/07_area_day.sql",
+    "TIME '13:30' AND TIME '16:29'",
+    "TIME '12:30' AND TIME '16:29'"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/08_cold_list.sql",
+    "below_24 >= 0.8 * readings",
+    "below_24 > 0.8 * readings"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/08_cold_list.sql",
+    "paused_minutes <= 0.05 * on_minutes",
+    "paused_minutes <= 0.10 * on_minutes"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/08_cold_list.sql",
+    "WHEN cold_share >= 0.8 AND nonstop_share >= 2.0 / 3 THEN '建议调高'",
+    "WHEN cold_share >= 0.8 OR nonstop_share >= 2.0 / 3 THEN '建议调高'"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/08_cold_list.sql",
+    "days_with_reading < 20",
+    "days_with_reading < 1"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "scripts/measure.py",
+    "if r[\"area\"] in BAD_SENSOR:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "scripts/measure.py",
+    "\"pass\": len(a & b) >= 0.8 * len(a)",
+    "\"pass\": True"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/09_night_units.sql",
+    "(ts - INTERVAL 5 HOUR)::DATE",
+    "ts::DATE"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/09_night_units.sql",
+    "FILTER (on_minutes >= 60) >= 3",
+    "FILTER (on_minutes >= 60) >= 2"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/10_kwh_by_reading.sql",
+    "AND area <> '5楼1区'",
+    ""
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "sql/13_weekly_kwh.sql",
+    "HAVING count(*) >= 3",
+    "HAVING count(*) >= 1"
+   ],
+   "caught": true,
+   "by": "measures"
+  },
+  {
+   "key": [
+    "cooling/limits.py",
+    "min(HIGH, now + STEP)",
+    "now + STEP"
+   ],
+   "caught": true,
+   "by": "limits"
+  },
+  {
+   "key": [
+    "cooling/limits.py",
+    "if now <= LOW:",
+    "if now < LOW - 5:"
+   ],
+   "caught": true,
+   "by": "limits"
+  },
+  {
+   "key": [
+    "cooling/limits.py",
+    "STEP = 1 ",
+    "STEP = 2 "
+   ],
+   "caught": true,
+   "by": "limits"
+  },
+  {
+   "key": [
+    "cooling/limits.py",
+    "if len(wants) == 2:",
+    "if len(wants) == 3:"
+   ],
+   "caught": true,
+   "by": "limits"
+  },
+  {
+   "key": [
+    "cooling/limits.py",
+    "if reads_cold:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "limits"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "or area != find_area(text):",
+    "or False:"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "or answer.get(\"feeling\") not in FEELING:",
+    "or False:"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "answer[\"feeling\"] == \"又冷又热\" or",
+    ""
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "{\"冷\": WARMER, \"热\": COOLER,",
+    "{\"冷\": COOLER, \"热\": WARMER,"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "scripts/read_comments.py",
+    "if r[\"prompt\"] == mark",
+    ""
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "if hot and cold:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "re.sub(DECOYS, \" \", text)",
+    "text"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "needless = [i for i in wrong if golds[i][\"direction\"] == NONE]",
+    "needless = []"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "model[\"wrong_or_missed\"] <= 0.5 * rules[\"wrong_or_missed\"]",
+    "model[\"wrong_or_missed\"] <= rules[\"wrong_or_missed\"]"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "model[\"needless\"] <= 2",
+    "model[\"needless\"] <= 30"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/trial.py",
+    "critical * math.sqrt(2 * pooled / per_group)",
+    "math.sqrt(2 * pooled / per_group)"
+   ],
+   "caught": true,
+   "by": "trial"
+  },
+  {
+   "key": [
+    "cooling/trial.py",
+    "second += math.log(1 - drop)",
+    "second -= 0"
+   ],
+   "caught": true,
+   "by": "trial"
+  },
+  {
+   "key": [
+    "cooling/plan.py",
+    "guess + margin + SPARE))",
+    "guess + margin))"
+   ],
+   "caught": true,
+   "by": "plan"
+  },
+  {
+   "key": [
+    "scripts/final_exam.py",
+    "if not ignore_result and (RESULTS / \"exam.json\").exists():",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "plan"
+  },
+  {
+   "key": [
+    "scripts/final_exam.py",
+    "if git(\"diff\", \"--quiet\", TAG, \"--\", \"sql\", \"cooling\", \"scripts\").returncode:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "plan"
+  },
+  {
+   "key": [
+    "cooling/render.py",
+    "\"没过线：没做到“\"",
+    "\"过线“\""
+   ],
+   "caught": true,
+   "by": "docs"
+  },
+  {
+   "key": [
+    "cooling/render.py",
+    "return f\"{100 * x:.{digits}f}%\"",
+    "return f\"{100 * x + 1:.{digits}f}%\""
+   ],
+   "caught": true,
+   "by": "docs"
+  }
+ ]
+}
