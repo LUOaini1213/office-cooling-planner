@@ -6,16 +6,15 @@
    "n": 40,
    "asked": 30,
    "not_asked": 10,
-   "wrong_direction": 2,
+   "wrong_direction": 1,
    "wrong_or_missed": 0,
-   "needless": 2,
+   "needless": 1,
    "opposite": 0,
    "area_right": 40,
    "strength_right": 27,
    "strength_of": 30,
    "engineer_right": 38,
    "wrong_ids": [
-    37,
     39
    ]
   },
@@ -28,7 +27,7 @@
    "needless": 1,
    "opposite": 1,
    "area_right": 40,
-   "strength_right": 24,
+   "strength_right": 23,
    "strength_of": 29,
    "engineer_right": 39,
    "wrong_ids": [
@@ -62,7 +61,7 @@
     "needless": 0,
     "opposite": 0,
     "area_right": 16,
-    "strength_right": 13,
+    "strength_right": 12,
     "strength_of": 16,
     "engineer_right": 15,
     "wrong_ids": []
@@ -135,16 +134,15 @@
     "n": 2,
     "asked": 0,
     "not_asked": 2,
-    "wrong_direction": 2,
+    "wrong_direction": 1,
     "wrong_or_missed": 0,
-    "needless": 2,
+    "needless": 1,
     "opposite": 0,
     "area_right": 2,
     "strength_right": 0,
     "strength_of": 0,
     "engineer_right": 2,
     "wrong_ids": [
-     0,
      1
     ]
    },
@@ -465,7 +463,7 @@
    "model_said": {
     "area": null,
     "direction": "cooler",
-    "strength": "strong",
+    "strength": "mild",
     "needs_engineer": false
    }
   },
@@ -962,8 +960,8 @@
    "needs_engineer": false,
    "rules": {
     "area": "3楼1区",
-    "direction": "cooler",
-    "strength": "strong",
+    "direction": "none",
+    "strength": null,
     "needs_engineer": false
    },
    "model_said": {
