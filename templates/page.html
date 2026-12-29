@@ -59,7 +59,6 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 
 <div class="bar">
  <div><label for="day">哪一天</label><select id="day"></select></div>
- <div><label>什么时候看的</label><button id="evening" aria-pressed="false">头天傍晚</button> <button id="morning" aria-pressed="true">早上 6 点半</button></div>
  <div><label for="ready">几点前要凉到 25 度（假设，可以改）</label><input id="ready" type="time" value="08:30"></div>
  <div><button id="export">导出确认过的单子</button></div>
 </div>
@@ -71,7 +70,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 <div class="panel chart" id="detail"></div>
 
 <h2>这一天的单子</h2>
-<p class="small">提前几分钟，是从你填的钟点往前数。改过的、确认过的只记在这台电脑的浏览器里。</p>
+<p class="small">提前几分钟，是从你填的钟点往前数。用的是每个区写死的数，头天就能定；按 6 点半读数算的数写在下面当参考，因为它在考题里没过事先定的线。改过的、确认过的只记在这台电脑的浏览器里。</p>
 <div class="panel" id="list"></div>
 
 <h2>夜里还在转的机器</h2>
@@ -93,7 +92,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 const D = JSON.parse(document.getElementById("data").textContent);
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-let day = D.days[D.days.length - 1], version = "morning", picked = null, said = [];
+let day = D.days[D.days.length - 1], picked = null, said = [];
 let notes = {};
 try { notes = JSON.parse(localStorage.getItem("cooling-notes") || "{}"); } catch (e) { notes = {}; }
 
@@ -113,7 +112,7 @@ function svg(tag, attrs, text) {
 const minutes = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const clock = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 const dayName = d => { const [y, m, x] = d.split("-").map(Number); return `${m} 月 ${x} 日，周${"日一二三四五六"[new Date(y, m - 1, x).getDay()]}`; };
-const lead = a => a.plan ? a.plan[version].lead : null;
+const lead = a => a.plan ? a.plan.fixed.lead : null;
 const startAt = a => lead(a) === null ? null : clock(Math.max(0, minutes($("ready").value || "08:30") - lead(a)));
 const noteKey = a => day.day + a.area;
 const note = a => notes[noteKey(a)] || {};
@@ -189,7 +188,7 @@ function fillDetail() {
   const c = day.curves[a.area], badSensor = a.advice.startsWith("温度计不可信");
   box.append(el("b", {}, `${a.area}，${dayName(day.before)}`));
   box.append(el("p", {}, a.reading === null ? a.advice + "。" : `上班时间读数一般在 ${a.reading.toFixed(1)} 度；${a.days} 个工作日里，大压缩机几乎没停的占 ${Math.round(a.nonstop_share * 100)}%。`));
-  if (a.plan) box.append(el("p", {}, `${dayName(day.day)}那天实际 ${a.plan.started} 开的，` + (a.plan.needed === null ? "60 分钟没降到 25 度。" : `用了 ${a.plan.needed} 分钟降到 25 度。`) + `单子上写的是提前 ${lead(a)} 分钟。`));
+  if (a.plan && a.plan.started) box.append(el("p", {}, `${dayName(day.day)}那天实际 ${a.plan.started} 开的，` + (a.plan.needed === null ? "60 分钟没降到 25 度。" : `用了 ${a.plan.needed} 分钟降到 25 度。`) + `单子上写的是提前 ${lead(a)} 分钟。`));
   const charts = [];
   if (!badSensor && c.temp.some(v => v !== null)) {
     const t = c.temp.filter(v => v !== null);
@@ -215,10 +214,11 @@ function fillList() {
   const box = $("list"); box.replaceChildren();
   for (const a of day.areas) {
     const d = decision(a), n = note(a), why = el("div", { class: "why" });
-    if (a.plan) why.append(el("p", {}, a.plan[version].why)); else why.append(el("p", {}, a.no_plan + "。"));
+    if (a.plan && a.plan.reading) why.append(el("p", { class: "small" }, `只作参考：${a.plan.reading.why}合起来 ${a.plan.reading.lead} 分钟。`));
+    if (a.plan) why.prepend(el("p", {}, a.plan.fixed.why)); else why.append(el("p", {}, a.no_plan + "。"));
     const tag = d.to_engineer ? ["ask", "交给工程师"] : d.direction === "none" ? (a.advice === "先去看一眼" ? ["look", "先去看一眼"] : a.advice === "建议调高" || a.advice === "不动" ? ["look", a.advice] : ["look", "没法判"]) : ["raise", d.direction === "warmer" ? "建议调高 1 度" : "建议调低 1 度"];
     const reason = d.why || (a.advice === "先去看一眼" ? "读数一样偏低，不过压缩机会停，说明已经到了设定的温度。去看一眼设的是几度" : a.advice);
-    why.append(el("p", {}, el("span", { class: "tag " + tag[0] }, tag[1]), reason + "。"));
+    why.append(el("p", {}, el("span", { class: "tag " + tag[0] }, tag[1]), reason + "。" + (a.ask ? a.ask + "。" : "")));
     if (d.direction !== "none") why.append(setLine(a, d));
     const state = el("div", { class: "state" }, n.state || "还没确认");
     const time = el("input", { type: "time", value: n.time || startAt(a) || "07:47", "aria-label": a.area + "开机时间" });
@@ -251,7 +251,7 @@ function fillMethods() {
 }
 function exportCsv() {
   const rows = [["日期", "区", "开机时间", "提前几分钟", "温度", "原因", "现在设几度", "确认"]];
-  for (const a of day.areas) { const n = note(a), d = decision(a); rows.push([day.day, a.area, n.time || startAt(a) || "不变", a.plan ? lead(a) : "", d.to_engineer ? "交给工程师" : { warmer: "调高1度", cooler: "调低1度", none: a.advice === "先去看一眼" ? "先去看一眼" : "不改" }[d.direction], d.why, n.now || "", n.state || "还没确认"]); }
+  for (const a of day.areas) { const n = note(a), d = decision(a); rows.push([day.day, a.area, n.time || startAt(a) || "不变", a.plan ? lead(a) : "", d.to_engineer ? "交给工程师" : { warmer: "调高1度", cooler: "调低1度", none: a.advice === "先去看一眼" ? "先去看一眼" : "不改" }[d.direction], d.why + (a.ask ? "。" + a.ask : ""), n.now || "", n.state || "还没确认"]); }
   const text = "﻿" + rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
   const link = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/csv" })), download: `空调单子_${day.day}.csv` });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -261,7 +261,6 @@ function refresh() { fillSummary(); fillFloors(); fillDetail(); fillList(); fill
 for (const d of D.days) $("day").append(el("option", { value: d.day }, dayName(d.day)));
 $("day").value = day.day;
 $("day").addEventListener("change", e => { day = D.days.find(d => d.day === e.target.value); refresh(); });
-for (const v of ["evening", "morning"]) $(v).addEventListener("click", () => { version = v; for (const k of ["evening", "morning"]) $(k).setAttribute("aria-pressed", String(k === v)); refresh(); });
 $("ready").addEventListener("change", refresh);
 $("export").addEventListener("click", exportCsv);
 $("source").append("数据：CU-BEMS，Pipattanasomporn 等，", el("a", { href: "https://doi.org/10.6084/m9.figshare.11726517" }, "figshare"), "，许可 ", el("a", { href: "https://creativecommons.org/licenses/by/4.0/" }, "CC BY 4.0"), "，改动：按分钟读数重新汇总。例子里的余量只用 2019 年 5 到 6 月定，这几天对它是没见过的。作者 Wenjie Luo，", el("a", { href: "https://github.com/LUOaini1213/office-cooling-planner" }, "代码和说明"), "。");

@@ -4,7 +4,7 @@ import pytest
 from conftest import event
 
 import final_exam
-from cooling.plan import explain, morning_plan
+from cooling.plan import explain, explain_fixed, morning_plan
 
 
 def test_explain_adds_up():
@@ -15,14 +15,24 @@ def test_explain_adds_up():
     assert explain(33.0, 10.0, 5, "")[0] == 60
 
 
-def test_morning_plan_has_both_versions_and_the_outcome():
+def test_fixed_lead_is_explained_by_counting():
+    minutes, text = explain_fixed([10, 12, 29, 40], 29)
+    assert minutes == 31 and "4 个早上里，3 个在 29 分钟内" in text and "保险 2 分钟" in text
+    assert explain_fixed([60], 60)[0] == 60
+
+
+def test_morning_plan_has_the_fixed_lead_a_reference_and_the_outcome():
     ev = [event(day=f"2019-04-{d:02d}") for d in range(1, 11)] + [event(day=f"2019-05-{d:02d}", need=22) for d in range(1, 21)]
+    ev += [event(area="4楼5区", day=f"2019-05-{d:02d}", need=8) for d in range(1, 21)]
+    ev += [event(area="7楼1区", day=f"2019-05-{d:02d}", need=30) for d in range(1, 21)]
     ev += [event(day="2019-08-30", temp_known=25.5, usual_known=27.0, need=6),
            event(day="2019-08-30", area="4楼5区", need=999)]
     got = morning_plan(ev, (date(2019, 5, 1), (date(2019, 5, 1), date(2019, 6, 30))), date(2019, 8, 30))
     a = got["3楼1区"]
-    assert a["morning"]["lead"] == 5 + 2 + 2 and a["evening"]["lead"] == 20 + 2 + 2
+    assert a["fixed"]["lead"] == 22 + 2 and a["reading"]["lead"] == 5 + 2 + 2
     assert a["needed"] == 6 and a["started"] == "07:47" and got["4楼5区"]["needed"] is None
+    # 那天早上没有读数的区，写死的数照样有
+    assert got["7楼1区"] == {"fixed": {"lead": 32, "why": explain_fixed([30] * 20, 30)[1]}, "reading": None, "needed": None, "started": None}
 
 
 class Done:

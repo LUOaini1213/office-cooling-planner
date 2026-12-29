@@ -108,10 +108,11 @@ def test_page_never_shows_exam_days_or_the_bad_sensor():
         assert sum(a["cold"] for a in d["areas"]) == 22
         for a in d["areas"]:
             if a["plan"]:
-                lead = a["plan"]["morning"]["lead"]
-                assert 0 <= lead <= MAX_LEAD and f"保险 {SPARE} 分钟" in a["plan"]["morning"]["why"]
-                for part in ("evening", "morning"):
-                    assert by_hand(a["plan"][part]["why"]) == a["plan"][part]["lead"]
+                fixed, reading = a["plan"]["fixed"], a["plan"]["reading"]
+                assert 0 <= fixed["lead"] <= MAX_LEAD
+                n, ok, most, spare = map(int, re.search(r"的 (\d+) 个早上里，(\d+) 个在 (\d+) 分钟内.*保险 (\d+) 分钟", fixed["why"]).groups())
+                assert fixed["lead"] == most + spare and spare == SPARE and READY_SHARE * n <= ok <= n
+                assert reading is None or by_hand(reading["why"]) == reading["lead"]
 
 
 def by_hand(why):
@@ -151,14 +152,18 @@ def test_design_and_config_agree():
 
 def test_exam_text_switches_when_the_exam_is_done():
     v = render.values()
-    fake = {"target25": stored("seen_mornings.json")["target25"]}
+    seen = stored("seen_mornings.json")
+    fake = {**seen, "found": 1500, "dropped": {"能用": 1413}, "already_cool": 0.1}
     done = render.exam_values(fake, v)
-    assert "只跑了一次" in done["exam_block"] and "速度规则" in done["headline_body"] and "还没考" not in done["headline_body"]
+    assert "只跑了一次" in done["exam_block"] and "单子上用速度规则" in done["headline_body"] and "还没考" not in done["headline_body"]
+    real = render.exam_values(render.load_exam(), v)
+    assert "没到事先定的 5 分钟，所以单子上用写死的数" in real["headline_body"] and "没做到“至少短 5 分钟”" in real["exam_block"]
+    assert "missed the 5-minute mark" in real["headline_en"]
     assert "还没考" in render.exam_values(None, v)["exam_block"]
     failed = json.loads(json.dumps(fake["target25"]))
     j = failed["judge"]["速度规则换掉每个区一个数"]
     j["pass"], j["checks"]["每个区准时不低于 90%"], failed["chosen"] = False, False, "每个区一个数"
-    assert "没做到“每个区准时不低于 90%”" in render.judged(failed) and "用**每个区一个数**" in render.judged(failed)
+    assert "没做到“每个区准时不低于 90%”" in render.judged(failed) and "用**每个区一个数**" in render.judged(failed, final=True)
 
 
 def test_number_formats():

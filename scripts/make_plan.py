@@ -11,7 +11,7 @@ from datetime import date, timedelta
 
 from _path import DATA, ROOT
 from cooling import events
-from cooling.config import BAD_SENSOR, EXAM, REHEARSALS, SENSORS_BACK
+from cooling.config import ASK_FIRST, BAD_SENSOR, EXAM, REHEARSALS, SENSORS_BACK
 from cooling.db import connect, rows
 from cooling.events import sql_text
 from cooling.plan import morning_plan
@@ -40,9 +40,10 @@ def one_day(con, all_events, day):
         row = {"area": area, "advice": "温度计不可信，不判" if bad else c["advice"],
                "reading": None if bad or c["usual_reading"] is None else c["usual_reading"],
                "cold": bool(c["sign_reading"]) and not bad, "nonstop_share": c["nonstop_share"], "days": c["days"], "plan": plan}
+        if area in ASK_FIRST:
+            row["ask"] = "可能是设备间，先问清楚再调"
         if plan is None:
-            row["no_plan"] = ("温度计不可信，照现在的时间开" if bad else "这个区没有温度计" if area == "1楼2区"
-                              else "这天早上没有可用的读数，照现在的时间开")
+            row["no_plan"] = "温度计不可信，照现在的时间开" if bad else "这个区没有温度计，照现在的时间开"
         areas.append(row)
     curves = {}
     for r in rows(con, "14_day_curve", day=before):
@@ -64,7 +65,7 @@ def main():
     d = one_day(con, all_events, date.fromisoformat(sys.argv[1]))
     for r in d["areas"]:
         p = r["plan"]
-        print(r["area"], r["advice"], "|", f"提前 {p['morning']['lead']} 分钟。{p['morning']['why']}" if p else r["no_plan"])
+        print(r["area"], r["advice"], "|", f"提前 {p['fixed']['lead']} 分钟。{p['fixed']['why']}" if p else r["no_plan"], r.get("ask", ""))
     for n in d["night"]:
         print("夜里", n["area"], n["unit"], f"28 晚里 {n['nights_on']} 晚，每晚 {n['kwh_per_night']} 千瓦时。", n["advice"])
 

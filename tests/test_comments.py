@@ -124,9 +124,22 @@ def test_raw_answers_are_saved_one_by_one_and_reused(tmp_path, monkeypatch):
 
 def test_stored_scores_recompute():
     for name in ("comments_dev", "comments_dev2", "comments_exam"):
-        path = ROOT / f"results/{name}.json"
-        if path.exists():
-            old = json.loads(path.read_text(encoding="utf-8"))
+        old = json.loads((ROOT / f"results/{name}.json").read_text(encoding="utf-8"))
+        if name != "comments_exam":                                # 考题的原文没有放进来
             assert [keyword_read(x["text"]) for x in old["rows"]] == [x["rules"] for x in old["rows"]]
-            assert grade(old["rows"], [x["rules"] for x in old["rows"]]) == old["scores"]["关键词规则"]
-            assert grade(old["rows"], [x["model_said"] for x in old["rows"]]) == old["scores"]["模型"]
+        assert grade(old["rows"], [x["rules"] for x in old["rows"]]) == old["scores"]["关键词规则"]
+        assert grade(old["rows"], [x["model_said"] for x in old["rows"]]) == old["scores"]["模型"]
+        assert comment_verdict(old["scores"]["关键词规则"], old["scores"]["模型"]) == old["verdict"]
+
+
+def test_exam_scores_agree_with_the_sealed_grader_and_hold_no_message():
+    """封存的打分程序是另外写的，两边数出来的错要一样。"""
+    old = json.loads((ROOT / "results/comments_exam.json").read_text(encoding="utf-8"))
+    for name, key in (("关键词规则", "rules"), ("模型", "model")):
+        a, b = old["scores"][name], old["sealed_scorer"][key]
+        assert (a["wrong_or_missed"], a["needless"], a["opposite"], a["n"] - a["area_right"]) \
+            == (b["direction_errors"], b["needless_changes"], b["opposite_direction"], b["area_errors"])
+    assert old["verdict"]["pass"] and old["sealed_scorer"]["verdict"]["ship"] == "model"
+    assert len(old["rows"]) == 120 and not any("text" in x for x in old["rows"])
+    hot_when_cold = [x for x in old["rows"] if x["direction"] == "warmer" and x["model_said"]["direction"] == "cooler"]
+    assert len(hot_when_cold) == old["scores"]["模型"]["opposite"]     # 读反的都是把嫌冷读成嫌热，说明里这么写
