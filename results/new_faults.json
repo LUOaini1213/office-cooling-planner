@@ -1,0 +1,233 @@
+{
+ "note": "考完以后，考官在冻结的代码上另外改坏的 45 处。caught 是冻结时的测试有没有发现。漏掉的后来补了测试，现在的结果在 mutation_check.json",
+ "frozen_commit": "4f995fcb93a15a2fc735882896410e22784530eb",
+ "total": 45,
+ "caught_when_frozen": 15,
+ "faults": [
+  {
+   "what": "humidity stored as temperature",
+   "file": "cooling/load.py",
+   "caught": true
+  },
+  {
+   "what": "floor and area swapped",
+   "file": "cooling/load.py",
+   "caught": true
+  },
+  {
+   "what": "power rounded to whole kW",
+   "file": "cooling/load.py",
+   "caught": false
+  },
+  {
+   "what": "main unit chosen with exam-period data",
+   "file": "sql/01_main_unit.sql",
+   "caught": true
+  },
+  {
+   "what": "standby of floor 2 area 2 counted as running",
+   "file": "sql/01_main_unit.sql",
+   "caught": false
+  },
+  {
+   "what": "kW and kWh per minute mixed up",
+   "file": "sql/02_run.sql",
+   "caught": true
+  },
+  {
+   "what": "afternoon restarts counted as mornings",
+   "file": "sql/03_morning_start.sql",
+   "caught": false
+  },
+  {
+   "what": "fan alone counted as compressor",
+   "file": "sql/03_morning_start.sql",
+   "caught": false
+  },
+  {
+   "what": "weekend restarts counted",
+   "file": "sql/04_lunch_restart.sql",
+   "caught": false
+  },
+  {
+   "what": "one-minute blips counted as restarts",
+   "file": "sql/04_lunch_restart.sql",
+   "caught": false
+  },
+  {
+   "what": "cooling followed for three hours",
+   "file": "sql/05_cooldown.sql",
+   "caught": false
+  },
+  {
+   "what": "start reading taken after the start",
+   "file": "sql/05_cooldown.sql",
+   "caught": false
+  },
+  {
+   "what": "26-degree column holds 25-degree minutes",
+   "file": "sql/05_cooldown.sql",
+   "caught": true
+  },
+  {
+   "what": "evening version sees tomorrow's reading",
+   "file": "sql/06_recent_pace.sql",
+   "caught": false
+  },
+  {
+   "what": "morning and lunch speeds mixed",
+   "file": "sql/06_recent_pace.sql",
+   "caught": true
+  },
+  {
+   "what": "speeds of all areas mixed",
+   "file": "sql/06_recent_pace.sql",
+   "caught": true
+  },
+  {
+   "what": "6:30 reading taken at 7:45",
+   "file": "cooling/events.py",
+   "caught": false
+  },
+  {
+   "what": "never-cooled starts in the building speed",
+   "file": "cooling/methods.py",
+   "caught": true
+  },
+  {
+   "what": "interval too narrow",
+   "file": "cooling/evaluate.py",
+   "caught": true
+  },
+  {
+   "what": "rule compared with the weak baseline",
+   "file": "cooling/evaluate.py",
+   "caught": true
+  },
+  {
+   "what": "wrong method checked for readiness",
+   "file": "cooling/evaluate.py",
+   "caught": false
+  },
+  {
+   "what": "waiting time off by an hour",
+   "file": "cooling/evaluate.py",
+   "caught": true
+  },
+  {
+   "what": "wrong area marked as bad sensor",
+   "file": "cooling/config.py",
+   "caught": true
+  },
+  {
+   "what": "2018 readings mixed into the cold list",
+   "file": "cooling/config.py",
+   "caught": false
+  },
+  {
+   "what": "days with a few minutes counted",
+   "file": "sql/07_area_day.sql",
+   "caught": false
+  },
+  {
+   "what": "weekends counted as working days",
+   "file": "sql/07_area_day.sql",
+   "caught": false
+  },
+  {
+   "what": "equipment room marked as fine to switch off",
+   "file": "sql/09_night_units.sql",
+   "caught": false
+  },
+  {
+   "what": "morning start counted as night",
+   "file": "sql/09_night_units.sql",
+   "caught": false
+  },
+  {
+   "what": "22-degree share uses 23",
+   "file": "sql/10_kwh_by_reading.sql",
+   "caught": false
+  },
+  {
+   "what": "readings with cooling on counted as off",
+   "file": "sql/11_before_opening.sql",
+   "caught": false
+  },
+  {
+   "what": "looks at the sealed lunch period",
+   "file": "sql/12_after_lunch_stop.sql",
+   "caught": false
+  },
+  {
+   "what": "kW minutes reported as kWh",
+   "file": "sql/13_weekly_kwh.sql",
+   "caught": true
+  },
+  {
+   "what": "curve drawn on the wrong clock",
+   "file": "sql/14_day_curve.sql",
+   "caught": false
+  },
+  {
+   "what": "evening counted as night",
+   "file": "sql/15_kwh_by_area.sql",
+   "caught": false
+  },
+  {
+   "what": "kW minutes reported as kWh by area",
+   "file": "sql/15_kwh_by_area.sql",
+   "caught": false
+  },
+  {
+   "what": "list for a day uses that day's own data",
+   "file": "scripts/make_plan.py",
+   "caught": false
+  },
+  {
+   "what": "Monday list looks at Sunday",
+   "file": "scripts/make_plan.py",
+   "caught": false
+  },
+  {
+   "what": "example days may enter the exam period",
+   "file": "scripts/make_plan.py",
+   "caught": false
+  },
+  {
+   "what": "daily list learns from later days",
+   "file": "cooling/plan.py",
+   "caught": false
+  },
+  {
+   "what": "page uses the model though it failed",
+   "file": "cooling/render.py",
+   "caught": false
+  },
+  {
+   "what": "page adds the lead instead of subtracting",
+   "file": "templates/page.html",
+   "caught": false
+  },
+  {
+   "what": "a comment changes every area",
+   "file": "templates/page.html",
+   "caught": false
+  },
+  {
+   "what": "wrong critical value",
+   "file": "cooling/trial.py",
+   "caught": true
+  },
+  {
+   "what": "always raises the bigger area",
+   "file": "cooling/trial.py",
+   "caught": false
+  },
+  {
+   "what": "strength given without a direction",
+   "file": "cooling/comments.py",
+   "caught": true
+  }
+ ]
+}

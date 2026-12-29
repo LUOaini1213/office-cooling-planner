@@ -66,9 +66,12 @@ def smallest_visible(pairs, per_group, swap=False, power=0.8, **kw):
 
 
 def groups(sizes, seed=20190902):
-    """按平时用电多少排队，相邻两个配成一对，抛硬币决定哪个调高。sizes：{区: 千瓦时}。取前 6 对。"""
+    """按平时用电多少排队，相邻两个配成一对。抽一半的对调高用电多的那个，另一半调高用电少的，两组才差不多大。
+
+    sizes：{区: 千瓦时}。取前 6 对。
+    """
     order = sorted(sizes, key=lambda a: (-sizes[a], a))
     pairs = [order[i:i + 2] for i in range(0, 12, 2)]
-    coin = np.random.default_rng(seed).integers(0, 2, len(pairs))
-    raise_ = [p[c] for p, c in zip(pairs, coin)]
+    bigger = set(np.random.default_rng(seed).permutation(len(pairs))[:len(pairs) // 2].tolist())
+    raise_ = [p[0] if i in bigger else p[1] for i, p in enumerate(pairs)]
     return {"raise": sorted(raise_), "leave": sorted(set(order[:12]) - set(raise_)), "pairs": pairs}
