@@ -2,7 +2,7 @@
 import math
 
 from .config import MAX_LEAD, SPARE, TARGET
-from .methods import leads, overall_pace, speed_rule
+from .methods import leads, overall_pace, rule_inputs
 
 
 def degrees(x):
@@ -11,7 +11,7 @@ def degrees(x):
 
 def explain(reading, pace, margin, when):
     """把提前量一项一项加给人看。返回 (分钟数, 一句话)。"""
-    guess = math.ceil(max(0.0, reading - TARGET) * pace)
+    guess = math.ceil(round(max(0.0, reading - TARGET) * pace, 2))
     total = min(MAX_LEAD, max(0, guess + margin + SPARE))
     if reading > TARGET:
         text = f"{when} {degrees(reading)}，高出 {degrees(reading - TARGET)}；这个区最近降 1 度约 {pace:.1f} 分钟，估 {guess} 分钟"
@@ -37,11 +37,8 @@ def morning_plan(events, split, day):
                                      ("morning", "速度规则", "temp_known", "6 点半的读数是")):
         lead, margins = leads(method, learn, adjust, today)
         for e, x in zip(today, lead):
-            reading = e[known] if e[known] is not None else e["temp_known"]
-            pace = e["pace"] if e["pace"] is not None else fallback
-            minutes, text = explain(reading, pace, margins.get(e["area"], margins["全楼"]), when)
-            assert minutes == x and math.ceil(speed_rule(e, fallback, TARGET, known)) == math.ceil(
-                max(0.0, reading - TARGET) * pace)          # 写给人看的算式必须和算法一致
+            minutes, text = explain(*rule_inputs(e, fallback, known), margins.get(e["area"], margins["全楼"]), when)
+            assert minutes == x                              # 写给人看的算式必须和算法一致
             out.setdefault(e["area"], {})[key] = {"lead": x, "why": text}
     for e in today:
         out[e["area"]].update(needed=e["need"] if e["need"] <= MAX_LEAD else None,

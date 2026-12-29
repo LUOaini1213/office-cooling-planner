@@ -21,7 +21,7 @@ def pct(x, digits=1):
 
 
 def one(x):
-    return f"{x:.1f}"
+    return f"{round(x, 1) + 0.0:.1f}"                            # 加 0.0 是不让 -0.0 冒出来
 
 
 def span(i):

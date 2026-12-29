@@ -1,5 +1,6 @@
 """说明和网页里的数，要和 results/ 一样；results/ 里的数，要能从存好的小表重算出来。"""
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -109,6 +110,18 @@ def test_page_never_shows_exam_days_or_the_bad_sensor():
             if a["plan"]:
                 lead = a["plan"]["morning"]["lead"]
                 assert 0 <= lead <= MAX_LEAD and f"保险 {SPARE} 分钟" in a["plan"]["morning"]["why"]
+                for part in ("evening", "morning"):
+                    assert by_hand(a["plan"][part]["why"]) == a["plan"][part]["lead"]
+
+
+def by_hand(why):
+    """只看单子上写的那句话，把提前量重算一遍。"""
+    guess = 0
+    if "高出" in why:
+        over, pace = (float(re.search(p, why)[1]) for p in (r"高出 ([\d.]+) 度", r"降 1 度约 ([\d.]+) 分钟"))
+        guess = math.ceil(round(over * pace, 2))
+    sign, extra = re.search(r"(加|减)这个区的余量 (\d+) 分钟", why).groups()
+    return min(MAX_LEAD, max(0, guess + (int(extra) if sign == "加" else -int(extra)) + SPARE))
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="没有 node")
@@ -149,4 +162,4 @@ def test_exam_text_switches_when_the_exam_is_done():
 
 
 def test_number_formats():
-    assert (render.pct(0.98765), render.pct(0.5, 0), render.one(12.34)) == ("98.8%", "50%", "12.3")
+    assert (render.pct(0.98765), render.pct(0.5, 0), render.one(12.34), render.one(-0.03)) == ("98.8%", "50%", "12.3", "0.0")

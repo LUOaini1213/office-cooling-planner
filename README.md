@@ -2,7 +2,7 @@
 
 **做了什么。** 用一栋真实办公楼公开的数据，给空调工程师每天出一张单子：明天每个区提前几分钟开空调，哪些区一直开得太冷，哪些机器夜里还在转。每一行都要人确认，程序不开关任何设备。
 
-**得到什么。** 几点开：7 到 8 月的彩排里，看着读数算，平均提前 9.8 分钟就够，每个区写死一个数要 19.2 分钟；正式的考题封着，还没考。 太冷：22 个区上班时平时的读数全都低于 24 度，其中 16 个区的大压缩机几乎从不停；这份名单用 8 月底以前的数据定下，到 9 至 12 月还有 15 个在上面。夜里：1楼2区一个区就用掉全楼空调电的 26%，而且夜里比白天开得多。
+**得到什么。** 几点开：7 到 8 月的彩排里，看着读数算，平均提前 9.9 分钟就够，每个区写死一个数要 19.2 分钟；正式的考题封着，还没考。 太冷：22 个区上班时平时的读数全都低于 24 度，其中 16 个区的大压缩机几乎从不停；这份名单用 8 月底以前的数据定下，到 9 至 12 月还有 15 个在上面。夜里：1楼2区一个区就用掉全楼空调电的 26%，而且夜里比白天开得多。
 
 **最大的局限。** 温度计挂在天花板上，读数不等于座位上的温度；没有人数，数据里也没有现在的设定温度。没有工程师用过这张单子，也没有做过试点。所以这里只说“读数偏低”“压缩机几乎不停”，**不说省了多少电**。
 
@@ -31,11 +31,11 @@
 |---|---|---|---|
 | 全楼一个数 | 25.0 | 99.7% | 97.4% |
 | 每个区一个数 | 19.2 | 99.7% | 94.9% |
-| 速度规则 | 9.8 | 99.9% | 97.2% |
-| 提升树 | 9.6 | 99.7% | 97.4% |
+| 速度规则 | 9.9 | 99.9% | 97.2% |
+| 提升树 | 9.7 | 99.9% | 97.4% |
 | 最近最长一次 | 12.9 | 99.3% | 94.9% |
 
-速度规则比每个区一个数短 9.4 分钟（区间 8.5 到 10.2），四条都满足，过线。提升树比速度规则短 0.2 分钟（区间 -0.1 到 0.5），没过线：没做到“至少短 5 分钟”“区间不含 0”。按事先定的线，用**速度规则**。 另有一个更省事的对照：只看这个区最近 20 次里最长的那次，再加 2 分钟。它不看读数，已经比写死的数短很多。
+速度规则比每个区一个数短 9.3 分钟（区间 8.5 到 10.2），四条都满足，过线。提升树比速度规则短 0.2 分钟（区间 0.0 到 0.5），没过线：没做到“至少短 5 分钟”“区间不含 0”。按事先定的线，用**速度规则**。 另有一个更省事的对照：只看这个区最近 20 次里最长的那次，再加 2 分钟。它不看读数，已经比写死的数短很多。
 
 **9 到 12 月的早上**（1,413 次。开工前的可行性试算已经看过这一段，只能当参考）
 
@@ -43,19 +43,19 @@
 |---|---|---|---|
 | 全楼一个数 | 27.0 | 98.2% | 85.5% |
 | 每个区一个数 | 20.9 | 99.2% | 95.8% |
-| 速度规则 | 13.3 | 99.7% | 97.2% |
-| 提升树 | 11.9 | 99.4% | 91.5% |
+| 速度规则 | 13.4 | 99.7% | 97.2% |
+| 提升树 | 12.0 | 99.4% | 91.5% |
 | 最近最长一次 | 18.6 | 97.1% | 93.8% |
-| 头天傍晚估 | 20.4 | 99.1% | 93.3% |
+| 头天傍晚估 | 20.4 | 99.0% | 93.3% |
 
-速度规则比每个区一个数短 7.6 分钟（区间 6.2 到 8.9），四条都满足，过线。提升树比速度规则短 1.4 分钟（区间 1.1 到 1.7），没过线：没做到“至少短 5 分钟”。按事先定的线，用**速度规则**。
+速度规则比每个区一个数短 7.5 分钟（区间 6.2 到 8.8），四条都满足，过线。提升树比速度规则短 1.5 分钟（区间 1.1 到 1.8），没过线：没做到“至少短 5 分钟”。按事先定的线，用**速度规则**。
 
 几点要一起看：
 
-- **早上 6 点半的读数是关键。** 头天傍晚还不知道第二天早上几度，只能用最近几天的中间值猜，平均要提前 20.4 分钟，和写死的数（20.9 分钟）差不多；看了 6 点半的读数再算，13.3 分钟就够。所以傍晚那张单子只是预告，早上那张才算数。
-- **写死的数吃亏，一部分是因为保险给得多。** 彩排里把四种办法都拉平到 95% 准时，每个区一个数是 14.2 分钟，速度规则是 7.8 分钟，规则还是短。
+- **早上 6 点半的读数是关键。** 头天傍晚还不知道第二天早上几度，只能用最近几天的中间值猜，平均要提前 20.4 分钟，和写死的数（20.9 分钟）差不多；看了 6 点半的读数再算，13.4 分钟就够。所以傍晚那张单子只是预告，早上那张才算数。
+- **写死的数吃亏，一部分是因为保险给得多。** 彩排里把四种办法都拉平到 95% 准时，每个区一个数是 14.2 分钟，速度规则是 7.9 分钟，规则还是短。
 - **算的时候当成晚开几分钟不影响降温快慢，这不完全对。** 早上晚开 10 分钟，大约多用 0.6 分钟；中午晚开 10 分钟，房间热得快，大约多用 2.0 分钟，刚好把 2 分钟保险用掉。
-- **换成 26 度，结论一样。** 规则比每个区写死一个数，彩排里短 5.7 分钟，9 到 12 月的早上短 5.8 分钟。
+- **换成 26 度，结论一样。** 规则比每个区写死一个数，彩排里短 5.6 分钟，9 到 12 月的早上短 5.8 分钟。
 
 ## 哪里开得太冷
 
@@ -120,7 +120,21 @@
 
 留言先变成四样东西，每一样都从固定的单子里挑：哪个区，想暖一点还是凉一点（或者都不是），语气重不重，要不要交给工程师。比两种读法：**关键词规则**，和本机小模型 qwen3.5:4b。模型只答写留言的人觉得冷还是热，往哪边调由程序换算；它不写度数，也不决定改不改。说的区在留言里找不到就作废，答的不在单子上就不改温度、交给工程师。
 
-还没有比出结果，先用关键词规则。
+**练手，我自己这边写的**（AI 助手写的留言，规则和提示词照着它们改过，所以偏高）
+
+| 谁读的 | 弄错或漏掉方向 | 其中读反了 | 不该动却动了 | 区读对 | 程度读对 | 要不要交给工程师读对 |
+|---|---|---|---|---|---|---|
+| 关键词规则 | 0 / 42 | 0 | 0 / 22 | 64 / 64 | 40 / 42 | 64 / 64 |
+| 模型 | 0 / 42 | 0 | 0 / 22 | 64 / 64 | 32 / 42 | 64 / 64 |
+
+**练手，另一个模型写的**（gemma3:4b 照卡片写，AI 助手逐条核对答案；规则和提示词也看过它们）
+
+| 谁读的 | 弄错或漏掉方向 | 其中读反了 | 不该动却动了 | 区读对 | 程度读对 | 要不要交给工程师读对 |
+|---|---|---|---|---|---|---|
+| 关键词规则 | 0 / 30 | 0 | 2 / 10 | 40 / 40 | 27 / 30 | 38 / 40 |
+| 模型 | 1 / 30 | 1 | 1 / 10 | 40 / 40 | 24 / 29 | 39 / 40 |
+
+**考题还没考。** 另有 120 条由别的模型照卡片写的留言封着，写规则和提示词的时候没有看过。及格线事先定好：模型弄错或漏掉的方向不超过关键词规则的一半，而且不该动却动了的最多 2 条，才换成模型；不然就用关键词规则。在考出来以前，网页上用的是关键词规则。
 
 ## 数据里的坑
 
@@ -180,6 +194,6 @@ python scripts/mutation_check.py     # 故意改坏代码，看测试会不会�
 
 A daily list for the engineer who runs an office building's air conditioning: how many minutes early to start each area tomorrow, which areas are kept too cold, and which units ran at night. It uses public one-minute data from a seven-storey office building in Bangkok (CU-BEMS, July 2018 to December 2019). A person confirms every line; nothing is switched automatically.
 
-In the July–August rehearsal a simple speed rule needed 9.8 minutes of lead time on average, against 19.2 for a fixed lead per area; the sealed exam (lunch restarts, September to December) has not been run yet. All 22 areas with a usable sensor read below 24 °C during working hours; in 16 of them the main compressor hardly ever paused, and 15 of those 16 met the same criteria again in September to December. One area on the ground floor, which has no temperature sensor, used 26% of the building's cooling electricity and ran more at night than by day; that is the first thing to ask about.
+In the July–August rehearsal a simple speed rule needed 9.9 minutes of lead time on average, against 19.2 for a fixed lead per area; the sealed exam (lunch restarts, September to December) has not been run yet. All 22 areas with a usable sensor read below 24 °C during working hours; in 16 of them the main compressor hardly ever paused, and 15 of those 16 met the same criteria again in September to December. One area on the ground floor, which has no temperature sensor, used 26% of the building's cooling electricity and ran more at night than by day; that is the first thing to ask about.
 
 Sensors hang from the ceiling, so readings are not desk temperatures. There are no occupancy counts and no thermostat settings, no engineer has used the list, and no trial has been run, so no energy saving is claimed.

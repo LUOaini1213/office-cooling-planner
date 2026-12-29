@@ -12,6 +12,8 @@ def days(needs, month=7, **kw):
 def test_speed_rule_by_hand():
     # 高出 1.3 度，最近降 1 度要 7.1 分钟：9.23 分钟
     assert speed_rule(event(temp_known=26.3, pace=7.1), 99) == pytest.approx(9.23)
+    assert speed_rule(event(temp_known=26.34, pace=7.149), 99) == 9.23       # 先留一位小数再算，和单子上写的一样
+    assert speed_rule(event(temp_known=26.1, pace=10.0), 99) == 11.0         # 不能因为小数尾巴多算 1 分钟
     assert speed_rule(event(temp_known=24.0), 99) == 0            # 已经够凉
     assert speed_rule(event(temp_known=26.0, pace=None), 8.0) == 8.0      # 自己的记录不够，用全楼的
 

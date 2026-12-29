@@ -27,10 +27,18 @@ def overall_pace(learn, target):
 
 
 def speed_rule(e, fallback, target=TARGET, known="temp_known"):
-    """还要降几度 × 最近降 1 度要几分钟。读数已经不高于目标，就是 0。"""
+    """还要降几度 × 最近降 1 度要几分钟。读数已经不高于目标，就是 0。
+
+    读数和快慢都先留一位小数再算，单子上写的数就是算的时候用的数，工程师拿笔也能算出一样的结果。
+    """
+    reading, pace = rule_inputs(e, fallback, known)
+    return round(max(0.0, reading - target) * pace, 2)
+
+
+def rule_inputs(e, fallback, known="temp_known"):
+    """这个区的读数，和最近降 1 度要几分钟，各留一位小数。"""
     reading = e[known] if e[known] is not None else e["temp_known"]
-    pace = e["pace"] if e["pace"] is not None else fallback
-    return max(0.0, reading - target) * pace
+    return round(reading, 1), round(e["pace"] if e["pace"] is not None else fallback, 1)
 
 
 def tree_inputs(events, areas, fallback, target):

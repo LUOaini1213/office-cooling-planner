@@ -246,7 +246,7 @@
      }
     },
     "速度规则": {
-     "mean_lead": 15.32,
+     "mean_lead": 15.35,
      "ready": 0.9975,
      "ready_counting_never": 0.9975,
      "worst_area": 0.9375,
@@ -344,7 +344,7 @@
       "全楼": 7,
       "2楼1区": 6,
       "2楼2区": 8,
-      "2楼4区": 3,
+      "2楼4区": 4,
       "3楼1区": 6,
       "3楼2区": 11,
       "3楼4区": 3,
@@ -355,30 +355,30 @@
       "4楼5区": 5,
       "5楼2区": 7,
       "5楼4区": 3,
-      "5楼5区": 4,
+      "5楼5区": 5,
       "6楼1区": 5,
       "6楼2区": 5,
       "6楼4区": 8,
       "6楼5区": 3,
       "7楼1区": 9,
       "7楼2区": 7,
-      "7楼4区": 7,
+      "7楼4区": 6,
       "7楼5区": 8
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 13.32
+      "mean_lead": 13.35
      }
     },
     "提升树": {
-     "mean_lead": 14.32,
-     "ready": 0.9962,
-     "ready_counting_never": 0.9962,
-     "worst_area": 0.9744,
+     "mean_lead": 14.35,
+     "ready": 0.9887,
+     "ready_counting_never": 0.9887,
+     "worst_area": 0.9062,
      "areas": {
       "2楼1区": {
        "n": 32,
-       "ready": 1.0
+       "ready": 0.9062
       },
       "2楼2区": {
        "n": 39,
@@ -390,7 +390,7 @@
       },
       "3楼1区": {
        "n": 40,
-       "ready": 0.975
+       "ready": 0.95
       },
       "3楼2区": {
        "n": 41,
@@ -442,7 +442,7 @@
       },
       "6楼4区": {
        "n": 40,
-       "ready": 1.0
+       "ready": 0.975
       },
       "6楼5区": {
        "n": 39,
@@ -454,7 +454,7 @@
       },
       "7楼2区": {
        "n": 40,
-       "ready": 1.0
+       "ready": 0.975
       },
       "7楼4区": {
        "n": 39,
@@ -467,32 +467,32 @@
      },
      "margins": {
       "全楼": 3,
-      "2楼1区": 0,
+      "2楼1区": -1,
       "2楼2区": 5,
-      "2楼4区": 3,
+      "2楼4区": 4,
       "3楼1区": 1,
       "3楼2区": 5,
-      "3楼4区": 0,
-      "3楼5区": 1,
+      "3楼4区": 1,
+      "3楼5区": 0,
       "4楼1区": 1,
       "4楼2区": 0,
       "4楼4区": 2,
-      "4楼5区": 3,
-      "5楼2区": 2,
-      "5楼4区": 0,
+      "4楼5区": 2,
+      "5楼2区": 1,
+      "5楼4区": 1,
       "5楼5区": 3,
-      "6楼1区": 1,
-      "6楼2区": 4,
-      "6楼4区": 1,
+      "6楼1区": 0,
+      "6楼2区": 5,
+      "6楼4区": 0,
       "6楼5区": 1,
-      "7楼1区": 4,
-      "7楼2区": 6,
-      "7楼4区": 2,
-      "7楼5区": 4
+      "7楼1区": 3,
+      "7楼2区": 5,
+      "7楼4区": 4,
+      "7楼5区": 5
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 12.32
+      "mean_lead": 12.35
      }
     },
     "最近最长一次": {
@@ -597,7 +597,7 @@
      }
     },
     "头天傍晚估": {
-     "mean_lead": 27.52,
+     "mean_lead": 27.41,
      "ready": 0.9937,
      "ready_counting_never": 0.9937,
      "worst_area": 0.9688,
@@ -693,10 +693,10 @@
      },
      "margins": {
       "全楼": 20,
-      "2楼1区": 25,
+      "2楼1区": 24,
       "2楼2区": 11,
       "2楼4区": 12,
-      "3楼1区": 22,
+      "3楼1区": 23,
       "3楼2区": 25,
       "3楼4区": 10,
       "3楼5区": 6,
@@ -707,9 +707,9 @@
       "5楼2区": 18,
       "5楼4区": 10,
       "5楼5区": 16,
-      "6楼1区": 23,
+      "6楼1区": 22,
       "6楼2区": 20,
-      "6楼4区": 20,
+      "6楼4区": 19,
       "6楼5区": 16,
       "7楼1区": 20,
       "7楼2区": 36,
@@ -718,16 +718,16 @@
      },
      "levelled": {
       "shift": -5,
-      "mean_lead": 22.52
+      "mean_lead": 22.41
      }
     }
    },
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 12.79,
+      "diff": 12.76,
       "low": 10.76,
-      "high": 14.69,
+      "high": 14.66,
       "days": 42
      },
      "checks": {
@@ -741,8 +741,8 @@
     "提升树换掉速度规则": {
      "interval": {
       "diff": 1.0,
-      "low": 0.41,
-      "high": 1.65,
+      "low": 0.4,
+      "high": 1.64,
       "days": 42
      },
      "checks": {
@@ -975,7 +975,7 @@
      }
     },
     "速度规则": {
-     "mean_lead": 9.83,
+     "mean_lead": 9.86,
      "ready": 0.9985,
      "ready_counting_never": 0.9985,
      "worst_area": 0.9722,
@@ -1072,7 +1072,7 @@
       "5楼5区": 2,
       "6楼1区": 6,
       "6楼2区": 16,
-      "6楼4区": 2,
+      "6楼4区": 3,
       "6楼5区": 2,
       "7楼1区": 6,
       "7楼2区": 4,
@@ -1081,14 +1081,14 @@
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 7.83
+      "mean_lead": 7.86
      }
     },
     "提升树": {
-     "mean_lead": 9.63,
-     "ready": 0.9971,
-     "ready_counting_never": 0.9971,
-     "worst_area": 0.9737,
+     "mean_lead": 9.65,
+     "ready": 0.9985,
+     "ready_counting_never": 0.9985,
+     "worst_area": 0.9744,
      "areas": {
       "3楼1区": {
        "n": 40,
@@ -1160,7 +1160,7 @@
       },
       "7楼4区": {
        "n": 38,
-       "ready": 0.9737
+       "ready": 1.0
       },
       "7楼5区": {
        "n": 41,
@@ -1173,25 +1173,25 @@
       "3楼2区": 2,
       "3楼4区": -1,
       "3楼5区": 0,
-      "4楼1区": 0,
-      "4楼2区": -1,
+      "4楼1区": 1,
+      "4楼2区": 0,
       "4楼4区": 0,
-      "4楼5区": -1,
+      "4楼5区": 0,
       "5楼2区": 1,
-      "5楼4区": -1,
+      "5楼4区": 0,
       "5楼5区": 0,
-      "6楼1区": 8,
+      "6楼1区": 7,
       "6楼2区": 19,
       "6楼4区": 1,
       "6楼5区": 0,
-      "7楼1区": 4,
+      "7楼1区": 3,
       "7楼2区": 3,
-      "7楼4区": 0,
-      "7楼5区": 4
+      "7楼4区": 1,
+      "7楼5区": 3
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 7.63
+      "mean_lead": 7.65
      }
     },
     "最近最长一次": {
@@ -1287,9 +1287,9 @@
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 9.36,
-      "low": 8.49,
-      "high": 10.2,
+      "diff": 9.33,
+      "low": 8.46,
+      "high": 10.17,
       "days": 41
      },
      "checks": {
@@ -1302,9 +1302,9 @@
     },
     "提升树换掉速度规则": {
      "interval": {
-      "diff": 0.2,
-      "low": -0.06,
-      "high": 0.47,
+      "diff": 0.21,
+      "low": -0.03,
+      "high": 0.46,
       "days": 41
      },
      "checks": {
@@ -1564,9 +1564,9 @@
      }
     },
     "速度规则": {
-     "mean_lead": 19.53,
-     "ready": 0.9898,
-     "ready_counting_never": 0.9822,
+     "mean_lead": 19.54,
+     "ready": 0.991,
+     "ready_counting_never": 0.9835,
      "worst_area": 0.9143,
      "areas": {
       "2楼1区": {
@@ -1643,7 +1643,7 @@
       },
       "7楼1区": {
        "n": 37,
-       "ready": 0.973
+       "ready": 1.0
       },
       "7楼2区": {
        "n": 34,
@@ -1660,10 +1660,10 @@
      },
      "margins": {
       "全楼": 7,
-      "2楼1区": 8,
+      "2楼1区": 7,
       "2楼2区": 2,
       "2楼4区": 4,
-      "3楼1区": 7,
+      "3楼1区": 6,
       "3楼2区": 8,
       "3楼4区": 4,
       "3楼5区": 5,
@@ -1674,22 +1674,22 @@
       "5楼2区": 6,
       "5楼4区": 2,
       "5楼5区": 10,
-      "6楼1区": 9,
+      "6楼1区": 10,
       "6楼2区": 7,
       "6楼4区": 9,
       "6楼5区": 4,
-      "7楼1区": 7,
+      "7楼1区": 8,
       "7楼2区": 18,
-      "7楼4区": 12,
+      "7楼4区": 13,
       "7楼5区": 4
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 17.53
+      "mean_lead": 17.54
      }
     },
     "提升树": {
-     "mean_lead": 21.13,
+     "mean_lead": 20.92,
      "ready": 0.9949,
      "ready_counting_never": 0.9873,
      "worst_area": 0.9429,
@@ -1736,7 +1736,7 @@
       },
       "4楼5区": {
        "n": 33,
-       "ready": 0.9697
+       "ready": 1.0
       },
       "5楼2区": {
        "n": 28,
@@ -1764,7 +1764,7 @@
       },
       "6楼5区": {
        "n": 40,
-       "ready": 1.0
+       "ready": 0.975
       },
       "7楼1区": {
        "n": 37,
@@ -1785,32 +1785,32 @@
      },
      "margins": {
       "全楼": 0,
-      "2楼1区": 0,
+      "2楼1区": 1,
       "2楼2区": -14,
       "2楼4区": -2,
       "3楼1区": -3,
-      "3楼2区": 1,
+      "3楼2区": 2,
       "3楼4区": -3,
       "3楼5区": -4,
       "4楼1区": -2,
       "4楼2区": -1,
-      "4楼4区": -5,
+      "4楼4区": -4,
       "4楼5区": -5,
-      "5楼2区": -1,
-      "5楼4区": -5,
-      "5楼5区": 11,
-      "6楼1区": -3,
-      "6楼2区": 4,
+      "5楼2区": 0,
+      "5楼4区": -4,
+      "5楼5区": 10,
+      "6楼1区": -4,
+      "6楼2区": 3,
       "6楼4区": 0,
-      "6楼5区": -4,
+      "6楼5区": -5,
       "7楼1区": 1,
-      "7楼2区": 18,
-      "7楼4区": 4,
+      "7楼2区": 17,
+      "7楼4区": 3,
       "7楼5区": 0
      },
      "levelled": {
       "shift": -3,
-      "mean_lead": 18.13
+      "mean_lead": 17.92
      }
     },
     "最近最长一次": {
@@ -1915,7 +1915,7 @@
      }
     },
     "头天傍晚估": {
-     "mean_lead": 32.97,
+     "mean_lead": 32.98,
      "ready": 0.9808,
      "ready_counting_never": 0.9734,
      "worst_area": 0.9143,
@@ -2011,7 +2011,7 @@
      },
      "margins": {
       "全楼": 22,
-      "2楼1区": 19,
+      "2楼1区": 20,
       "2楼2区": 6,
       "2楼4区": 15,
       "3楼1区": 21,
@@ -2032,19 +2032,19 @@
       "7楼1区": 27,
       "7楼2区": 32,
       "7楼4区": 27,
-      "7楼5区": 33
+      "7楼5区": 32
      },
      "levelled": {
       "shift": -4,
-      "mean_lead": 28.97
+      "mean_lead": 28.98
      }
     }
    },
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 17.62,
-      "low": 15.19,
+      "diff": 17.61,
+      "low": 15.2,
       "high": 19.96,
       "days": 40
      },
@@ -2058,9 +2058,9 @@
     },
     "提升树换掉速度规则": {
      "interval": {
-      "diff": -1.6,
-      "low": -2.54,
-      "high": -0.64,
+      "diff": -1.38,
+      "low": -2.31,
+      "high": -0.43,
       "days": 40
      },
      "checks": {
@@ -2293,7 +2293,7 @@
      }
     },
     "速度规则": {
-     "mean_lead": 13.73,
+     "mean_lead": 13.8,
      "ready": 0.9969,
      "ready_counting_never": 0.9969,
      "worst_area": 0.9333,
@@ -2387,8 +2387,8 @@
       "4楼5区": 3,
       "5楼2区": 5,
       "5楼4区": 1,
-      "5楼5区": 3,
-      "6楼1区": 8,
+      "5楼5区": 4,
+      "6楼1区": 9,
       "6楼2区": 6,
       "6楼4区": 2,
       "6楼5区": 2,
@@ -2399,13 +2399,13 @@
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 11.73
+      "mean_lead": 11.8
      }
     },
     "提升树": {
-     "mean_lead": 17.28,
-     "ready": 0.9922,
-     "ready_counting_never": 0.9922,
+     "mean_lead": 17.11,
+     "ready": 0.9907,
+     "ready_counting_never": 0.9907,
      "worst_area": 0.9333,
      "areas": {
       "3楼1区": {
@@ -2454,7 +2454,7 @@
       },
       "6楼1区": {
        "n": 31,
-       "ready": 0.9677
+       "ready": 0.9355
       },
       "6楼2区": {
        "n": 30,
@@ -2487,29 +2487,29 @@
      },
      "margins": {
       "全楼": -2,
-      "3楼1区": 2,
-      "3楼2区": -1,
+      "3楼1区": 4,
+      "3楼2区": 1,
       "3楼4区": -5,
       "3楼5区": -6,
       "4楼1区": -7,
       "4楼2区": -1,
-      "4楼4区": -6,
+      "4楼4区": -5,
       "4楼5区": -2,
-      "5楼2区": -4,
-      "5楼4区": -10,
+      "5楼2区": -3,
+      "5楼4区": -9,
       "5楼5区": -3,
-      "6楼1区": 1,
+      "6楼1区": -3,
       "6楼2区": -3,
       "6楼4区": -3,
-      "6楼5区": -8,
-      "7楼1区": 2,
-      "7楼2区": 23,
+      "6楼5区": -6,
+      "7楼1区": 3,
+      "7楼2区": 24,
       "7楼4区": 6,
-      "7楼5区": -6
+      "7楼5区": -4
      },
      "levelled": {
       "shift": -3,
-      "mean_lead": 14.28
+      "mean_lead": 14.11
      }
     },
     "最近最长一次": {
@@ -2605,9 +2605,9 @@
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 10.64,
-      "low": 9.27,
-      "high": 11.9,
+      "diff": 10.57,
+      "low": 9.21,
+      "high": 11.82,
       "days": 40
      },
      "checks": {
@@ -2620,9 +2620,9 @@
     },
     "提升树换掉速度规则": {
      "interval": {
-      "diff": -3.55,
-      "low": -4.29,
-      "high": -2.79,
+      "diff": -3.31,
+      "low": -4.06,
+      "high": -2.51,
       "days": 40
      },
      "checks": {
@@ -2643,8 +2643,8 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 0,
-   "rule_lead": 13.03,
-   "rule_ready": 0.9612,
+   "rule_lead": 13.06,
+   "rule_ready": 0.9637,
    "rule_worst": 0.8125,
    "area_lead": 24.97,
    "pass": false
@@ -2654,9 +2654,9 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 1,
-   "rule_lead": 14.03,
-   "rule_ready": 0.99,
-   "rule_worst": 0.8125,
+   "rule_lead": 14.06,
+   "rule_ready": 0.9887,
+   "rule_worst": 0.8438,
    "area_lead": 25.97,
    "pass": false
   },
@@ -2665,7 +2665,7 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 2,
-   "rule_lead": 15.03,
+   "rule_lead": 15.06,
    "rule_ready": 0.9962,
    "rule_worst": 0.9375,
    "area_lead": 26.97,
@@ -2676,9 +2676,9 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 3,
-   "rule_lead": 16.03,
-   "rule_ready": 0.9987,
-   "rule_worst": 0.9688,
+   "rule_lead": 16.06,
+   "rule_ready": 0.9975,
+   "rule_worst": 0.9375,
    "area_lead": 27.97,
    "pass": true
   },
@@ -2687,8 +2687,8 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 0,
-   "rule_lead": 13.32,
-   "rule_ready": 0.97,
+   "rule_lead": 13.35,
+   "rule_ready": 0.9712,
    "rule_worst": 0.8125,
    "area_lead": 26.11,
    "pass": false
@@ -2698,9 +2698,9 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 1,
-   "rule_lead": 14.32,
+   "rule_lead": 14.35,
    "rule_ready": 0.9925,
-   "rule_worst": 0.8125,
+   "rule_worst": 0.8438,
    "area_lead": 27.11,
    "pass": false
   },
@@ -2709,7 +2709,7 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 2,
-   "rule_lead": 15.32,
+   "rule_lead": 15.35,
    "rule_ready": 0.9975,
    "rule_worst": 0.9375,
    "area_lead": 28.11,
@@ -2720,9 +2720,9 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 3,
-   "rule_lead": 16.32,
-   "rule_ready": 0.9987,
-   "rule_worst": 0.9688,
+   "rule_lead": 16.35,
+   "rule_ready": 0.9975,
+   "rule_worst": 0.9375,
    "area_lead": 29.11,
    "pass": true
   },
@@ -2731,9 +2731,9 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 0,
-   "rule_lead": 15.71,
-   "rule_ready": 0.9762,
-   "rule_worst": 0.8125,
+   "rule_lead": 15.68,
+   "rule_ready": 0.98,
+   "rule_worst": 0.8974,
    "area_lead": 30.86,
    "pass": false
   },
@@ -2742,7 +2742,7 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 1,
-   "rule_lead": 16.71,
+   "rule_lead": 16.68,
    "rule_ready": 0.9975,
    "rule_worst": 0.9375,
    "area_lead": 31.86,
@@ -2753,7 +2753,7 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 2,
-   "rule_lead": 17.71,
+   "rule_lead": 17.68,
    "rule_ready": 0.9987,
    "rule_worst": 0.9688,
    "area_lead": 32.86,
@@ -2764,9 +2764,9 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 3,
-   "rule_lead": 18.71,
-   "rule_ready": 0.9987,
-   "rule_worst": 0.9688,
+   "rule_lead": 18.68,
+   "rule_ready": 1.0,
+   "rule_worst": 1.0,
    "area_lead": 33.86,
    "pass": true
   },
@@ -2775,9 +2775,9 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 0,
-   "rule_lead": 7.28,
-   "rule_ready": 0.9532,
-   "rule_worst": 0.8108,
+   "rule_lead": 7.36,
+   "rule_ready": 0.9635,
+   "rule_worst": 0.85,
    "area_lead": 15.62,
    "pass": false
   },
@@ -2786,9 +2786,9 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 1,
-   "rule_lead": 8.28,
+   "rule_lead": 8.36,
    "rule_ready": 0.9912,
-   "rule_worst": 0.9459,
+   "rule_worst": 0.931,
    "area_lead": 16.62,
    "pass": true
   },
@@ -2797,7 +2797,7 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 2,
-   "rule_lead": 9.28,
+   "rule_lead": 9.36,
    "rule_ready": 0.9985,
    "rule_worst": 0.9722,
    "area_lead": 17.62,
@@ -2808,7 +2808,7 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 3,
-   "rule_lead": 10.28,
+   "rule_lead": 10.36,
    "rule_ready": 0.9985,
    "rule_worst": 0.9722,
    "area_lead": 18.62,
@@ -2819,9 +2819,9 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 0,
-   "rule_lead": 7.83,
+   "rule_lead": 7.86,
    "rule_ready": 0.9751,
-   "rule_worst": 0.8684,
+   "rule_worst": 0.8947,
    "area_lead": 17.19,
    "pass": false
   },
@@ -2830,8 +2830,8 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 1,
-   "rule_lead": 8.83,
-   "rule_ready": 0.9985,
+   "rule_lead": 8.86,
+   "rule_ready": 0.9971,
    "rule_worst": 0.9722,
    "area_lead": 18.19,
    "pass": true
@@ -2841,7 +2841,7 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 2,
-   "rule_lead": 9.83,
+   "rule_lead": 9.86,
    "rule_ready": 0.9985,
    "rule_worst": 0.9722,
    "area_lead": 19.19,
@@ -2852,7 +2852,7 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 3,
-   "rule_lead": 10.83,
+   "rule_lead": 10.86,
    "rule_ready": 0.9985,
    "rule_worst": 0.9722,
    "area_lead": 20.19,
@@ -2863,9 +2863,9 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 0,
-   "rule_lead": 8.28,
-   "rule_ready": 0.9781,
-   "rule_worst": 0.8684,
+   "rule_lead": 8.31,
+   "rule_ready": 0.9766,
+   "rule_worst": 0.8947,
    "area_lead": 19.64,
    "pass": false
   },
@@ -2874,7 +2874,7 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 1,
-   "rule_lead": 9.28,
+   "rule_lead": 9.31,
    "rule_ready": 0.9985,
    "rule_worst": 0.9722,
    "area_lead": 20.64,
@@ -2885,7 +2885,7 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 2,
-   "rule_lead": 10.28,
+   "rule_lead": 10.31,
    "rule_ready": 1.0,
    "rule_worst": 1.0,
    "area_lead": 21.64,
@@ -2896,7 +2896,7 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 3,
-   "rule_lead": 11.28,
+   "rule_lead": 11.31,
    "rule_ready": 1.0,
    "rule_worst": 1.0,
    "area_lead": 22.64,
@@ -2907,9 +2907,9 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 0,
-   "rule_lead": 16.64,
-   "rule_ready": 0.9552,
-   "rule_worst": 0.8421,
+   "rule_lead": 16.61,
+   "rule_ready": 0.9527,
+   "rule_worst": 0.8125,
    "area_lead": 30.17,
    "pass": false
   },
@@ -2918,8 +2918,8 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 1,
-   "rule_lead": 17.63,
-   "rule_ready": 0.9783,
+   "rule_lead": 17.6,
+   "rule_ready": 0.9795,
    "rule_worst": 0.8438,
    "area_lead": 31.17,
    "pass": false
@@ -2929,7 +2929,7 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 2,
-   "rule_lead": 18.63,
+   "rule_lead": 18.6,
    "rule_ready": 0.9859,
    "rule_worst": 0.8857,
    "area_lead": 32.17,
@@ -2940,7 +2940,7 @@
    "kind": "早上",
    "share": 0.95,
    "spare": 3,
-   "rule_lead": 19.63,
+   "rule_lead": 19.6,
    "rule_ready": 0.9898,
    "rule_worst": 0.9143,
    "area_lead": 33.13,
@@ -2951,9 +2951,9 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 0,
-   "rule_lead": 17.54,
-   "rule_ready": 0.9629,
-   "rule_worst": 0.8421,
+   "rule_lead": 17.55,
+   "rule_ready": 0.9616,
+   "rule_worst": 0.8125,
    "area_lead": 35.23,
    "pass": false
   },
@@ -2963,7 +2963,7 @@
    "share": 0.97,
    "spare": 1,
    "rule_lead": 18.54,
-   "rule_ready": 0.9808,
+   "rule_ready": 0.9847,
    "rule_worst": 0.8438,
    "area_lead": 36.19,
    "pass": false
@@ -2973,8 +2973,8 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 2,
-   "rule_lead": 19.53,
-   "rule_ready": 0.9898,
+   "rule_lead": 19.54,
+   "rule_ready": 0.991,
    "rule_worst": 0.9143,
    "area_lead": 37.15,
    "pass": true
@@ -2984,7 +2984,7 @@
    "kind": "早上",
    "share": 0.97,
    "spare": 3,
-   "rule_lead": 20.52,
+   "rule_lead": 20.53,
    "rule_ready": 0.9949,
    "rule_worst": 0.9143,
    "area_lead": 38.11,
@@ -2995,9 +2995,9 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 0,
-   "rule_lead": 17.74,
+   "rule_lead": 17.8,
    "rule_ready": 0.9629,
-   "rule_worst": 0.8421,
+   "rule_worst": 0.8125,
    "area_lead": 37.26,
    "pass": false
   },
@@ -3006,8 +3006,8 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 1,
-   "rule_lead": 18.74,
-   "rule_ready": 0.9808,
+   "rule_lead": 18.79,
+   "rule_ready": 0.9847,
    "rule_worst": 0.8438,
    "area_lead": 38.22,
    "pass": false
@@ -3017,8 +3017,8 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 2,
-   "rule_lead": 19.73,
-   "rule_ready": 0.9898,
+   "rule_lead": 19.79,
+   "rule_ready": 0.991,
    "rule_worst": 0.9143,
    "area_lead": 39.18,
    "pass": true
@@ -3028,7 +3028,7 @@
    "kind": "早上",
    "share": 0.99,
    "spare": 3,
-   "rule_lead": 20.72,
+   "rule_lead": 20.78,
    "rule_ready": 0.9949,
    "rule_worst": 0.9143,
    "area_lead": 40.14,
@@ -3039,9 +3039,9 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 0,
-   "rule_lead": 9.33,
-   "rule_ready": 0.9331,
-   "rule_worst": 0.7,
+   "rule_lead": 9.65,
+   "rule_ready": 0.9393,
+   "rule_worst": 0.7297,
    "area_lead": 18.07,
    "pass": false
   },
@@ -3050,19 +3050,19 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 1,
-   "rule_lead": 10.33,
-   "rule_ready": 0.9798,
-   "rule_worst": 0.8,
+   "rule_lead": 10.65,
+   "rule_ready": 0.9844,
+   "rule_worst": 0.9,
    "area_lead": 19.07,
-   "pass": false
+   "pass": true
   },
   {
    "rehearsal": "5到6月",
    "kind": "午休",
    "share": 0.95,
    "spare": 2,
-   "rule_lead": 11.33,
-   "rule_ready": 0.9907,
+   "rule_lead": 11.65,
+   "rule_ready": 0.9953,
    "rule_worst": 0.9333,
    "area_lead": 20.07,
    "pass": true
@@ -3072,7 +3072,7 @@
    "kind": "午休",
    "share": 0.95,
    "spare": 3,
-   "rule_lead": 12.33,
+   "rule_lead": 12.65,
    "rule_ready": 0.9953,
    "rule_worst": 0.9333,
    "area_lead": 21.07,
@@ -3083,8 +3083,8 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 0,
-   "rule_lead": 11.74,
-   "rule_ready": 0.9533,
+   "rule_lead": 11.81,
+   "rule_ready": 0.9518,
    "rule_worst": 0.7297,
    "area_lead": 22.38,
    "pass": false
@@ -3094,9 +3094,9 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 1,
-   "rule_lead": 12.74,
-   "rule_ready": 0.9907,
-   "rule_worst": 0.9333,
+   "rule_lead": 12.81,
+   "rule_ready": 0.9876,
+   "rule_worst": 0.9,
    "area_lead": 23.38,
    "pass": true
   },
@@ -3105,7 +3105,7 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 2,
-   "rule_lead": 13.73,
+   "rule_lead": 13.8,
    "rule_ready": 0.9969,
    "rule_worst": 0.9333,
    "area_lead": 24.38,
@@ -3116,7 +3116,7 @@
    "kind": "午休",
    "share": 0.97,
    "spare": 3,
-   "rule_lead": 14.73,
+   "rule_lead": 14.8,
    "rule_ready": 0.9969,
    "rule_worst": 0.9333,
    "area_lead": 25.38,
@@ -3127,8 +3127,8 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 0,
-   "rule_lead": 11.91,
-   "rule_ready": 0.9689,
+   "rule_lead": 11.98,
+   "rule_ready": 0.9673,
    "rule_worst": 0.7297,
    "area_lead": 22.91,
    "pass": false
@@ -3138,9 +3138,9 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 1,
-   "rule_lead": 12.91,
-   "rule_ready": 0.9907,
-   "rule_worst": 0.9333,
+   "rule_lead": 12.98,
+   "rule_ready": 0.9876,
+   "rule_worst": 0.9,
    "area_lead": 23.91,
    "pass": true
   },
@@ -3149,7 +3149,7 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 2,
-   "rule_lead": 13.91,
+   "rule_lead": 13.98,
    "rule_ready": 0.9969,
    "rule_worst": 0.9333,
    "area_lead": 24.91,
@@ -3160,7 +3160,7 @@
    "kind": "午休",
    "share": 0.99,
    "spare": 3,
-   "rule_lead": 14.9,
+   "rule_lead": 14.97,
    "rule_ready": 0.9969,
    "rule_worst": 0.9333,
    "area_lead": 25.91,
@@ -3413,7 +3413,7 @@
      }
     },
     "速度规则": {
-     "mean_lead": 10.21,
+     "mean_lead": 10.26,
      "ready": 0.9937,
      "ready_counting_never": 0.9937,
      "worst_area": 0.9062,
@@ -3509,7 +3509,7 @@
      },
      "margins": {
       "全楼": 7,
-      "2楼1区": 5,
+      "2楼1区": 6,
       "2楼2区": 3,
       "2楼4区": 1,
       "3楼1区": 6,
@@ -3534,18 +3534,18 @@
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 8.21
+      "mean_lead": 8.26
      }
     },
     "提升树": {
-     "mean_lead": 9.32,
-     "ready": 0.9887,
-     "ready_counting_never": 0.9887,
-     "worst_area": 0.875,
+     "mean_lead": 9.02,
+     "ready": 0.9925,
+     "ready_counting_never": 0.9925,
+     "worst_area": 0.95,
      "areas": {
       "2楼1区": {
        "n": 32,
-       "ready": 0.875
+       "ready": 0.9688
       },
       "2楼2区": {
        "n": 39,
@@ -3633,33 +3633,33 @@
       }
      },
      "margins": {
-      "全楼": 3,
-      "2楼1区": -1,
-      "2楼2区": 1,
+      "全楼": 2,
+      "2楼1区": 0,
+      "2楼2区": 2,
       "2楼4区": 0,
       "3楼1区": 2,
-      "3楼2区": 2,
+      "3楼2区": 1,
       "3楼4区": 0,
       "3楼5区": -1,
-      "4楼1区": 1,
+      "4楼1区": 0,
       "4楼2区": 0,
       "4楼4区": 3,
-      "4楼5区": 4,
+      "4楼5区": 5,
       "5楼2区": 1,
       "5楼4区": 1,
       "5楼5区": 1,
       "6楼1区": 1,
       "6楼2区": 2,
       "6楼4区": 3,
-      "6楼5区": 3,
+      "6楼5区": 2,
       "7楼1区": 3,
-      "7楼2区": 7,
-      "7楼4区": 5,
-      "7楼5区": 5
+      "7楼2区": 5,
+      "7楼4区": 4,
+      "7楼5区": 4
      },
      "levelled": {
       "shift": -2,
-      "mean_lead": 7.32
+      "mean_lead": 7.02
      }
     },
     "最近最长一次": {
@@ -3764,7 +3764,7 @@
      }
     },
     "头天傍晚估": {
-     "mean_lead": 21.72,
+     "mean_lead": 21.61,
      "ready": 0.9975,
      "ready_counting_never": 0.9975,
      "worst_area": 0.9744,
@@ -3864,7 +3864,7 @@
       "2楼2区": 7,
       "2楼4区": 10,
       "3楼1区": 22,
-      "3楼2区": 23,
+      "3楼2区": 22,
       "3楼4区": 7,
       "3楼5区": 2,
       "4楼1区": 14,
@@ -3881,20 +3881,20 @@
       "7楼1区": 21,
       "7楼2区": 38,
       "7楼4区": 29,
-      "7楼5区": 31
+      "7楼5区": 30
      },
      "levelled": {
       "shift": -6,
-      "mean_lead": 15.81
+      "mean_lead": 15.7
      }
     }
    },
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 11.73,
-      "low": 10.28,
-      "high": 13.0,
+      "diff": 11.68,
+      "low": 10.23,
+      "high": 12.96,
       "days": 42
      },
      "checks": {
@@ -3907,14 +3907,14 @@
     },
     "提升树换掉速度规则": {
      "interval": {
-      "diff": 0.88,
-      "low": 0.51,
-      "high": 1.29,
+      "diff": 1.24,
+      "low": 0.84,
+      "high": 1.67,
       "days": 42
      },
      "checks": {
       "全体准时不低于 95%": true,
-      "每个区准时不低于 90%": false,
+      "每个区准时不低于 90%": true,
       "至少短 5 分钟": false,
       "区间不含 0": true
      },
@@ -4141,7 +4141,7 @@
      }
     },
     "速度规则": {
-     "mean_lead": 5.77,
+     "mean_lead": 5.83,
      "ready": 1.0,
      "ready_counting_never": 1.0,
      "worst_area": 1.0,
@@ -4235,7 +4235,7 @@
       "4楼5区": 0,
       "5楼2区": 3,
       "5楼4区": 0,
-      "5楼5区": 3,
+      "5楼5区": 4,
       "6楼1区": 5,
       "6楼2区": 5,
       "6楼4区": 2,
@@ -4247,11 +4247,11 @@
      },
      "levelled": {
       "shift": -3,
-      "mean_lead": 2.99
+      "mean_lead": 3.05
      }
     },
     "提升树": {
-     "mean_lead": 5.24,
+     "mean_lead": 5.38,
      "ready": 0.9985,
      "ready_counting_never": 0.9985,
      "worst_area": 0.9737,
@@ -4346,18 +4346,18 @@
       "5楼2区": 2,
       "5楼4区": -1,
       "5楼5区": 1,
-      "6楼1区": 2,
+      "6楼1区": 4,
       "6楼2区": 6,
-      "6楼4区": 2,
+      "6楼4区": 1,
       "6楼5区": 1,
-      "7楼1区": 3,
+      "7楼1区": 4,
       "7楼2区": 1,
       "7楼4区": 0,
-      "7楼5区": 2
+      "7楼5区": 3
      },
      "levelled": {
-      "shift": -2,
-      "mean_lead": 3.24
+      "shift": -3,
+      "mean_lead": 2.61
      }
     },
     "最近最长一次": {
@@ -4453,9 +4453,9 @@
    "judge": {
     "速度规则换掉每个区一个数": {
      "interval": {
-      "diff": 5.67,
-      "low": 5.22,
-      "high": 6.1,
+      "diff": 5.62,
+      "low": 5.16,
+      "high": 6.05,
       "days": 41
      },
      "checks": {
@@ -4468,9 +4468,9 @@
     },
     "提升树换掉速度规则": {
      "interval": {
-      "diff": 0.53,
-      "low": 0.43,
-      "high": 0.62,
+      "diff": 0.44,
+      "low": 0.35,
+      "high": 0.53,
       "days": 41
      },
      "checks": {
