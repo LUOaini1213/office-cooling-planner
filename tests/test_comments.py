@@ -21,7 +21,9 @@ def test_find_area(text, area):
     ("不够凉", "cooler", False), ("一点也不冷", "none", False), ("不热", "none", False), ("温度调高一点", "warmer", False),
     ("温度太低", "warmer", False), ("空调开低一点", "cooler", False), ("不冷不热正好", "none", False),
     ("我冷他热", "none", True), ("空调漏水了", "none", True), ("今天的热搜", "none", False), ("饮水机没热水了", "none", False),
-    ("打印机卡纸", "none", False), ("空调嗡嗡响，还特别冷", "warmer", True)])
+    ("打印机卡纸", "none", False),
+    ("想去楼下晒晒太阳", "warmer", False), ("太阳晒进来后背全湿", "cooler", False), ("想把外套脱掉", "cooler", False), ("温度别再往下调了", "warmer", False),
+    ("想脱外套", "cooler", False), ("音响声音开大一点", "none", False), ("冷饮机坏了", "none", False), ("忽冷忽热", "none", True), ("空调嗡嗡响，还特别冷", "warmer", True)])
 def test_keyword_rules(text, direction, engineer):
     got = keyword_read(text)
     assert (got["direction"], got["needs_engineer"]) == (direction, engineer)
@@ -113,7 +115,7 @@ def test_raw_answers_are_saved_one_by_one_and_reused(tmp_path, monkeypatch):
 
 
 def test_stored_scores_recompute():
-    for name in ("comments_dev", "comments_exam"):
+    for name in ("comments_dev", "comments_dev2", "comments_exam"):
         path = ROOT / f"results/{name}.json"
         if path.exists():
             old = json.loads(path.read_text(encoding="utf-8"))

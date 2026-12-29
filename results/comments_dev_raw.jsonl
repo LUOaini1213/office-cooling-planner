@@ -1,0 +1,13 @@
+{"id": "dev001", "text": "3楼2区太冷了，温度能不能调高一点", "raw": "{\"area\":\"3楼2区\",\"topic\":\"嫌冷\",\"direction\":\"warmer\",\"strength\":\"strong\",\"needs_engineer\":false}", "seconds": 20.2}
+{"id": "dev002", "text": "5楼4区有点热", "raw": "{\"area\":\"5楼4区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 7.0}
+{"id": "dev003", "text": "七楼一区今天冷死了", "raw": "{\"area\":\"7楼1区\",\"topic\":\"嫌冷\",\"direction\":\"warmer\",\"strength\":\"strong\",\"needs_engineer\":false}", "seconds": 6.1}
+{"id": "dev004", "text": "麻烦把4楼1区的空调开低两度，太热了", "raw": "{\"area\":\"4楼1区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.3}
+{"id": "dev005", "text": "6楼5区稍微有点凉", "raw": "{\"area\":\"6楼5区\",\"topic\":\"温度合适\",\"direction\":\"none\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.1}
+{"id": "dev006", "text": "2楼4区冷气太足，受不了", "raw": "{\"area\":\"2楼4区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"strong\",\"needs_engineer\":false}", "seconds": 6.1}
+{"id": "dev007", "text": "空调开太大了，好冷啊", "raw": "{\"area\":\"没说\",\"topic\":\"嫌冷\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.0}
+{"id": "dev008", "text": "四楼五区下午特别热", "raw": "{\"area\":\"4楼5区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.7}
+{"id": "dev009", "text": "7楼5区不够凉，能再低一点吗", "raw": "{\"area\":\"7楼5区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.5}
+{"id": "dev010", "text": "我在3楼1区，觉得温度偏低", "raw": "{\"area\":\"3楼1区\",\"topic\":\"嫌冷\",\"direction\":\"warmer\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.9}
+{"id": "dev011", "text": "5楼2区很闷很热", "raw": "{\"area\":\"5楼2区\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 7.1}
+{"id": "dev012", "text": "能把空调调高一度吗，6楼2区", "raw": "{\"area\":\"6楼2区\",\"topic\":\"嫌冷\",\"direction\":\"warmer\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.3}
+{"id": "dev013", "text": "今天办公室好热", "raw": "{\"area\":\"没说\",\"topic\":\"嫌热\",\"direction\":\"cooler\",\"strength\":\"mild\",\"needs_engineer\":false}", "seconds": 6.0}

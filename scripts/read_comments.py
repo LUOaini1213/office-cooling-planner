@@ -1,6 +1,7 @@
 """关键词规则和本机小模型各读一遍留言，和标准答案比。模型的原话逐条存盘，断了接着跑。
 
-    python scripts/read_comments.py dev [最多跑几秒]                       # 平时练手的留言
+    python scripts/read_comments.py dev [最多跑几秒]                       # 练手的留言，AI 助手写的
+    python scripts/read_comments.py dev2 [最多跑几秒]                      # 练手的留言，另一个模型写的
     python scripts/read_comments.py exam 留言.jsonl [答案.jsonl] [最多跑几秒]   # 考试，冻结以后由考官跑
 
 每行一条：{"id": …, "text": …}，标准答案是同一行或另一个文件里的 area、direction、strength、needs_engineer
@@ -68,8 +69,9 @@ def report(rows, raw):
 def main():
     args = sys.argv[1:]
     limit = float(args.pop()) if args and args[-1].replace(".", "", 1).isdigit() else 1e9
-    if args == ["dev"]:
-        rows, name = with_answers(read_jsonl(ROOT / "data_comments/dev.jsonl")), "comments_dev"
+    practice = {"dev": "dev.jsonl", "dev2": "dev_by_gemma.jsonl"}
+    if len(args) == 1 and args[0] in practice:
+        rows, name = with_answers(read_jsonl(ROOT / "data_comments" / practice[args[0]])), f"comments_{args[0]}"
     elif args[:1] == ["exam"] and len(args) in (2, 3):
         from final_exam import may_run
         if (RESULTS / "comments_exam.json").exists():
