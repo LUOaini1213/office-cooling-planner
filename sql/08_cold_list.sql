@@ -17,4 +17,4 @@ SELECT *, cold_share >= 0.8 AS sign_reading, nonstop_share >= 2.0 / 3 AS sign_no
             WHEN cold_share >= 0.8 AND nonstop_share >= 2.0 / 3 THEN '建议调高'
             WHEN cold_share >= 0.8 OR nonstop_share >= 2.0 / 3 THEN '先去看一眼'
             ELSE '不动' END AS advice
-FROM share ORDER BY advice, usual_reading;
+FROM share ORDER BY advice, usual_reading, area;
