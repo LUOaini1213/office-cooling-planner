@@ -130,7 +130,7 @@ def test_exam_text_switches_when_the_exam_is_done():
     v = render.values()
     fake = {"target25": stored("seen_mornings.json")["target25"]}
     done = render.exam_values(fake, v)
-    assert "只跑了一次" in done["exam_block"] and "速度规则" in done["headline"] and "还没考" not in done["headline"]
+    assert "只跑了一次" in done["exam_block"] and "速度规则" in done["headline_body"] and "还没考" not in done["headline_body"]
     assert "还没考" in render.exam_values(None, v)["exam_block"]
     failed = json.loads(json.dumps(fake["target25"]))
     j = failed["judge"]["速度规则换掉每个区一个数"]

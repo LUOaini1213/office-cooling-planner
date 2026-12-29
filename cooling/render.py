@@ -130,7 +130,7 @@ def values():
         "night_other": len([u for u in aug["night_units"] if u["area"] == "2楼2区"]),
         "trial_visible": trial["six_against_six"], "trial_swap": trial["six_against_six_swapped"],
         "trial_10": pct(trial["seen_at_10"], 0), "trial_swap_10": pct(trial["swapped_seen_at_10"], 0), "trial_all": trial["more_areas"]["22"],
-        "trial_windows": trial["windows"], "trial_false": pct(trial["false_alarm"], 0),
+        "trial_windows": trial["windows"], "trial_false": pct(trial["false_alarm"]),
         "trial_raise": "、".join(trial["groups"]["raise"]), "trial_leave": "、".join(trial["groups"]["leave"]),
         "seen_events": f"{s['events']:,}", "seen_days": s["days"],
         "seen_area": one(s["methods"]["每个区一个数"]["mean_lead"]), "seen_rule": one(s["methods"]["速度规则"]["mean_lead"]),
@@ -160,7 +160,7 @@ def values():
 def exam_values(exam, v):
     if not exam:
         return {
-            "headline": f"几点开：7 到 8 月的彩排里，看着读数算，平均提前 {v['reh_rule']} 分钟就够，每个区写死一个数要 {v['reh_area']} 分钟；正式的考题封着，还没考。",
+            "headline_body": f"7 到 8 月的彩排里，看着读数算，平均提前 {v['reh_rule']} 分钟就够，每个区写死一个数要 {v['reh_area']} 分钟；正式的考题封着，还没考。",
             "exam_block": "**还没考。** 考题是 2019 年 9 月 1 日到 12 月 27 日午休后的重开。代码冻结以后，由另一个人跑一次 `scripts/final_exam.py --exam`，成绩会自动写进这里。",
             "headline_en": f"In the July–August rehearsal a simple speed rule needed {v['reh_rule']} minutes of lead time on average, against {v['reh_area']} for a fixed lead per area; the sealed exam (lunch restarts, September to December) has not been run yet."}
     r = exam["target25"]
@@ -168,7 +168,7 @@ def exam_values(exam, v):
     never = f"另有 {r['never_cooled']} 次 60 分钟还没降到 25 度，早几分钟开解决不了，没有算进准时的比例；算进去的话，速度规则准时 {pct(rule['ready_counting_never'])}，每个区一个数 {pct(area['ready_counting_never'])}。" if r["never_cooled"] else "每一次都在 60 分钟内降到了 25 度。"
     level = f"把四种办法统一加减几分钟、都拉平到 95% 准时，每个区一个数是 {one(area['levelled']['mean_lead'])} 分钟，速度规则是 {one(rule['levelled']['mean_lead'])} 分钟。" if area["levelled"] and rule["levelled"] else ""
     return {
-        "headline": f"几点开：9 到 12 月 {r['events']:,} 次午休后重开，这批数据只考了一次，速度规则平均提前 {one(rule['mean_lead'])} 分钟，准时 {pct(rule['ready'])}；每个区写死一个数要 {one(area['mean_lead'])} 分钟，准时 {pct(area['ready'])}。按事先定的线，用{r['chosen']}。",
+        "headline_body": f"9 到 12 月 {r['events']:,} 次午休后重开，这批数据只考了一次，速度规则平均提前 {one(rule['mean_lead'])} 分钟，准时 {pct(rule['ready'])}；每个区写死一个数要 {one(area['mean_lead'])} 分钟，准时 {pct(area['ready'])}。按事先定的线，用{r['chosen']}。",
         "exam_block": f"2019 年 9 月 1 日到 12 月 27 日，午休后重开，{r['events']:,} 次，{r['days']} 天，{r['areas']} 个区。代码冻结以后只跑了一次。\n\n"
                       + table(HEAD, method_rows(r, ("最近最长一次",))) + f"\n\n{judged(r)}\n\n{level}{never}",
         "headline_en": f"On {r['events']:,} sealed lunch restarts (September to December 2019, run once), a simple speed rule needed {one(rule['mean_lead'])} minutes of lead time on average with {pct(rule['ready'])} of areas ready on time, against {one(area['mean_lead'])} minutes and {pct(area['ready'])} for a fixed lead per area."}
