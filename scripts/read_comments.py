@@ -13,7 +13,7 @@ import sys
 import time
 
 from _path import ROOT
-from cooling.comments import MODEL, comment_verdict, grade, keyword_read, model_read, ask
+from cooling.comments import MODEL, ask, comment_verdict, grade, keyword_read, model_read, prompt_mark
 
 RESULTS = ROOT / "results"
 
@@ -38,14 +38,18 @@ def with_answers(rows, answers=None):
 
 
 def run(rows, raw_path, stop_at):
-    raw = {r["id"]: r for r in read_jsonl(raw_path)} if raw_path.exists() else {}
+    """逐条问模型。留言和提示词都没变的，用存好的回答。"""
+    mark = prompt_mark()
+    kept = [r for r in read_jsonl(raw_path) if r["prompt"] == mark] if raw_path.exists() else []
+    raw = {r["id"]: r for r in kept}
+    raw_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept), encoding="utf-8", newline="\n")
     for r in rows:
         if r["id"] in raw and raw[r["id"]]["text"] == r["text"]:
             continue
         if time.time() > stop_at:
             return None
         t = time.time()
-        raw[r["id"]] = {"id": r["id"], "text": r["text"], "raw": ask(r["text"]), "seconds": round(time.time() - t, 1)}
+        raw[r["id"]] = {"id": r["id"], "text": r["text"], "prompt": mark, "raw": ask(r["text"]), "seconds": round(time.time() - t, 1)}
         with open(raw_path, "a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(raw[r["id"]], ensure_ascii=False) + "\n")
         print(r["id"], raw[r["id"]]["seconds"], "秒", flush=True)

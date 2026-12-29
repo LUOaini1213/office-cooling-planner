@@ -146,3 +146,7 @@ def test_exam_text_switches_when_the_exam_is_done():
     j = failed["judge"]["速度规则换掉每个区一个数"]
     j["pass"], j["checks"]["每个区准时不低于 90%"], failed["chosen"] = False, False, "每个区一个数"
     assert "没做到“每个区准时不低于 90%”" in render.judged(failed) and "用**每个区一个数**" in render.judged(failed)
+
+
+def test_number_formats():
+    assert (render.pct(0.98765), render.pct(0.5, 0), render.one(12.34)) == ("98.8%", "50%", "12.3")

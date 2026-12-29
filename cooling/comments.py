@@ -8,6 +8,7 @@
 direction 说的是希望温度往哪边走：嫌冷是 warmer，嫌热是 cooler。自相矛盾、和温度无关、已经合适，都是 none。
 needs_engineer：留言自相矛盾，或者说空调本身有毛病（漏水、响、有味）。
 """
+import hashlib
 import json
 import re
 import urllib.request
@@ -82,63 +83,64 @@ def keyword_read(text):
 
 
 # ---------- 本机小模型 ----------
+# 模型只回答“写留言的人觉得冷还是热”。往暖调还是往凉调，由下面的 FEELING 表换算：
+# 第一版让模型自己选 warmer 或 cooler，它常常听懂了冷、却选了 cooler。
 MODEL = "qwen3.5:4b"
 URL = "http://127.0.0.1:11434/api/chat"
-SCHEMA = {"type": "object", "required": ["area", "topic", "direction", "strength", "needs_engineer"], "properties": {
+FEELING = {"冷": WARMER, "热": COOLER, "又冷又热": NONE, "正好": NONE, "没提冷热": NONE}
+SCHEMA = {"type": "object", "required": ["area", "feeling", "strong", "broken"], "properties": {
     "area": {"type": "string", "enum": [*AREAS, "没说"]},
-    "topic": {"type": "string", "enum": ["嫌冷", "嫌热", "自相矛盾", "温度合适", "空调有毛病", "和温度无关"]},
-    "direction": {"type": "string", "enum": [WARMER, COOLER, NONE]},
-    "strength": {"type": "string", "enum": [MILD, STRONG, NONE]},
-    "needs_engineer": {"type": "boolean"}}}
-PROMPT = """你帮空调工程师读办公楼里的留言。只按下面的单子选，不要解释，不要写度数。
+    "feeling": {"type": "string", "enum": list(FEELING)},
+    "strong": {"type": "boolean"},
+    "broken": {"type": "boolean"}}}
+PROMPT = """你帮空调工程师读办公楼里的留言。先想清楚：写留言的人，现在身上觉得冷，还是觉得热？只按下面的单子选，不要解释。
 
-area：留言里说的区，写成“3楼2区”这样。留言没有同时说清哪一楼和哪个区，就写“没说”，不要猜。
-topic：
-- 嫌冷：觉得冷，或者从话里看得出冷。比如加衣服、盖毯子、手僵、吹得头疼、想调高温度、想把空调关小。
-- 嫌热：觉得热，或者从话里看得出热。比如出汗、扇风、闷、想调低温度、想把空调开大、嫌不够凉。
-- 自相矛盾：同一条里又说冷又说热，或者有人要高有人要低。
-- 温度合适：说现在正好，不用动。
-- 空调有毛病：漏水、滴水、响、有怪味，没有说冷热。
-- 和温度无关：说的是别的事。“热搜”“热情”“热水”“冷饮”不是在说室温。
-direction：希望温度往哪边走。嫌冷选 warmer，嫌热选 cooler，其余四种都选 none。
-strength：direction 是 none 就选 none。语气重（太、很、受不了，或者已经穿外套、盖毯子、汗湿）选 strong，否则选 mild。
-needs_engineer：自相矛盾，或者空调有毛病，选 true；其余选 false。
+area：留言里说的区，写成“3楼2区”这样。没有同时说清哪一楼和哪个区，就写“没说”，不要猜。
+
+feeling：
+- 冷：嫌冷。说冷、说凉、说温度低；说冷气太足、风太大、空调开太大；想把空调关小、把温度调高；说这里像冰箱、像冬天；要穿外套、穿毛衣、盖毯子、抱热水袋；手僵、哆嗦、被吹得头疼；觉得外面比屋里暖和。
+- 热：嫌热。说热、说闷、说温度高；说不够凉、冷气不足、像没开空调；想把空调开大、把温度调低；说这里像蒸笼、像烤箱；出汗、扇风、想脱外套。
+- 又冷又热：同一条里有冷也有热，或者有人要高有人要低，看不出该往哪边调。
+- 正好：说现在合适，不用动。
+- 没提冷热：说的是别的事。“热水”“热心”“冷饮”“冷门”不是在说身上冷热。
+
+strong：语气重（太、很、死了、受不了），或者已经穿外套、盖毯子、手僵、汗湿了，就选 true。不然选 false。
+broken：说空调本身坏了、漏水、滴水、有响声、有怪味，选 true。说的是别的东西坏了，选 false。
 
 例子：
-“2楼3区开会冻得直哆嗦” → {"area":"2楼3区","topic":"嫌冷","direction":"warmer","strength":"strong","needs_engineer":false}
-“能凉快一点就好了” → {"area":"没说","topic":"嫌热","direction":"cooler","strength":"mild","needs_engineer":false}
-“1楼4区他喊热我嫌冷” → {"area":"1楼4区","topic":"自相矛盾","direction":"none","strength":"none","needs_engineer":true}
-“复印纸用完了” → {"area":"没说","topic":"和温度无关","direction":"none","strength":"none","needs_engineer":false}"""
+“2楼3区开会冻得直哆嗦” → {"area":"2楼3区","feeling":"冷","strong":true,"broken":false}
+“冷气能不能关小一些” → {"area":"没说","feeling":"冷","strong":false,"broken":false}
+“3楼3区的温度偏低” → {"area":"3楼3区","feeling":"冷","strong":false,"broken":false}
+“能凉快一点就好了” → {"area":"没说","feeling":"热","strong":false,"broken":false}
+“7楼3区衣服都湿透了” → {"area":"7楼3区","feeling":"热","strong":true,"broken":false}
+“1楼4区他喊热我嫌冷” → {"area":"1楼4区","feeling":"又冷又热","strong":false,"broken":false}
+“复印纸用完了” → {"area":"没说","feeling":"没提冷热","strong":false,"broken":false}
+“6楼3区空调一直滴水” → {"area":"6楼3区","feeling":"没提冷热","strong":false,"broken":true}"""
 SAFE = {"area": None, "direction": NONE, "strength": None, "needs_engineer": True}
 
 
+def prompt_mark():
+    """提示词和单子的指纹。改过提示词，以前存的回答就不能再用。"""
+    return hashlib.sha256((MODEL + PROMPT + json.dumps(SCHEMA, ensure_ascii=False)).encode()).hexdigest()[:12]
+
+
 def check(answer, text):
-    """程序检查模型说的话。前后对不上的，一律不改温度，交给工程师。返回 (结果, 有没有被改过)。"""
-    try:
-        area, topic, direction = answer["area"], answer["topic"], answer["direction"]
-        strength, engineer = answer["strength"], bool(answer["needs_engineer"])
-    except (KeyError, TypeError):
-        return dict(SAFE), True
-    if area not in AREAS:
-        area = None
-    elif area != find_area(text):
+    """程序检查模型说的话，再换算成统一的四样。看不懂的，不改温度，交给工程师。"""
+    if not isinstance(answer, dict) or answer.get("feeling") not in FEELING:
+        return dict(SAFE)
+    area = answer.get("area")
+    if area not in AREAS or area != find_area(text):
         area = None                                              # 留言里没写，是模型猜的
-    want = {"嫌冷": WARMER, "嫌热": COOLER}.get(topic, NONE)
-    if direction not in (WARMER, COOLER, NONE) or direction != want:
-        return {**SAFE, "area": area}, True
-    if topic in ("自相矛盾", "空调有毛病"):
-        engineer = True
-    if direction == NONE:
-        strength = None
-    elif strength not in (MILD, STRONG):
-        strength = MILD
-    return {"area": area, "direction": direction, "strength": strength, "needs_engineer": engineer}, False
+    direction = FEELING[answer["feeling"]]
+    return {"area": area, "direction": direction,
+            "strength": None if direction == NONE else STRONG if answer.get("strong") is True else MILD,
+            "needs_engineer": answer["feeling"] == "又冷又热" or answer.get("broken") is True}
 
 
 def ask(text, timeout=300):
     """问一次本机模型，返回原话。不联网。"""
     body = {"model": MODEL, "stream": False, "think": False, "format": SCHEMA, "keep_alive": "5m",
-            "options": {"temperature": 0, "seed": 0, "num_predict": 120, "num_ctx": 2048},
+            "options": {"temperature": 0, "seed": 0, "num_predict": 80, "num_ctx": 2048},
             "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": f"留言：“{text}”"}]}
     req = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -148,10 +150,9 @@ def ask(text, timeout=300):
 def model_read(text, raw=None):
     raw = ask(text) if raw is None else raw
     try:
-        answer = json.loads(raw)
+        return check(json.loads(raw), text)
     except json.JSONDecodeError:
         return dict(SAFE)
-    return check(answer, text)[0]
 
 
 # ---------- 打分 ----------

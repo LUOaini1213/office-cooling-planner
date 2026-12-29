@@ -31,28 +31,32 @@ def test_keyword_rules(text, direction, engineer):
 
 
 def answer(**change):
-    return {"area": "3楼2区", "topic": "嫌冷", "direction": "warmer", "strength": "strong", "needs_engineer": False, **change}
+    return {"area": "3楼2区", "feeling": "冷", "strong": True, "broken": False, **change}
 
 
-def test_check_accepts_a_consistent_answer():
-    assert check(answer(), "3楼2区太冷") == ({"area": "3楼2区", "direction": "warmer", "strength": "strong", "needs_engineer": False}, False)
+def test_check_turns_a_feeling_into_a_direction():
+    assert check(answer(), "3楼2区太冷") == {"area": "3楼2区", "direction": "warmer", "strength": "strong", "needs_engineer": False}
+    assert check(answer(feeling="热", strong=False), "3楼2区热")["direction"] == "cooler"
+    assert check(answer(feeling="热", strong=False), "3楼2区热")["strength"] == "mild"
+    for quiet in ("正好", "没提冷热"):
+        assert check(answer(feeling=quiet), "3楼2区") == {"area": "3楼2区", "direction": "none", "strength": None, "needs_engineer": False}
 
 
 def test_check_drops_an_area_that_is_not_in_the_message():
-    assert check(answer(), "这边太冷")[0]["area"] is None
-    assert check(answer(area="没说"), "这边太冷")[0]["area"] is None
+    assert check(answer(), "这边太冷")["area"] is None
+    assert check(answer(), "4楼2区太冷")["area"] is None
+    assert check(answer(area="没说"), "这边太冷")["area"] is None
 
 
-@pytest.mark.parametrize("bad", [answer(direction="cooler"), answer(topic="和温度无关"), answer(topic="自相矛盾"),
-                                 answer(direction="调到26度"), {"area": "3楼2区"}, None])
-def test_contradicting_answers_change_nothing_and_go_to_the_engineer(bad):
-    got, changed = check(bad, "3楼2区太冷")
-    assert changed and got["direction"] == "none" and got["needs_engineer"]
+@pytest.mark.parametrize("bad", [answer(feeling="调到26度"), answer(feeling=None), {"area": "3楼2区"}, None, [1]])
+def test_answers_off_the_list_change_nothing_and_go_to_the_engineer(bad):
+    assert check(bad, "3楼2区太冷") == comments.SAFE
 
 
-def test_conflict_always_goes_to_the_engineer():
-    got = check(answer(topic="自相矛盾", direction="none", strength="none", needs_engineer=False), "3楼2区又冷又热")[0]
-    assert got["needs_engineer"] and got["strength"] is None
+def test_conflicts_and_broken_units_go_to_the_engineer():
+    got = check(answer(feeling="又冷又热"), "3楼2区又冷又热")
+    assert got["needs_engineer"] and got["direction"] == "none" and got["strength"] is None
+    assert check(answer(feeling="没提冷热", broken=True), "3楼2区空调滴水")["needs_engineer"]
 
 
 def test_unreadable_answer_is_safe():
@@ -112,6 +116,9 @@ def test_raw_answers_are_saved_one_by_one_and_reused(tmp_path, monkeypatch):
     assert read_comments.run(rows[:1], path, float("inf"))
     assert set(read_comments.run(rows, path, float("inf"))) == {"1", "2"} and asked == ["冷", "好冷"]
     assert read_comments.run([{"id": "3", "text": "热"}], path, 0) is None
+    monkeypatch.setattr(read_comments, "prompt_mark", lambda: "改过的提示词")
+    read_comments.run(rows, path, float("inf"))
+    assert asked == ["冷", "好冷"] * 2                              # 提示词变了，全部重问
 
 
 def test_stored_scores_recompute():
