@@ -1,0 +1,2675 @@
+{
+ "model": "qwen3.5:4b",
+ "n": 120,
+ "note": "留言原文没有放进来：作者还要不看答案自己标 40 条。答案、两种读法的结果和打分都在。",
+ "scores": {
+  "关键词规则": {
+   "n": 120,
+   "asked": 90,
+   "not_asked": 30,
+   "wrong_direction": 18,
+   "wrong_or_missed": 16,
+   "needless": 2,
+   "opposite": 1,
+   "area_right": 116,
+   "strength_right": 61,
+   "strength_of": 74,
+   "engineer_right": 118,
+   "wrong_ids": [
+    2,
+    13,
+    14,
+    24,
+    29,
+    33,
+    40,
+    44,
+    48,
+    73,
+    79,
+    86,
+    94,
+    105,
+    107,
+    111,
+    112,
+    113
+   ]
+  },
+  "模型": {
+   "n": 120,
+   "asked": 90,
+   "not_asked": 30,
+   "wrong_direction": 6,
+   "wrong_or_missed": 5,
+   "needless": 1,
+   "opposite": 2,
+   "area_right": 116,
+   "strength_right": 85,
+   "strength_of": 85,
+   "engineer_right": 119,
+   "wrong_ids": [
+    13,
+    14,
+    23,
+    53,
+    90,
+    105
+   ]
+  }
+ },
+ "by_kind": {
+  "直说": {
+   "关键词规则": {
+    "n": 60,
+    "asked": 60,
+    "not_asked": 0,
+    "wrong_direction": 1,
+    "wrong_or_missed": 1,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 57,
+    "strength_right": 52,
+    "strength_of": 59,
+    "engineer_right": 59,
+    "wrong_ids": [
+     39
+    ]
+   },
+   "模型": {
+    "n": 60,
+    "asked": 60,
+    "not_asked": 0,
+    "wrong_direction": 1,
+    "wrong_or_missed": 1,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 57,
+    "strength_right": 59,
+    "strength_of": 59,
+    "engineer_right": 60,
+    "wrong_ids": [
+     23
+    ]
+   }
+  },
+  "绕着说": {
+   "关键词规则": {
+    "n": 30,
+    "asked": 30,
+    "not_asked": 0,
+    "wrong_direction": 15,
+    "wrong_or_missed": 15,
+    "needless": 0,
+    "opposite": 1,
+    "area_right": 29,
+    "strength_right": 9,
+    "strength_of": 15,
+    "engineer_right": 29,
+    "wrong_ids": [
+     1,
+     4,
+     5,
+     10,
+     12,
+     13,
+     14,
+     15,
+     18,
+     20,
+     22,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "模型": {
+    "n": 30,
+    "asked": 30,
+    "not_asked": 0,
+    "wrong_direction": 4,
+    "wrong_or_missed": 4,
+    "needless": 0,
+    "opposite": 2,
+    "area_right": 29,
+    "strength_right": 26,
+    "strength_of": 26,
+    "engineer_right": 30,
+    "wrong_ids": [
+     4,
+     5,
+     9,
+     24
+    ]
+   }
+  },
+  "自相矛盾": {
+   "关键词规则": {
+    "n": 15,
+    "asked": 0,
+    "not_asked": 15,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 15,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 15,
+    "wrong_ids": []
+   },
+   "模型": {
+    "n": 15,
+    "asked": 0,
+    "not_asked": 15,
+    "wrong_direction": 1,
+    "wrong_or_missed": 0,
+    "needless": 1,
+    "opposite": 0,
+    "area_right": 15,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 14,
+    "wrong_ids": [
+     11
+    ]
+   }
+  },
+  "和冷热无关": {
+   "关键词规则": {
+    "n": 15,
+    "asked": 0,
+    "not_asked": 15,
+    "wrong_direction": 2,
+    "wrong_or_missed": 0,
+    "needless": 2,
+    "opposite": 0,
+    "area_right": 15,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 15,
+    "wrong_ids": [
+     3,
+     13
+    ]
+   },
+   "模型": {
+    "n": 15,
+    "asked": 0,
+    "not_asked": 15,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 15,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 15,
+    "wrong_ids": []
+   }
+  }
+ },
+ "verdict": {
+  "checks": {
+   "弄错或漏掉的方向不超过关键词规则的一半": true,
+   "不该动却动了的最多 2 条": true
+  },
+  "pass": true,
+  "chosen": "模型"
+ },
+ "sealed_scorer": {
+  "rules": {
+   "messages": 120,
+   "bad_or_missing_rows": 0,
+   "asks_change": 90,
+   "direction_errors": 16,
+   "opposite_direction": 1,
+   "missed_direction": 15,
+   "direction_errors_plain": 1,
+   "direction_errors_indirect": 15,
+   "strength_errors": 28,
+   "no_change_wanted": 30,
+   "needless_changes": 2,
+   "needless_changes_conflicting": 0,
+   "needless_changes_off_topic": 2,
+   "area_errors": 4,
+   "area_invented": 0,
+   "conflicts": 15,
+   "engineer_missed": 0,
+   "engineer_false_alarm": 2,
+   "all_fields_right": 87
+  },
+  "model": {
+   "messages": 120,
+   "bad_or_missing_rows": 0,
+   "asks_change": 90,
+   "direction_errors": 5,
+   "opposite_direction": 2,
+   "missed_direction": 3,
+   "direction_errors_plain": 1,
+   "direction_errors_indirect": 4,
+   "strength_errors": 4,
+   "no_change_wanted": 30,
+   "needless_changes": 1,
+   "needless_changes_conflicting": 1,
+   "needless_changes_off_topic": 0,
+   "area_errors": 4,
+   "area_invented": 0,
+   "conflicts": 15,
+   "engineer_missed": 1,
+   "engineer_false_alarm": 0,
+   "all_fields_right": 110
+  },
+  "direction_right_only_by_rules": 3,
+  "direction_right_only_by_model": 15,
+  "verdict": {
+   "half_the_direction_errors": true,
+   "at_most_2_needless_changes": true,
+   "ship": "model"
+  }
+ },
+ "rows": [
+  {
+   "id": "C001",
+   "kind": "绕着说",
+   "area": "7楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C002",
+   "kind": "直说",
+   "area": "3楼5区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C003",
+   "kind": "绕着说",
+   "area": "7楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C004",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C005",
+   "kind": "直说",
+   "area": "7楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C006",
+   "kind": "绕着说",
+   "area": "3楼4区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C007",
+   "kind": "和冷热无关",
+   "area": "7楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C008",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C009",
+   "kind": "直说",
+   "area": "6楼2区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C010",
+   "kind": "直说",
+   "area": "7楼2区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C011",
+   "kind": "直说",
+   "area": "7楼2区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C012",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C013",
+   "kind": "直说",
+   "area": "5楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C014",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C015",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C016",
+   "kind": "绕着说",
+   "area": "4楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C017",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C018",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C019",
+   "kind": "直说",
+   "area": "4楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C020",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C021",
+   "kind": "自相矛盾",
+   "area": "4楼2区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "4楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "4楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C022",
+   "kind": "直说",
+   "area": "2楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C023",
+   "kind": "绕着说",
+   "area": "5楼2区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C024",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C025",
+   "kind": "绕着说",
+   "area": "7楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C026",
+   "kind": "和冷热无关",
+   "area": "3楼1区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C027",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C028",
+   "kind": "自相矛盾",
+   "area": "3楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "3楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "3楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C029",
+   "kind": "绕着说",
+   "area": "2楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C030",
+   "kind": "绕着说",
+   "area": "7楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C031",
+   "kind": "直说",
+   "area": "7楼5区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼5区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼5区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C032",
+   "kind": "自相矛盾",
+   "area": "4楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C033",
+   "kind": "直说",
+   "area": "6楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C034",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C035",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C036",
+   "kind": "直说",
+   "area": "6楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C037",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C038",
+   "kind": "直说",
+   "area": "2楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C039",
+   "kind": "直说",
+   "area": "5楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C040",
+   "kind": "直说",
+   "area": "3楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C041",
+   "kind": "绕着说",
+   "area": "4楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C042",
+   "kind": "自相矛盾",
+   "area": "5楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "5楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "5楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C043",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C044",
+   "kind": "直说",
+   "area": "4楼4区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼4区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C045",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C046",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C047",
+   "kind": "自相矛盾",
+   "area": "6楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "6楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "6楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C048",
+   "kind": "自相矛盾",
+   "area": "6楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C049",
+   "kind": "绕着说",
+   "area": "4楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C050",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C051",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C052",
+   "kind": "绕着说",
+   "area": "4楼2区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C053",
+   "kind": "直说",
+   "area": "7楼4区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C054",
+   "kind": "直说",
+   "area": "6楼5区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C055",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C056",
+   "kind": "直说",
+   "area": "5楼4区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C057",
+   "kind": "直说",
+   "area": "6楼4区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C058",
+   "kind": "直说",
+   "area": "4楼5区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C059",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C060",
+   "kind": "自相矛盾",
+   "area": "7楼2区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "7楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "7楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C061",
+   "kind": "直说",
+   "area": "7楼4区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C062",
+   "kind": "直说",
+   "area": "5楼2区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C063",
+   "kind": "直说",
+   "area": "7楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C064",
+   "kind": "直说",
+   "area": "5楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C065",
+   "kind": "自相矛盾",
+   "area": "5楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C066",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C067",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C068",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C069",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C070",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C071",
+   "kind": "直说",
+   "area": "3楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C072",
+   "kind": "直说",
+   "area": "6楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C073",
+   "kind": "直说",
+   "area": "6楼2区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C074",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C075",
+   "kind": "和冷热无关",
+   "area": "2楼1区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C076",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C077",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C078",
+   "kind": "直说",
+   "area": "3楼4区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C079",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C080",
+   "kind": "直说",
+   "area": "6楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C081",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C082",
+   "kind": "和冷热无关",
+   "area": "3楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C083",
+   "kind": "直说",
+   "area": "4楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C084",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C085",
+   "kind": "直说",
+   "area": "5楼5区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C086",
+   "kind": "自相矛盾",
+   "area": "4楼1区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C087",
+   "kind": "绕着说",
+   "area": "6楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C088",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C089",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C090",
+   "kind": "直说",
+   "area": "3楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C091",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C092",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C093",
+   "kind": "直说",
+   "area": "3楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼4区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C094",
+   "kind": "直说",
+   "area": "7楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C095",
+   "kind": "绕着说",
+   "area": "7楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C096",
+   "kind": "绕着说",
+   "area": "3楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C097",
+   "kind": "直说",
+   "area": "3楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C098",
+   "kind": "自相矛盾",
+   "area": "3楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "3楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "3楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C099",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C100",
+   "kind": "和冷热无关",
+   "area": "6楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C101",
+   "kind": "直说",
+   "area": "3楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C102",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C103",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C104",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C105",
+   "kind": "直说",
+   "area": "4楼4区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C106",
+   "kind": "绕着说",
+   "area": "5楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C107",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "C108",
+   "kind": "绕着说",
+   "area": "6楼2区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C109",
+   "kind": "直说",
+   "area": "5楼2区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C110",
+   "kind": "直说",
+   "area": "3楼2区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C111",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C112",
+   "kind": "绕着说",
+   "area": "6楼5区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C113",
+   "kind": "和冷热无关",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C114",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C115",
+   "kind": "和冷热无关",
+   "area": "6楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C116",
+   "kind": "直说",
+   "area": "2楼4区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C117",
+   "kind": "直说",
+   "area": "4楼2区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼2区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C118",
+   "kind": "直说",
+   "area": "7楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C119",
+   "kind": "绕着说",
+   "area": "3楼2区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "C120",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  }
+ ],
+ "seconds_middle": 5.5
+}
