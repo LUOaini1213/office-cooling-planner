@@ -1,7 +1,7 @@
 {
- "tests": 156,
- "total": 74,
- "caught": 74,
+ "tests": 160,
+ "total": 76,
+ "caught": 76,
  "mutants": [
   {
    "key": [
@@ -204,8 +204,17 @@
   {
    "key": [
     "cooling/methods.py",
-    "return max(0.0, reading - target) * pace",
-    "return (reading - target) * pace"
+    "round(max(0.0, reading - target) * pace, 2)",
+    "round((reading - target) * pace, 2)"
+   ],
+   "caught": true,
+   "by": "methods"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "return round(reading, 1), round(",
+    "return round(reading, 2), round("
    ],
    "caught": true,
    "by": "methods"
@@ -593,6 +602,15 @@
     "cooling/comments.py",
     "model[\"wrong_or_missed\"] <= 0.5 * rules[\"wrong_or_missed\"]",
     "model[\"wrong_or_missed\"] <= rules[\"wrong_or_missed\"]"
+   ],
+   "caught": true,
+   "by": "comments"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "fewer = model[\"wrong_or_missed\"] < rules[\"wrong_or_missed\"]",
+    "fewer = True"
    ],
    "caught": true,
    "by": "comments"
