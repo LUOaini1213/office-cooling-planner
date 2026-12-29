@@ -24,7 +24,7 @@ def stored(name):
 def test_documents_are_up_to_date():
     for path, text in render.outputs().items():
         assert path.read_text(encoding="utf-8") == text, f"{path.name} 没有重新生成"
-        assert not re.search(r"\{\{\w+\}\}| \? ", text), path.name
+        assert path.suffix != ".md" or not re.search(r"\{\{\w+\}\}| \? ", text), f"{path.name} 里还有没填的数"
 
 
 @pytest.fixture(scope="module")

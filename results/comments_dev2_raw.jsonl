@@ -1,0 +1,2 @@
+{"id": "g001", "text": "3楼2区：物业叔叔，这楼太冷了，能加点暖气吗？谢谢！", "prompt": "0775420e10b5", "raw": "{\"area\":\"3楼2区\",\"feeling\":\"冷\",\"strong\":false,\"broken\":false}", "seconds": 6.2}
+{"id": "g002", "text": "6楼5区留言： 你们物业，冷死人了！这楼到底没暖气啊！", "prompt": "0775420e10b5", "raw": "{\"area\":\"6楼5区\",\"feeling\":\"冷\",\"strong\":true,\"broken\":false}", "seconds": 5.9}
