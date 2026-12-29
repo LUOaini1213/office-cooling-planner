@@ -142,6 +142,9 @@ def values():
         "reh_rule": one(lunch["methods"]["速度规则"]["mean_lead"]), "reh_area": one(lunch["methods"]["每个区一个数"]["mean_lead"]),
         "reh_evening": one(morning["methods"]["头天傍晚估"]["mean_lead"]), "reh_morning_rule": one(morning["methods"]["速度规则"]["mean_lead"]),
         "level_area": one(lunch["methods"]["每个区一个数"]["levelled"]["mean_lead"]), "level_rule": one(lunch["methods"]["速度规则"]["levelled"]["mean_lead"]),
+        "gap26_lunch": one(next(r for r in reh["target26"] if r["kind"] == "午休")["judge"]["速度规则换掉每个区一个数"]["interval"]["diff"]),
+        "gap26_seen": one(seen["target26"]["judge"]["速度规则换掉每个区一个数"]["interval"]["diff"]),
+        "same26": "结论一样" if {r["chosen"] for r in [*reh["target26"], seen["target26"]]} == {lunch["chosen"]} == {s["chosen"]} else "结论不全一样",
         "later_morning": reh["later_by_ten"]["早上"]["extra_minutes"], "later_lunch": reh["later_by_ten"]["午休"]["extra_minutes"],
         "cold_table": table(["区", "平时读数", "几乎没停的日子", "建议"], [[r["area"], f"{one(r['usual_reading'])} 度", pct(r["nonstop_share"], 0), r["advice"]]
                              for r in sorted(raise_ + look, key=lambda r: (r["advice"] != RAISE, r["usual_reading"]))]),
