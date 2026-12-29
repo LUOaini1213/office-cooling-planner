@@ -79,7 +79,9 @@ def test_weekends_and_blips_are_not_restarts(con):
 
 
 def test_fan_alone_is_not_cooling(con):
+    power(con, 1, "05 07:47", "05 08:06")                          # 星期三早上先吹 20 分钟风
     events.prepare(con)                                            # 4楼5区每小时头 15 分钟只有风扇在转
+    assert find(con, "早上")["2019-06-05 07:47:00"]["comp_after"] == 20
     assert {e["comp_after"] for e in find(con, "午休", "4楼5区").values()} == {15}
 
 

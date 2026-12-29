@@ -1,7 +1,7 @@
 {
- "tests": 160,
- "total": 76,
- "caught": 76,
+ "tests": 194,
+ "total": 125,
+ "caught": 125,
  "mutants": [
   {
    "key": [
@@ -686,6 +686,447 @@
    ],
    "caught": true,
    "by": "docs"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "{num(cols.get('degC'), 'DECIMAL(5,2)')}",
+    "{num(cols.get('RH%'), 'DECIMAL(5,2)')}"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "return f\"{floor}楼{zone}区\"",
+    "return f\"{zone}楼{floor}区\""
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "cooling/load.py",
+    "{num(cols[unit], 'DECIMAL(6,2)')}",
+    "{num(cols[unit], 'DECIMAL(6,0)')}"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/01_main_unit.sql",
+    "WHERE ts < $learn_end GROUP",
+    "GROUP"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/01_main_unit.sql",
+    "WHEN area = '2楼2区' THEN 1.5 ELSE",
+    "WHEN area = '2楼2区' THEN 0.5 ELSE"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/02_run.sql",
+    "kw >= off_kw",
+    "kw >= off_kw * 60"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/03_morning_start.sql",
+    "TIME '10:00'",
+    "TIME '14:00'"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/03_morning_start.sql",
+    "u.kw >= m.comp_kw",
+    "u.kw >= m.off_kw"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/04_lunch_restart.sql",
+    "isodow(first_ts) <= 5",
+    "isodow(first_ts) <= 7"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/04_lunch_restart.sql",
+    "AND minutes >= 10",
+    ""
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "e.start_ts + INTERVAL 60 MINUTE",
+    "e.start_ts + INTERVAL 180 MINUTE"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "median(temp) FILTER (k BETWEEN -4 AND 0)",
+    "median(temp) FILTER (k BETWEEN 0 AND 4)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/05_cooldown.sql",
+    "temp <= 26)",
+    "temp <= 25)"
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    "last5 AS (PARTITION BY kind, area ORDER BY start_ts ROWS BETWEEN 5 PRECEDING AND 1 PRECEDING)",
+    "last5 AS (PARTITION BY kind, area ORDER BY start_ts ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    "w AS (PARTITION BY kind, area ORDER",
+    "w AS (PARTITION BY area ORDER"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/06_recent_pace.sql",
+    "w AS (PARTITION BY kind, area ORDER",
+    "w AS (PARTITION BY kind ORDER"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/events.py",
+    "INTERVAL 390 MINUTE",
+    "INTERVAL 465 MINUTE"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/methods.py",
+    "ok = [e for e in learn if cooled(e) and",
+    "ok = [e for e in learn if"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "np.quantile(diffs, 0.025)",
+    "np.quantile(diffs, 0.25)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "rule = day_interval(test, lead[\"每个区一个数\"], lead[\"速度规则\"])",
+    "rule = day_interval(test, lead[\"全楼一个数\"], lead[\"速度规则\"])"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "**verdict(out[\"速度规则\"], rule)",
+    "**verdict(out[\"每个区一个数\"], rule)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/evaluate.py",
+    "- 390",
+    "- 330"
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "cooling/config.py",
+    "BAD_SENSOR = {\"5楼1区\"}",
+    "BAD_SENSOR = {\"5楼2区\"}"
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "cooling/config.py",
+    "SENSORS_BACK = date(2019, 3, 7)",
+    "SENSORS_BACK = date(2018, 7, 1)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/07_area_day.sql",
+    "HAVING count(*) >= 200",
+    "HAVING count(*) >= 1"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/07_area_day.sql",
+    "isodow(u.ts) <= 5",
+    "isodow(u.ts) <= 7"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/09_night_units.sql",
+    "'先问再关：可能是设备间' ELSE",
+    "'可以关' ELSE"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/09_night_units.sql",
+    "TIME '22:00' OR ts::TIME < TIME '05:00'",
+    "TIME '22:00' OR ts::TIME < TIME '08:00'"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/10_kwh_by_reading.sql",
+    "FILTER (temp < 22) / sum",
+    "FILTER (temp < 23) / sum"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/11_before_opening.sql",
+    "HAVING max(u.kw - m.off_kw) < 0",
+    ""
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/12_after_lunch_stop.sql",
+    "first_ts < DATE '2019-09-01'",
+    "first_ts < DATE '2020-01-01'"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/13_weekly_kwh.sql",
+    "sum(ac_kw) / 60 AS kwh",
+    "sum(ac_kw) AS kwh"
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "sql/14_day_curve.sql",
+    "// 10)",
+    "// 15)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/15_kwh_by_area.sql",
+    "TIME '22:00' OR ts::TIME < TIME '05:00'), 0)",
+    "TIME '17:00' OR ts::TIME < TIME '05:00'), 0)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "sql/15_kwh_by_area.sql",
+    "::DOUBLE / 60, 0) AS kwh,",
+    "::DOUBLE, 0) AS kwh,"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "scripts/make_plan.py",
+    "before = workday_before(day)",
+    "before = day"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "scripts/make_plan.py",
+    "while day.isoweekday() > 5:",
+    "while False:"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "scripts/make_plan.py",
+    "if day >= EXAM[0]:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/plan.py",
+    "if e[\"day\"] < learn_end",
+    "if True"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/render.py",
+    "by_model = bool(exam and exam[\"verdict\"][\"pass\"] and dev)",
+    "by_model = bool(exam and dev)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "templates/page.html",
+    "- lead(a)));",
+    "+ lead(a)));"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "templates/page.html",
+    "filter(r => r.area === a.area)",
+    "filter(r => true)"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/trial.py",
+    "10: 2.228",
+    "10: 1.228"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/trial.py",
+    "bigger = set(np.random.default_rng(seed).permutation(len(pairs))[:len(pairs) // 2].tolist())",
+    "bigger = set()"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "cooling/comments.py",
+    "None if direction == NONE else STRONG if",
+    "STRONG if"
+   ],
+   "caught": true,
+   "by": "别的测试"
+  },
+  {
+   "key": [
+    "cooling/plan.py",
+    "min(MAX_LEAD, max(0, margin + SPARE))",
+    "min(MAX_LEAD, max(0, margin))"
+   ],
+   "caught": true,
+   "by": "plan"
+  },
+  {
+   "key": [
+    "cooling/plan.py",
+    "if area != \"全楼\":",
+    "if area in {e[\"area\"] for e in today}:"
+   ],
+   "caught": true,
+   "by": "plan"
+  },
+  {
+   "key": [
+    "templates/page.html",
+    "a.plan ? a.plan.fixed.lead : null",
+    "a.plan ? (a.plan.reading || a.plan.fixed).lead : null"
+   ],
+   "caught": true,
+   "by": "second_look"
+  },
+  {
+   "key": [
+    "scripts/make_plan.py",
+    "if area in ASK_FIRST:",
+    "if False:"
+   ],
+   "caught": true,
+   "by": "second_look"
   }
  ]
 }

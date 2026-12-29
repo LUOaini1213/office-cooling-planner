@@ -132,7 +132,7 @@ MUTANTS = [
     ('sql/14_day_curve.sql', '// 10)', '// 15)', "second_look"),
     ('sql/15_kwh_by_area.sql', "TIME '22:00' OR ts::TIME < TIME '05:00'), 0)", "TIME '17:00' OR ts::TIME < TIME '05:00'), 0)", "second_look"),
     ('sql/15_kwh_by_area.sql', '::DOUBLE / 60, 0) AS kwh,', '::DOUBLE, 0) AS kwh,', "second_look"),
-    ('scripts/make_plan.py', '"last_day": before}', '"last_day": day}', "second_look"),
+    ('scripts/make_plan.py', 'before = workday_before(day)', 'before = day', "second_look"),
     ('scripts/make_plan.py', 'while day.isoweekday() > 5:', 'while False:', "second_look"),
     ('scripts/make_plan.py', 'if day >= EXAM[0]:', 'if False:', "second_look"),
     ('cooling/plan.py', 'if e["day"] < learn_end', 'if True', "second_look"),

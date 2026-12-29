@@ -210,7 +210,7 @@ python scripts/mutation_check.py     # 故意改坏代码，看测试会不会�
 python checks/recount.py             # 从原始文件另算一遍，要另装 pandas
 ```
 
-测试 160 项。故意改坏代码 76 处，76 处被测试发现。
+测试 194 项。故意改坏代码 125 处，125 处被测试发现。
 
 ## 谁核对过
 
