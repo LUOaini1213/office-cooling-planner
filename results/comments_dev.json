@@ -25,9 +25,9 @@
    "needless": 0,
    "opposite": 0,
    "area_right": 64,
-   "strength_right": 32,
+   "strength_right": 31,
    "strength_of": 42,
-   "engineer_right": 64,
+   "engineer_right": 63,
    "wrong_ids": []
   }
  },
@@ -86,7 +86,7 @@
     "needless": 0,
     "opposite": 0,
     "area_right": 20,
-    "strength_right": 16,
+    "strength_right": 15,
     "strength_of": 20,
     "engineer_right": 20,
     "wrong_ids": []
@@ -148,18 +148,18 @@
     "area_right": 12,
     "strength_right": 0,
     "strength_of": 0,
-    "engineer_right": 12,
+    "engineer_right": 11,
     "wrong_ids": []
    }
   }
  },
  "verdict": {
   "checks": {
-   "弄错或漏掉的方向不超过关键词规则的一半": true,
+   "弄错或漏掉的方向不超过关键词规则的一半": false,
    "不该动却动了的最多 2 条": true
   },
-  "pass": true,
-  "chosen": "模型"
+  "pass": false,
+  "chosen": "关键词规则"
  },
  "rows": [
   {
@@ -998,7 +998,7 @@
    "model_said": {
     "area": "2楼4区",
     "direction": "warmer",
-    "strength": "mild",
+    "strength": "strong",
     "needs_engineer": false
    }
   },
@@ -1419,7 +1419,7 @@
     "area": "7楼4区",
     "direction": "none",
     "strength": null,
-    "needs_engineer": true
+    "needs_engineer": false
    }
   },
   {
@@ -1507,5 +1507,5 @@
    }
   }
  ],
- "seconds_middle": 6.0
+ "seconds_middle": 6.5
 }
