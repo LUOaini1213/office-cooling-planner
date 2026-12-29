@@ -27,40 +27,55 @@ def find_area(text):
 
 
 # ---------- 关键词规则 ----------
-# 先把容易看错的词拿掉（“热搜”不是热，“冷饮机”不是冷），再看要求，再看感受
-DECOYS = r"热搜|热情|热闹|热线|热门|热心|热点|热爱|冷餐|冷饮|冷水|冷门|冷静|冷清|冷冻柜|冷藏|热水器|(没有?|缺)热水了?|冰箱(坏|不|里|满)|冰水|冰块"
-FINE = r"不冷也?不热|正合适|刚刚好|刚好|正好|很舒服|挺舒服|挺好的|温度合适"
+# 一共四步：拿掉容易看错的词；看是不是说正合适；看有没有提要求；看有没有说感受。两边都有就是自相矛盾。
+DECOYS = (r"热搜|热情|热闹|热线|热门|热心|热点|热爱|热播|热帖|热销|热狗|热身|加热|预热|发热(?!水)|热敷|热水(?!袋)|热(不了|一下|个)?(饭|菜|豆浆|牛奶|咖啡)"
+          r"|冷餐|冷饮|冷水|冷门|冷静|冷清|冷笑话|冷场|冷战|冷知识|冷链|冷冻|冷藏|冷不丁"
+          r"|冰箱(?=坏|不|里|满|没|门|该|的)|冰(水|块|可乐|咖啡|美式|淇淋|棒|镇|的)")
+FINE = r"不冷也?不热|(正|很|挺|刚)(合适|舒服|好)|刚刚好|挺好的|温度合适"
+MACHINE = r"空调|冷气|风口|出风|风机|温控|遥控"
 FAULT = r"漏水|滴水|异响|嗡嗡|噪音|噪声|很吵|吵得|咔咔|霉味|异味|怪味|臭味|冒烟|不出风|坏了|没反应|遥控"
-TOO_WARM = [r"不够(冷|凉)", r"(不|没|没有)(怎么)?(制冷|凉快)", r"(温度|空调|冷气)?.{0,6}(调|开|降|再)(得)?(低|凉)", r"(低|凉)(一)?(点|些|度|两度)(吧|吗|好)?$",
-            r"冷气.{0,4}(不足|不够)", r"(空调|冷气|风).{0,6}(开大|调大|开强)", r"温度.{0,4}(太|有点|偏|过|好|很)高", r"偏高"]
-TOO_COLD = [r"不(够)?暖和?", r"(温度|空调|冷气)?.{0,6}(调|开|升|再)(得)?(高|暖)", r"(高|暖)(一)?(点|些)(吧|吗|好)?$", r"(空调|冷气|风).{0,6}(关小|开小|调小|关掉|太足|太大|太猛)",
-            r"温度.{0,6}(太|有点|偏|过|好|很)?低", r"开(得)?太大"]
-HOT = r"热|闷|汗|蒸笼|桑拿|烤|扇风|扇子|风扇|中暑|晒|脱外套|粘身"
-COLD = r"冷(?!气)|凉(?!快)|冻|冰|发抖|哆嗦|外套|毛衣|毯|披肩|围巾|羽绒|僵|喷嚏|感冒|着凉|暖宝宝|热水袋|吹得?头(疼|痛)|多穿"
-HEAVY = r"太|很|好(冷|热|闷)|非常|特别|死了|受不了|不行|要命|极|实在|冰箱|蒸笼|桑拿|发抖|哆嗦|僵|毛衣|外套|湿|冒汗|疼|痛"
+NOT_AIR = r"声音|音量|音响|音乐|灯|屏幕|字体|水龙头"           # 说的是这些东西的“开大、关小、调高、调低”，不算
+WANT_COOLER = [                                                     # 话里的意思是嫌热
+    r"不够(冷|凉)", r"(不|没|没有)(怎么)?(制冷|凉快|冷气)", r"感觉不到(冷气|凉)", r"冷气.{0,4}(不足|不够|没有)",
+    r"(调|开|降|再)(得)?(低|凉)", r"降(一)?(点|些|下)?温", r"(低|凉)(一)?(点|些|度|两度)(吧|吗|嘛|好)?$",
+    r"(开|调)(得)?(大|强)(一)?(点|些)", r"要(开|调)大", r"空调.{0,8}(没开|没有开|打开|开一下|开开)",
+    r"(风|出风)(量)?(太|有点|好)?小", r"温度.{0,4}(太|有点|偏|过|好|很)高", r"偏高"]
+WANT_WARMER = [                                                     # 话里的意思是嫌冷
+    r"不(够)?暖和?", r"(还|更)暖和", r"(调|开|升|再)(得)?(高|暖)", r"(高|暖)(一)?(点|些)(吧|吗|嘛|好)?$", r"升(一)?(点|些|下)?温",
+    r"(关|开|调)(得)?小", r"(关掉?|关一下|别开|少开|关了)(一会儿)?(空调|冷气)", r"(空调|冷气).{0,6}(关掉|关一下|关了吧|关一会)",
+    r"(空调|冷气|风).{0,6}(太足|很足|好足|太大|太猛|太强|太冲)", r"开(得)?太(大|足|低)", r"温度.{0,6}(太|有点|偏|过|好|很)?低"]
+HOT = (r"热|闷|汗|蒸笼|桑拿|火炉|烤|火焰山|扇风|扇子|风扇|扇扇|中暑|晒|(想|得|都|要|把)?.{0,2}脱(外套|衣服)|粘身|黏糊|粘糊|湿透|后背.{0,4}湿"
+       r"|[透喘]不过气|解开?(扣子|领口|领带)|冰袋|赤膊|卷起?袖子")
+COLD = (r"冷(?!气)|凉(?!快|爽)|冻|冰|寒|发抖|打颤|哆嗦|外套|毛衣|毯|披肩|披(着|上|件)|围巾|羽绒|棉袄|大衣|秋裤|手套|裹|僵|搓手|捂|鸡皮疙瘩|缩成|缩着"
+        r"|喷嚏|鼻涕|感冒|着凉|暖宝宝|热水袋|姜茶|吹得?.{0,2}(头|脖子|肩膀|膝盖|关节).{0,2}(疼|痛)|(头|膝盖|关节).{0,3}(疼|痛)|多穿|加(件)?衣服"
+        r"|北极|南极|冬天|雪地|(直|对着我|对着头|对着人|猛)吹")
+HEAVY = (r"太|很|好(冷|热|闷|冰)|非常|特别|死了|要死|受不了|不行|要命|极|实在|冰箱|冰窖|北极|蒸笼|桑拿|火炉|发抖|打颤|哆嗦|僵|毛衣|羽绒|棉袄|外套|披上|裹|湿|冒汗|疼|痛")
 
 
 def keyword_read(text):
     area, left = find_area(text), re.sub(DECOYS, " ", text)
-    fault = bool(re.search(FAULT, left))
+    fault = bool(re.search(MACHINE, left) and re.search(FAULT, left))
+    quiet = {"area": area, "direction": NONE, "strength": None, "needs_engineer": fault}
     if re.search(FINE, left):
-        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": fault}
+        return quiet
     hot = cold = False
-    for patterns, side in ((TOO_WARM, "hot"), (TOO_COLD, "cold")):
-        for p in patterns:
-            left, n = re.subn(p, " ", left)
-            hot, cold = hot or (n > 0 and side == "hot"), cold or (n > 0 and side == "cold")
-    left = re.sub(r"(不|没|没有|没那么|不算|不怎么)(冷|热|凉|闷)", " ", left)
+    if not re.search(NOT_AIR, left):
+        for pattern in WANT_COOLER:
+            left, n = re.subn(pattern, " ", left)
+            hot = hot or n > 0
+        for pattern in WANT_WARMER:
+            left, n = re.subn(pattern, " ", left)
+            cold = cold or n > 0
+    left = re.sub(r"(不|没|没有|没那么|不算|不怎么|不是)(很|太|那么)?(冷|热|凉|闷)", " ", left)
+    left = left.replace("热水袋", "暖宝宝")
+    hot = hot or bool(re.search(HOT, left))
+    left = re.sub(r"脱(掉|了)?(外套|衣服)", " ", left)                # 想脱外套是热，不是冷
     cold = cold or bool(re.search(COLD, left))
-    hot = hot or bool(re.search(HOT, re.sub(r"暖宝宝|热水袋|热水|脱外套(?=.*冷)", " ", left)))
-    if "脱外套" in left:
-        cold = bool(re.search(COLD, left.replace("脱外套", " ")))
     if hot and cold:
-        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": True}
+        return {**quiet, "needs_engineer": True}
     if not hot and not cold:
-        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": fault}
-    return {"area": area, "direction": COOLER if hot else WARMER, "strength": STRONG if re.search(HEAVY, text) else MILD,
-            "needs_engineer": fault}
+        return quiet
+    return {**quiet, "direction": COOLER if hot else WARMER, "strength": STRONG if re.search(HEAVY, text) else MILD}
 
 
 # ---------- 本机小模型 ----------

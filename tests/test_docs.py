@@ -44,6 +44,16 @@ def test_method_scores_recompute(starts, name, kind, days):
     assert new["judge"]["速度规则换掉每个区一个数"] == old["judge"]["速度规则换掉每个区一个数"]
 
 
+@pytest.mark.skipif(not (RESULTS / "exam.json").exists(), reason="还没考")
+def test_exam_scores_recompute():
+    old = stored("exam.json")["target25"]
+    names = ["全楼一个数", "每个区一个数", "速度规则", "最近最长一次"]
+    new = compare(events.read([RESULTS / "events.csv", RESULTS / "exam_events.csv"]), "午休", LEARN_END, ADJUST, EXAM, names=names)
+    assert new["events"] == old["events"] and new["never_cooled"] == old["never_cooled"]
+    for n in names:
+        assert json.loads(json.dumps(new["methods"][n])) == old["methods"][n]
+
+
 def test_events_file_has_no_exam_restarts():
     text = (RESULTS / "events.csv").read_text(encoding="utf-8")
     assert not re.search(r"^午休,[^,]+,2019-(09|10|11|12)", text, re.M)

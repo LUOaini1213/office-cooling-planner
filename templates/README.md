@@ -102,7 +102,7 @@
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Linux 和 Mac 用 .venv/bin/python
-python scripts/run_all.py            # 下载约 733 MB，核对校验码，重算全部结果，4 核笔记本约 5 分钟（不算下载）
+python scripts/run_all.py            # 下载约 733 MB，核对校验码，重算全部结果，4 核笔记本约 4 分钟（不算下载）
 python scripts/make_plan.py 2019-08-30   # 打印某一天的单子
 python -m pytest                     # 测试，不需要下载数据
 python scripts/mutation_check.py     # 故意改坏代码，看测试会不会变红
