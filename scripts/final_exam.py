@@ -27,9 +27,9 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, encoding="utf-8")
 
 
-def may_run():
-    """不能考就返回原因。"""
-    if (RESULTS / "exam.json").exists():
+def may_run(ignore_result=False):
+    """不能考就返回原因。留言那一场也用它查冻结，它自己的成绩另外查。"""
+    if not ignore_result and (RESULTS / "exam.json").exists():
         return "已经考过一次了（results/exam.json 在），不许再考"
     if git("rev-parse", "-q", "--verify", f"refs/tags/{TAG}").returncode:
         return f"还没有打冻结标签 {TAG}"

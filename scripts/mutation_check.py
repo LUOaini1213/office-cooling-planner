@@ -4,6 +4,7 @@
     python scripts/mutation_check.py --check        # 只抽几处跑一遍，和存档对一下（CI 用）
 
 每一处先跑最该发现它的那个测试文件，没发现再跑全部。改坏的是复制出来的一份，不动原来的文件。
+开始之前先跑一遍没改坏的，全过才往下走，不然“变红”说明不了什么。
 """
 import json
 import re
@@ -79,7 +80,7 @@ MUTANTS = [
     ("cooling/trial.py", 'critical * math.sqrt(2 * pooled / per_group)', 'math.sqrt(2 * pooled / per_group)', "trial"),
     ("cooling/trial.py", 'second += math.log(1 - drop)', 'second -= 0', "trial"),
     ("cooling/plan.py", 'guess + margin + SPARE))', 'guess + margin))', "plan"),
-    ("scripts/final_exam.py", 'if (RESULTS / "exam.json").exists():', 'if False:', "plan"),
+    ("scripts/final_exam.py", 'if not ignore_result and (RESULTS / "exam.json").exists():', 'if False:', "plan"),
     ("scripts/final_exam.py", 'if git("diff", "--quiet", TAG, "--", "sql", "cooling", "scripts").returncode:', 'if False:', "plan"),
     ("cooling/render.py", '"没过线：没做到“"', '"过线“"', "docs"),
     ("cooling/render.py", 'return f"{100 * x:.{digits}f}%"', 'return f"{100 * x + 1:.{digits}f}%"', "docs"),
@@ -87,21 +88,33 @@ MUTANTS = [
 
 
 def run_tests(root, pattern):
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *pattern], cwd=root,
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return r.returncode == 1                                     # 1 是有测试没过；别的数是跑都没跑起来
+    """有测试没过返回 True。说明里写着测试有几项、改坏几处，跑到一半时对不上是正常的，那一条不算。"""
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "--deselect",
+                        "tests/test_docs.py::test_documents_are_up_to_date", *pattern], cwd=root, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    if r.returncode not in (0, 1):
+        raise SystemExit("测试没跑起来：\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    return r.returncode == 1
+
+
+def copy_repo(tmp):
+    copy = Path(tmp) / "repo"
+    shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "data", "__pycache__", ".pytest_cache", ".venv*"))
+    return copy
 
 
 def try_one(name, old, new, hint):
+    """返回哪一组测试发现的，没发现返回 None。"""
     with tempfile.TemporaryDirectory() as tmp:
-        copy = Path(tmp) / "repo"
-        shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "data", "__pycache__", ".pytest_cache", ".venv*"))
+        copy = copy_repo(tmp)
         path = copy / name
         text = path.read_text(encoding="utf-8")
         if old not in text:
             raise SystemExit(f"{name} 里找不到要改的这一句：{old}")
         path.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
-        return run_tests(copy, [f"tests/test_{hint}.py"]) or run_tests(copy, [])
+        if run_tests(copy, [f"tests/test_{hint}.py"]):
+            return hint
+        return "别的测试" if run_tests(copy, []) else None
 
 
 def count_tests():
@@ -119,13 +132,17 @@ def main():
         print("抽查", len(MUTANTS[::8]), "处，都被发现")
         return
     stop_at = time.time() + (float(sys.argv[1]) if len(sys.argv) > 1 else 1e9)
+    with tempfile.TemporaryDirectory() as tmp:
+        if run_tests(copy_repo(tmp), []):
+            sys.exit("没改坏的代码测试就没全过，先修好")
     done = {tuple(r["key"]): r for r in json.loads(OUT.read_text(encoding="utf-8"))["mutants"]} if OUT.exists() else {}
     for m in MUTANTS:
         if m[:3] not in done:
             if time.time() > stop_at:
                 break
-            done[m[:3]] = {"key": list(m[:3]), "caught": try_one(*m)}
-            print("发现" if done[m[:3]]["caught"] else "漏了！", m[0], m[1][:60], flush=True)
+            by = try_one(*m)
+            done[m[:3]] = {"key": list(m[:3]), "caught": by is not None, "by": by}
+            print("发现" if by else "漏了！", by, m[0], m[1][:60], flush=True)
         rows = [done[k[:3]] for k in MUTANTS if k[:3] in done]
         OUT.write_text(json.dumps({"tests": 0, "total": len(MUTANTS), "caught": sum(r["caught"] for r in rows), "mutants": rows},
                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

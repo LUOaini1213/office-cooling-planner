@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 
+from .comments import SCORE_HEAD, score_rows
 from .limits import COOLER, NONE, RAISE, WARMER, decide, next_setpoint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,7 +137,9 @@ def values():
         "mutants": (load("mutation_check.json") or {}).get("total", "?"), "caught": (load("mutation_check.json") or {}).get("caught", "?"),
     }
     v.update(exam_values(exam, v))
-    v.update(comment_values(load("comments_dev.json"), load("comments_exam.json")))
+    v.update(comment_values([(t, r) for t, r in (("**练手，我自己这边写的**（AI 助手写的留言，规则和提示词照着它们改过，所以偏高）", load("comments_dev.json")),
+                                                 ("**练手，另一个模型写的**（gemma3:4b 照卡片写，AI 助手逐条核对答案；规则和提示词也看过它们）", load("comments_dev2.json"))) if r],
+                            load("comments_exam.json")))
     return v
 
 
@@ -157,11 +160,26 @@ def exam_values(exam, v):
         "headline_en": f"On {r['events']:,} sealed lunch restarts (September to December 2019, run once), a simple speed rule needed {one(rule['mean_lead'])} minutes of lead time on average with {pct(rule['ready'])} of areas ready on time, against {one(area['mean_lead'])} minutes and {pct(area['ready'])} for a fixed lead per area."}
 
 
-def comment_values(dev, exam):
-    if not dev:
-        return {"comment_block": "这一部分还没有做。", "comment_choice": "还没有做"}
-    from .comments import summary_text
-    return summary_text(dev, exam)
+def comment_values(devs, exam):
+    """留言这一段。练手的成绩和考试的成绩分开写，过没过线各有各的写法。"""
+    head = ("留言先变成四样东西，每一样都从固定的单子里挑：哪个区，想暖一点还是凉一点（或者都不是），语气重不重，要不要交给工程师。"
+            "比两种读法：**关键词规则**，和本机小模型 qwen3.5:4b。模型不写度数，也不决定改不改；它的话还要过程序检查："
+            "说的区在留言里找不到就作废，前后对不上就不改温度、交给工程师。\n\n")
+    if not devs:
+        return {"comment_block": head + "还没有比出结果，先用关键词规则。"}
+    parts = [head]
+    for title, r in devs:
+        parts.append(f"{title}\n\n{table(SCORE_HEAD, score_rows(r))}\n\n")
+    if not exam:
+        parts.append("**考题还没考。** 另有 120 条由别的模型照卡片写的留言封着，写规则和提示词的时候没有看过。及格线事先定好：模型弄错或漏掉的方向不超过关键词规则的一半，"
+                     "而且不该动却动了的最多 2 条，才换成模型；不然就用关键词规则。在考出来以前，网页上用的是关键词规则。")
+        return {"comment_block": "".join(parts)}
+    v, model, rules = exam["verdict"], exam["scores"]["模型"], exam["scores"]["关键词规则"]
+    failed = [k for k, ok in v["checks"].items() if not ok]
+    parts.append(f"**考试**（{exam['n']} 条，由别的模型照事先定好的卡片写，写规则和提示词时没有看过，冻结以后只考了一次）\n\n"
+                 f"{table(SCORE_HEAD, score_rows(exam))}\n\n弄错或漏掉方向的，关键词规则 {rules['wrong_or_missed']} 条，模型 {model['wrong_or_missed']} 条。"
+                 + ("两条线都过了，换成模型。" if v["pass"] else "没过线：没做到“" + "”“".join(failed) + "”。所以用关键词规则。"))
+    return {"comment_block": "".join(parts)}
 
 
 def fill(text, v):

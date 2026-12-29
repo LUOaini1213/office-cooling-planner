@@ -1,0 +1,191 @@
+"""读一条留言：哪个区，想暖一点还是凉一点，语气重不重，要不要交给工程师。
+
+两种读法，输出一样：keyword_read 是关键词规则，model_read 是本机小模型。都不写度数，也不决定改不改，
+改不改由 limits.py 里写死的规则定。
+
+输出 {"area": "5楼2区" 或 None, "direction": "warmer" / "cooler" / "none",
+      "strength": "mild" / "strong" / None, "needs_engineer": True / False}
+direction 说的是希望温度往哪边走：嫌冷是 warmer，嫌热是 cooler。自相矛盾、和温度无关、已经合适，都是 none。
+needs_engineer：留言自相矛盾，或者说空调本身有毛病（漏水、响、有味）。
+"""
+import json
+import re
+import urllib.request
+
+from .limits import COOLER, NONE, WARMER
+
+FLOORS, ZONES = range(1, 8), range(1, 6)
+AREAS = [f"{f}楼{z}区" for f in FLOORS for z in ZONES]
+MILD, STRONG = "mild", "strong"
+DIGIT = {c: i + 1 for i, c in enumerate("一二三四五六七")} | {"两": 2, "二": 2} | {str(i): i for i in range(1, 8)}
+AREA = re.compile(r"([一二两三四五六七1-7])\s*(?:楼|层|[Ff])(?:的|，|,|\s|-)*(?:第)?\s*([一二两三四五1-5])\s*(?:号)?\s*(?:区|分区|[Zz])")
+
+
+def find_area(text):
+    m = AREA.search(text)
+    return f"{DIGIT[m[1]]}楼{DIGIT[m[2]]}区" if m else None
+
+
+# ---------- 关键词规则 ----------
+# 先把容易看错的词拿掉（“热搜”不是热，“冷饮机”不是冷），再看要求，再看感受
+DECOYS = r"热搜|热情|热闹|热线|热门|热心|热点|热爱|冷餐|冷饮|冷水|冷门|冷静|冷清|冷冻柜|冷藏|热水器|(没有?|缺)热水了?|冰箱(坏|不|里|满)|冰水|冰块"
+FINE = r"不冷也?不热|正合适|刚刚好|刚好|正好|很舒服|挺舒服|挺好的|温度合适"
+FAULT = r"漏水|滴水|异响|嗡嗡|噪音|噪声|很吵|吵得|咔咔|霉味|异味|怪味|臭味|冒烟|不出风|坏了|没反应|遥控"
+TOO_WARM = [r"不够(冷|凉)", r"(不|没|没有)(怎么)?(制冷|凉快)", r"(温度|空调|冷气)?.{0,6}(调|开|降|再)(得)?(低|凉)", r"(低|凉)(一)?(点|些|度|两度)(吧|吗|好)?$",
+            r"冷气.{0,4}(不足|不够)", r"(空调|冷气|风).{0,6}(开大|调大|开强)", r"温度.{0,4}(太|有点|偏|过|好|很)高", r"偏高"]
+TOO_COLD = [r"不(够)?暖和?", r"(温度|空调|冷气)?.{0,6}(调|开|升|再)(得)?(高|暖)", r"(高|暖)(一)?(点|些)(吧|吗|好)?$", r"(空调|冷气|风).{0,6}(关小|开小|调小|关掉|太足|太大|太猛)",
+            r"温度.{0,6}(太|有点|偏|过|好|很)?低", r"开(得)?太大"]
+HOT = r"热|闷|汗|蒸笼|桑拿|烤|扇风|扇子|风扇|中暑|晒|脱外套|粘身"
+COLD = r"冷(?!气)|凉(?!快)|冻|冰|发抖|哆嗦|外套|毛衣|毯|披肩|围巾|羽绒|僵|喷嚏|感冒|着凉|暖宝宝|热水袋|吹得?头(疼|痛)|多穿"
+HEAVY = r"太|很|好(冷|热|闷)|非常|特别|死了|受不了|不行|要命|极|实在|冰箱|蒸笼|桑拿|发抖|哆嗦|僵|毛衣|外套|湿|冒汗|疼|痛"
+
+
+def keyword_read(text):
+    area, left = find_area(text), re.sub(DECOYS, " ", text)
+    fault = bool(re.search(FAULT, left))
+    if re.search(FINE, left):
+        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": fault}
+    hot = cold = False
+    for patterns, side in ((TOO_WARM, "hot"), (TOO_COLD, "cold")):
+        for p in patterns:
+            left, n = re.subn(p, " ", left)
+            hot, cold = hot or (n > 0 and side == "hot"), cold or (n > 0 and side == "cold")
+    left = re.sub(r"(不|没|没有|没那么|不算|不怎么)(冷|热|凉|闷)", " ", left)
+    cold = cold or bool(re.search(COLD, left))
+    hot = hot or bool(re.search(HOT, re.sub(r"暖宝宝|热水袋|热水|脱外套(?=.*冷)", " ", left)))
+    if "脱外套" in left:
+        cold = bool(re.search(COLD, left.replace("脱外套", " ")))
+    if hot and cold:
+        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": True}
+    if not hot and not cold:
+        return {"area": area, "direction": NONE, "strength": None, "needs_engineer": fault}
+    return {"area": area, "direction": COOLER if hot else WARMER, "strength": STRONG if re.search(HEAVY, text) else MILD,
+            "needs_engineer": fault}
+
+
+# ---------- 本机小模型 ----------
+MODEL = "qwen3.5:4b"
+URL = "http://127.0.0.1:11434/api/chat"
+SCHEMA = {"type": "object", "required": ["area", "topic", "direction", "strength", "needs_engineer"], "properties": {
+    "area": {"type": "string", "enum": [*AREAS, "没说"]},
+    "topic": {"type": "string", "enum": ["嫌冷", "嫌热", "自相矛盾", "温度合适", "空调有毛病", "和温度无关"]},
+    "direction": {"type": "string", "enum": [WARMER, COOLER, NONE]},
+    "strength": {"type": "string", "enum": [MILD, STRONG, NONE]},
+    "needs_engineer": {"type": "boolean"}}}
+PROMPT = """你帮空调工程师读办公楼里的留言。只按下面的单子选，不要解释，不要写度数。
+
+area：留言里说的区，写成“3楼2区”这样。留言没有同时说清哪一楼和哪个区，就写“没说”，不要猜。
+topic：
+- 嫌冷：觉得冷，或者从话里看得出冷。比如加衣服、盖毯子、手僵、吹得头疼、想调高温度、想把空调关小。
+- 嫌热：觉得热，或者从话里看得出热。比如出汗、扇风、闷、想调低温度、想把空调开大、嫌不够凉。
+- 自相矛盾：同一条里又说冷又说热，或者有人要高有人要低。
+- 温度合适：说现在正好，不用动。
+- 空调有毛病：漏水、滴水、响、有怪味，没有说冷热。
+- 和温度无关：说的是别的事。“热搜”“热情”“热水”“冷饮”不是在说室温。
+direction：希望温度往哪边走。嫌冷选 warmer，嫌热选 cooler，其余四种都选 none。
+strength：direction 是 none 就选 none。语气重（太、很、受不了，或者已经穿外套、盖毯子、汗湿）选 strong，否则选 mild。
+needs_engineer：自相矛盾，或者空调有毛病，选 true；其余选 false。
+
+例子：
+“2楼3区开会冻得直哆嗦” → {"area":"2楼3区","topic":"嫌冷","direction":"warmer","strength":"strong","needs_engineer":false}
+“能凉快一点就好了” → {"area":"没说","topic":"嫌热","direction":"cooler","strength":"mild","needs_engineer":false}
+“1楼4区他喊热我嫌冷” → {"area":"1楼4区","topic":"自相矛盾","direction":"none","strength":"none","needs_engineer":true}
+“复印纸用完了” → {"area":"没说","topic":"和温度无关","direction":"none","strength":"none","needs_engineer":false}"""
+SAFE = {"area": None, "direction": NONE, "strength": None, "needs_engineer": True}
+
+
+def check(answer, text):
+    """程序检查模型说的话。前后对不上的，一律不改温度，交给工程师。返回 (结果, 有没有被改过)。"""
+    try:
+        area, topic, direction = answer["area"], answer["topic"], answer["direction"]
+        strength, engineer = answer["strength"], bool(answer["needs_engineer"])
+    except (KeyError, TypeError):
+        return dict(SAFE), True
+    if area not in AREAS:
+        area = None
+    elif area != find_area(text):
+        area = None                                              # 留言里没写，是模型猜的
+    want = {"嫌冷": WARMER, "嫌热": COOLER}.get(topic, NONE)
+    if direction not in (WARMER, COOLER, NONE) or direction != want:
+        return {**SAFE, "area": area}, True
+    if topic in ("自相矛盾", "空调有毛病"):
+        engineer = True
+    if direction == NONE:
+        strength = None
+    elif strength not in (MILD, STRONG):
+        strength = MILD
+    return {"area": area, "direction": direction, "strength": strength, "needs_engineer": engineer}, False
+
+
+def ask(text, timeout=300):
+    """问一次本机模型，返回原话。不联网。"""
+    body = {"model": MODEL, "stream": False, "think": False, "format": SCHEMA, "keep_alive": "5m",
+            "options": {"temperature": 0, "seed": 0, "num_predict": 120, "num_ctx": 2048},
+            "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": f"留言：“{text}”"}]}
+    req = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)["message"]["content"]
+
+
+def model_read(text, raw=None):
+    raw = ask(text) if raw is None else raw
+    try:
+        answer = json.loads(raw)
+    except json.JSONDecodeError:
+        return dict(SAFE)
+    return check(answer, text)[0]
+
+
+# ---------- 打分 ----------
+def tidy(gold):
+    """标准答案的写法可能不一样，先统一：区可以写 5-2、5F2区、floor 5 area 2；程度可以写 1、2、3 或中文。"""
+    area = gold.get("area")
+    if area not in (None, "", "null", "none", "没说"):
+        n = re.findall(r"[1-7]", "".join(str(DIGIT.get(c, c)) for c in str(area)))
+        area = f"{n[0]}楼{n[1]}区" if len(n) >= 2 else None
+    else:
+        area = None
+    direction = {"嫌冷": WARMER, "嫌热": COOLER, "暖": WARMER, "凉": COOLER, None: NONE, "": NONE, "null": NONE}.get(
+        gold.get("direction"), gold.get("direction"))
+    if direction not in (WARMER, COOLER, NONE):
+        raise ValueError(f"看不懂的方向：{gold.get('direction')}")
+    strength = {"slight": MILD, "weak": MILD, "light": MILD, "轻": MILD, "1": MILD, "medium": MILD, "moderate": MILD, "中": MILD, "2": MILD,
+                "heavy": STRONG, "severe": STRONG, "重": STRONG, "3": STRONG}.get(str(gold.get("strength")), gold.get("strength"))
+    return {"area": area, "direction": direction, "strength": strength if direction != NONE and strength in (MILD, STRONG) else None,
+            "needs_engineer": bool(gold.get("needs_engineer"))}
+
+
+def grade(golds, reads):
+    """golds、reads 一一对应。needless 是“本来不该动，却给了方向”。"""
+    golds = [tidy(g) for g in golds]
+    n = len(golds)
+    wrong = [i for i, (g, r) in enumerate(zip(golds, reads)) if g["direction"] != r["direction"]]
+    needless = [i for i in wrong if golds[i]["direction"] == NONE]
+    asked = [i for i in range(n) if golds[i]["direction"] != NONE]
+    both = [i for i in asked if i not in wrong and golds[i]["strength"]]
+    return {"n": n, "asked": len(asked), "not_asked": n - len(asked),
+            "wrong_direction": len(wrong), "wrong_or_missed": len([i for i in wrong if i in asked]), "needless": len(needless),
+            "opposite": sum(reads[i]["direction"] not in (NONE, golds[i]["direction"]) for i in asked),
+            "area_right": sum(g["area"] == r["area"] for g, r in zip(golds, reads)),
+            "strength_right": sum(golds[i]["strength"] == reads[i]["strength"] for i in both), "strength_of": len(both),
+            "engineer_right": sum(g["needs_engineer"] == r["needs_engineer"] for g, r in zip(golds, reads)), "wrong_ids": wrong}
+
+
+def comment_verdict(rules, model):
+    """事先定的线：模型弄错或漏掉的方向不超过规则的一半，而且不该动却动了的最多 2 条。"""
+    checks = {"弄错或漏掉的方向不超过关键词规则的一半": model["wrong_or_missed"] <= 0.5 * rules["wrong_or_missed"],
+              "不该动却动了的最多 2 条": model["needless"] <= 2}
+    return {"checks": checks, "pass": all(checks.values()), "chosen": "模型" if all(checks.values()) else "关键词规则"}
+
+
+# ---------- 写进说明 ----------
+def score_rows(result):
+    out = []
+    for name in ("关键词规则", "模型"):
+        s = result["scores"][name]
+        out.append([name, f"{s['wrong_or_missed']} / {s['asked']}", s["opposite"], f"{s['needless']} / {s['not_asked']}",
+                    f"{s['area_right']} / {s['n']}", f"{s['strength_right']} / {s['strength_of']}", f"{s['engineer_right']} / {s['n']}"])
+    return out
+
+
+SCORE_HEAD = ["谁读的", "弄错或漏掉方向", "其中读反了", "不该动却动了", "区读对", "程度读对", "要不要交给工程师读对"]
