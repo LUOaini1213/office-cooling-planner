@@ -1,0 +1,1020 @@
+{
+ "model": "qwen3.5:4b",
+ "n": 40,
+ "scores": {
+  "关键词规则": {
+   "n": 40,
+   "asked": 30,
+   "not_asked": 10,
+   "wrong_direction": 2,
+   "wrong_or_missed": 0,
+   "needless": 2,
+   "opposite": 0,
+   "area_right": 40,
+   "strength_right": 27,
+   "strength_of": 30,
+   "engineer_right": 38,
+   "wrong_ids": [
+    37,
+    39
+   ]
+  },
+  "模型": {
+   "n": 40,
+   "asked": 30,
+   "not_asked": 10,
+   "wrong_direction": 2,
+   "wrong_or_missed": 1,
+   "needless": 1,
+   "opposite": 1,
+   "area_right": 40,
+   "strength_right": 24,
+   "strength_of": 29,
+   "engineer_right": 39,
+   "wrong_ids": [
+    14,
+    37
+   ]
+  }
+ },
+ "by_kind": {
+  "直说": {
+   "关键词规则": {
+    "n": 16,
+    "asked": 16,
+    "not_asked": 0,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 16,
+    "strength_right": 16,
+    "strength_of": 16,
+    "engineer_right": 14,
+    "wrong_ids": []
+   },
+   "模型": {
+    "n": 16,
+    "asked": 16,
+    "not_asked": 0,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 16,
+    "strength_right": 13,
+    "strength_of": 16,
+    "engineer_right": 15,
+    "wrong_ids": []
+   }
+  },
+  "绕着说": {
+   "关键词规则": {
+    "n": 14,
+    "asked": 14,
+    "not_asked": 0,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 14,
+    "strength_right": 11,
+    "strength_of": 14,
+    "engineer_right": 14,
+    "wrong_ids": []
+   },
+   "模型": {
+    "n": 14,
+    "asked": 14,
+    "not_asked": 0,
+    "wrong_direction": 1,
+    "wrong_or_missed": 1,
+    "needless": 0,
+    "opposite": 1,
+    "area_right": 14,
+    "strength_right": 11,
+    "strength_of": 13,
+    "engineer_right": 14,
+    "wrong_ids": [
+     0
+    ]
+   }
+  },
+  "自相矛盾": {
+   "关键词规则": {
+    "n": 8,
+    "asked": 0,
+    "not_asked": 8,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 8,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 8,
+    "wrong_ids": []
+   },
+   "模型": {
+    "n": 8,
+    "asked": 0,
+    "not_asked": 8,
+    "wrong_direction": 0,
+    "wrong_or_missed": 0,
+    "needless": 0,
+    "opposite": 0,
+    "area_right": 8,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 8,
+    "wrong_ids": []
+   }
+  },
+  "和温度无关": {
+   "关键词规则": {
+    "n": 2,
+    "asked": 0,
+    "not_asked": 2,
+    "wrong_direction": 2,
+    "wrong_or_missed": 0,
+    "needless": 2,
+    "opposite": 0,
+    "area_right": 2,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 2,
+    "wrong_ids": [
+     0,
+     1
+    ]
+   },
+   "模型": {
+    "n": 2,
+    "asked": 0,
+    "not_asked": 2,
+    "wrong_direction": 1,
+    "wrong_or_missed": 0,
+    "needless": 1,
+    "opposite": 0,
+    "area_right": 2,
+    "strength_right": 0,
+    "strength_of": 0,
+    "engineer_right": 2,
+    "wrong_ids": [
+     0
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "checks": {
+   "弄错或漏掉的方向不超过关键词规则的一半": false,
+   "不该动却动了的最多 2 条": true
+  },
+  "pass": false,
+  "chosen": "关键词规则"
+ },
+ "rows": [
+  {
+   "id": "g001",
+   "text": "3楼2区：物业叔叔，这楼太冷了，能加点暖气吗？谢谢！",
+   "kind": "直说",
+   "area": "3楼2区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g002",
+   "text": "6楼5区留言： 你们物业，冷死人了！这楼到底没暖气啊！",
+   "kind": "直说",
+   "area": "6楼5区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g003",
+   "text": "7楼4区，这楼有点冷啊，物业叔叔，可以考虑加点暖气吗？ 谢谢！",
+   "kind": "直说",
+   "area": "7楼4区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g004",
+   "text": "物业你们到底有没有把暖气给修好了？这破地方冷得要命，跟个冰窖似的！",
+   "kind": "直说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g005",
+   "text": "3楼1区：楼里好冷啊，物业叔叔能不能考虑一下把暖气给调高点？谢谢！",
+   "kind": "直说",
+   "area": "3楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g006",
+   "text": "7楼1区：这破地方真冷啊！物业赶紧给暖和点！",
+   "kind": "直说",
+   "area": "7楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g007",
+   "text": "2楼4区：物业叔叔，这楼太冷了，能加点暖气吗？谢谢！",
+   "kind": "直说",
+   "area": "2楼4区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼4区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼4区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g008",
+   "text": "7楼1区：这热死了啊！物业赶紧来点风！",
+   "kind": "直说",
+   "area": "7楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g009",
+   "text": "物业叔叔好，2楼4区有点热啊，能帮忙看看吗？谢谢啦！",
+   "kind": "直说",
+   "area": "2楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g010",
+   "text": "6楼2区留言：这楼热死个人了！物业赶紧把空调给修好啊！",
+   "kind": "直说",
+   "area": "6楼2区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": true,
+   "rules": {
+    "area": "6楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g011",
+   "text": "4楼1区：四楼有点热啊，大家感觉都热吗？物业麻烦帮忙看看了！",
+   "kind": "直说",
+   "area": "4楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g012",
+   "text": "4楼5区：物业叔叔，这热死人了！赶紧给降降温吧！",
+   "kind": "直说",
+   "area": "4楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g013",
+   "text": "5楼4区：太热了！能不能把空调给调调？谢谢！",
+   "kind": "直说",
+   "area": "5楼4区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g014",
+   "text": "物业你们这儿咋这么热啊！夏天这么热，能再开点风吗？",
+   "kind": "直说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g016",
+   "text": "这鬼地方！感觉像在外面一样，请把暖气给个修理！",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g017",
+   "text": "3楼2区：最近有点不太舒服，这边感觉有点阴飕飕 的，麻烦留意一下通风问题。",
+   "kind": "绕着说",
+   "area": "3楼2区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼2区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g018",
+   "text": "6楼5区： 兄弟们，感觉有点“嗖嗖”的，窗户得好好看看，别让大家受着。",
+   "kind": "绕着说",
+   "area": "6楼5区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "warmer",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g020",
+   "text": "这破地方，吹得我直哆嗦！赶紧给咱暖和点儿啊。",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g021",
+   "text": "3楼1区：有点难受，感觉要瑟瑟发抖呢，能快点暖和点吗？",
+   "kind": "绕着说",
+   "area": "3楼1区",
+   "direction": "warmer",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g022",
+   "text": "7楼1区：这地方真让人难受，感觉像个冰窖！赶紧给看看，影响工作了。",
+   "kind": "绕着说",
+   "area": "7楼1区",
+   "direction": "warmer",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "warmer",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g024",
+   "text": "这感觉像在烤箱里！赶紧看看能不能改善一下通风，我快要崩溃了。",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g025",
+   "text": "3楼1区：感觉有点黏糊糊的，这边要开空调了，影响工作效率。",
+   "kind": "绕着说",
+   "area": "3楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g026",
+   "text": "7楼1区： 感觉像蒸桑拿一样，能不能稍微调整一下？ 身体都快要发软了！",
+   "kind": "绕着说",
+   "area": "7楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g028",
+   "text": "6楼2区：这鬼地方，热得像蒸锅似的，赶紧给通风点！",
+   "kind": "绕着说",
+   "area": "6楼2区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "6楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "6楼2区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g029",
+   "text": "4楼1区：感觉有点黏腻，白天昏沉沉的，希望可以改善一下通风。",
+   "kind": "绕着说",
+   "area": "4楼1区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g030",
+   "text": "4楼5区，这边感觉像蒸桑拿，物业叔叔快点来通风一下！",
+   "kind": "绕着说",
+   "area": "4楼5区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g031",
+   "text": "5楼4区：感觉有点黏糊糊的，能不能帮忙看看通风问题？",
+   "kind": "绕着说",
+   "area": "5楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g032",
+   "text": "感觉身上像蒸着桑拿，有点难受啊，能调整一下吗？",
+   "kind": "绕着说",
+   "area": null,
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": false,
+   "rules": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": null,
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g033",
+   "text": "4楼1区现在忽冷忽热，感觉有点怪怪的，麻烦帮忙看看？",
+   "kind": "自相矛盾",
+   "area": "4楼1区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "4楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "4楼1区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g034",
+   "text": "4楼5区空调真奇怪，一会儿热得要爆，一会儿冷得头皮发麻，物业叔叔快来帮帮忙！",
+   "kind": "自相矛盾",
+   "area": "4楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "4楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "4楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g035",
+   "text": "5楼4区空调忽冷忽热，大家都很不舒服啊！能帮忙看看吗？",
+   "kind": "自相矛盾",
+   "area": "5楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "5楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g036",
+   "text": "搞什么啊！一会儿冻死人，一会儿热死人，物业赶紧来查查情况！",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g037",
+   "text": "物业叔叔好，3楼2区有人反映忽冷忽热，能不能帮忙看看？有点纠结该调高还是调低啊。",
+   "kind": "自相矛盾",
+   "area": "3楼2区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "3楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "3楼2区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g038",
+   "text": "6楼5区有人说冷有人说热，这鬼天气到底调高还是调低啊！",
+   "kind": "自相矛盾",
+   "area": "6楼5区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "6楼5区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g039",
+   "text": "7楼4区忽冷忽热，感觉不太对劲，麻烦处理一下！",
+   "kind": "自相矛盾",
+   "area": "7楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g040",
+   "text": "物业叔叔好，这边有点冷又有点热，感觉怪怪的，看看怎么调才舒服！",
+   "kind": "自相矛盾",
+   "area": null,
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": true,
+   "rules": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   },
+   "model_said": {
+    "area": null,
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": true
+   }
+  },
+  {
+   "id": "g042",
+   "text": "7楼4区： 各位大佬，卫生间洗手液快没了，请补货！ 感觉今天有点热，希望能加点空调风。",
+   "kind": "直说",
+   "area": "7楼4区",
+   "direction": "cooler",
+   "strength": "mild",
+   "needs_engineer": false,
+   "rules": {
+    "area": "7楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g044",
+   "text": "3楼1区： 各位同事，最近天气真是热啊，大家注意多补充水分，工作顺利！",
+   "kind": "和温度无关",
+   "area": "3楼1区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "3楼1区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g045",
+   "text": "7楼1区： 这屋子热的掉渣啊！快修修空调吧，不然要热昏头了！",
+   "kind": "直说",
+   "area": "7楼1区",
+   "direction": "cooler",
+   "strength": "strong",
+   "needs_engineer": true,
+   "rules": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "7楼1区",
+    "direction": "cooler",
+    "strength": "strong",
+    "needs_engineer": false
+   }
+  },
+  {
+   "id": "g046",
+   "text": "2楼4区： 各位师傅，洗手间水温忽冷忽热，有点儿“热”烦啊，麻烦帮忙看看。",
+   "kind": "和温度无关",
+   "area": "2楼4区",
+   "direction": "none",
+   "strength": null,
+   "needs_engineer": false,
+   "rules": {
+    "area": "2楼4区",
+    "direction": "cooler",
+    "strength": "mild",
+    "needs_engineer": false
+   },
+   "model_said": {
+    "area": "2楼4区",
+    "direction": "none",
+    "strength": null,
+    "needs_engineer": false
+   }
+  }
+ ],
+ "seconds_middle": 5.6
+}

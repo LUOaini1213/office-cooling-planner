@@ -86,6 +86,7 @@ MUTANTS = [
     ("cooling/comments.py", 're.sub(DECOYS, " ", text)', 'text', "comments"),
     ("cooling/comments.py", 'needless = [i for i in wrong if golds[i]["direction"] == NONE]', 'needless = []', "comments"),
     ("cooling/comments.py", 'model["wrong_or_missed"] <= 0.5 * rules["wrong_or_missed"]', 'model["wrong_or_missed"] <= rules["wrong_or_missed"]', "comments"),
+    ("cooling/comments.py", 'fewer = model["wrong_or_missed"] < rules["wrong_or_missed"]', 'fewer = True', "comments"),
     ("cooling/comments.py", 'model["needless"] <= 2', 'model["needless"] <= 30', "comments"),
     ("cooling/trial.py", 'critical * math.sqrt(2 * pooled / per_group)', 'math.sqrt(2 * pooled / per_group)', "trial"),
     ("cooling/trial.py", 'second += math.log(1 - drop)', 'second -= 0', "trial"),

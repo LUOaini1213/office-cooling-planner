@@ -23,7 +23,8 @@ def test_find_area(text, area):
     ("我冷他热", "none", True), ("空调漏水了", "none", True), ("今天的热搜", "none", False), ("饮水机没热水了", "none", False),
     ("打印机卡纸", "none", False),
     ("想去楼下晒晒太阳", "warmer", False), ("太阳晒进来后背全湿", "cooler", False), ("想把外套脱掉", "cooler", False), ("温度别再往下调了", "warmer", False),
-    ("想脱外套", "cooler", False), ("音响声音开大一点", "none", False), ("冷饮机坏了", "none", False), ("忽冷忽热", "none", True), ("空调嗡嗡响，还特别冷", "warmer", True)])
+    ("想脱外套", "cooler", False), ("音响声音开大一点", "none", False), ("冷饮机坏了", "none", False), ("食堂的菜都凉了", "none", False), ("今天冷死了", "warmer", False),
+    ("最近天气真热，大家多喝水", "none", False), ("外面热死了，屋里倒是冻得慌", "warmer", False), ("忽冷忽热", "none", True), ("空调嗡嗡响，还特别冷", "warmer", True)])
 def test_keyword_rules(text, direction, engineer):
     got = keyword_read(text)
     assert (got["direction"], got["needs_engineer"]) == (direction, engineer)
@@ -92,7 +93,7 @@ def test_grade_counts_each_kind_of_mistake():
     assert g["wrong_ids"] == [1, 2, 3] and (g["strength_right"], g["strength_of"]) == (0, 1)
 
 
-@pytest.mark.parametrize("rules, model, needless, ok", [(10, 5, 2, True), (10, 6, 0, False), (10, 5, 3, False), (0, 0, 0, True), (3, 2, 0, False)])
+@pytest.mark.parametrize("rules, model, needless, ok", [(10, 5, 2, True), (10, 6, 0, False), (10, 5, 3, False), (0, 0, 0, False), (3, 2, 0, False)])
 def test_pass_mark(rules, model, needless, ok):
     got = comment_verdict({"wrong_or_missed": rules}, {"wrong_or_missed": model, "needless": needless})
     assert got["pass"] == ok and got["chosen"] == ("模型" if ok else "关键词规则")
