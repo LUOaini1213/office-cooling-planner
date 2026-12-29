@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办公楼空调每日建议</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#dcdcdc;--grid:#ececec;
+ --temp:#257de0;--power:#f47230;--cold:#1757ac;--coldbg:#cce3fd;--look:#5c5c5c;--ask:#a14a00;--ok:#006c10;--btn:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#a6a6a6;
+ --line:#3a3a3a;--grid:#2a2a2a;--temp:#338ced;--power:#e76624;--cold:#9dc8f7;--coldbg:#0e3d7e;--look:#a6a6a6;--ask:#f18a59;--ok:#0aac23;--btn:#242424}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 6px}
+p{margin:6px 0}.small{color:var(--ink2);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0}
+.bar label{font-size:14px;color:var(--ink2);display:block}
+select,input,button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--ink2)}
+button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--temp);outline-offset:2px}
+.floors{display:grid;grid-template-columns:52px repeat(4,1fr);gap:6px;margin:10px 0}
+.floors .f{display:flex;align-items:center;color:var(--ink2);font-size:14px}
+.cell{text-align:left;padding:8px 10px;border-radius:8px;min-height:74px;line-height:1.35;background:var(--card)}
+.cell b{display:block;font-size:15px}.cell span{font-size:13px;color:var(--ink2);display:block}
+.cell.raise{background:var(--coldbg);border-color:var(--coldbg)}.cell.raise span{color:var(--ink)}
+.cell[aria-pressed=true]{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.cell.raise[aria-pressed=true]{background:var(--coldbg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px;background:var(--card)}
+.key i.raise{background:var(--coldbg);border-color:var(--coldbg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:76px 118px 1fr 212px;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.row:first-child{border-top:0}.row .area{font-weight:600}.row .when{font-size:18px;font-weight:600;line-height:1.3}
+.row .when small{display:block;font-size:13px;font-weight:400;color:var(--ink2)}
+.why{font-size:14.5px}.why p{margin:0 0 4px}
+.tag{display:inline-block;font-size:13px;border:1px solid currentColor;border-radius:5px;padding:0 6px;margin-right:6px}
+.tag.raise{color:var(--cold)}.tag.look{color:var(--look)}.tag.ask{color:var(--ask)}.tag.ok{color:var(--ok)}
+.act{display:flex;flex-wrap:wrap;gap:6px}.act button{padding:4px 10px;font-size:14px}.act input{width:92px;padding:4px 8px;font-size:14px}
+.act .state{flex-basis:100%;font-size:13px;color:var(--ink2);min-height:18px}
+.set{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.set input{width:78px;padding:3px 7px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-weight:400;border-top:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--ink2);font-size:12px}
+.chart h3{font-size:15px;margin:10px 0 2px}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 3px 12px #0003;display:none;z-index:5}
+.say{display:flex;flex-direction:column;gap:6px;margin:10px 0}.say button{text-align:left}
+@media (max-width:720px){.row{grid-template-columns:70px 1fr}.row .why,.row .act{grid-column:1/-1}
+ .floors{grid-template-columns:34px repeat(4,1fr);gap:4px}.cell{padding:6px;min-height:84px}.cell b{font-size:14px}.cell span{font-size:12px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<h1>办公楼空调每日建议</h1>
+<p>给空调工程师看的单子：明天每个区几点开，哪里开得太冷，哪些机器夜里还在转。<b>每一行都要人确认，网页不会开关任何设备。</b></p>
+<p class="small">例子用的是曼谷一栋七层办公楼 2019 年 8 月的真实读数。温度计挂在天花板上，读数不等于座位上的温度。</p>
+
+<div class="bar">
+ <div><label for="day">哪一天</label><select id="day"></select></div>
+ <div><label>什么时候看的</label><button id="evening" aria-pressed="false">头天傍晚</button> <button id="morning" aria-pressed="true">早上 6 点半</button></div>
+ <div><label for="ready">几点前要凉到 25 度（假设，可以改）</label><input id="ready" type="time" value="08:30"></div>
+ <div><button id="export">导出确认过的单子</button></div>
+</div>
+<p id="summary"></p>
+
+<h2>各层各区</h2>
+<p class="key"><span><i class="raise"></i>建议调高：读数偏冷，大压缩机也几乎不停</span><span><i></i>先去看一眼，或者没法判</span></p>
+<div class="floors" id="floors"></div>
+<div class="panel chart" id="detail"></div>
+
+<h2>这一天的单子</h2>
+<p class="small">提前几分钟，是从你填的钟点往前数。改过的、确认过的只记在这台电脑的浏览器里。</p>
+<div class="panel" id="list"></div>
+
+<h2>夜里还在转的机器</h2>
+<p class="small">晚上 10 点到早上 5 点，最近 28 晚里至少 3 晚各转了 1 小时以上。数据看不出为什么转，关之前先问。</p>
+<div class="panel scroll" id="night"></div>
+
+<h2 id="say-title">有人说冷、有人说热</h2>
+<div id="say"></div>
+
+<h2>四种办法比出来的</h2>
+<div class="panel scroll" id="methods"></div>
+
+<p class="small" id="source"></p>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+let day = D.days[D.days.length - 1], version = "morning", picked = null, said = [];
+let notes = {};
+try { notes = JSON.parse(localStorage.getItem("cooling-notes") || "{}"); } catch (e) { notes = {}; }
+
+// 造一个元素。文字一律当文字放进去，不当网页代码
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith("on") ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  for (const kid of kids) if (kid !== null && kid !== undefined) e.append(kid);
+  return e;
+}
+function svg(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const minutes = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const clock = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const dayName = d => { const [y, m, x] = d.split("-").map(Number); return `${m} 月 ${x} 日，周${"日一二三四五六"[new Date(y, m - 1, x).getDay()]}`; };
+const lead = a => a.plan ? a.plan[version].lead : null;
+const startAt = a => lead(a) === null ? null : clock(Math.max(0, minutes($("ready").value || "08:30") - lead(a)));
+const noteKey = a => day.day + a.area;
+const note = a => notes[noteKey(a)] || {};
+function keep(a, change) {
+  notes[noteKey(a)] = { ...note(a), ...change };
+  try { localStorage.setItem("cooling-notes", JSON.stringify(notes)); } catch (e) { /* 存不了就只在这一页里有效 */ }
+}
+// 这个区今天的留言和名单合起来听谁的。表是 Python 算好的，网页只查表
+function decision(a) {
+  const mine = said.map(i => D.comments.examples[i].read).filter(r => r.area === a.area);
+  const key = [a.advice === "建议调高" ? 1 : 0, +mine.some(r => r.direction === "warmer"), +mine.some(r => r.direction === "cooler"), +mine.some(r => r.needs_engineer)].join("");
+  return { ...D.decide[key], comments: mine.length };
+}
+
+function fillSummary() {
+  const timed = day.areas.filter(a => a.plan), leads = timed.map(lead).sort((x, y) => x - y);
+  const raise = day.areas.filter(a => decision(a).direction === "warmer").length;
+  $("summary").textContent = `${dayName(day.day)}：${timed.length} 个区有开机时间，提前 ${leads[0]} 到 ${leads[leads.length - 1]} 分钟，中间的那个是 ${leads[Math.floor(leads.length / 2)]} 分钟；${raise} 个区建议调高 1 度；${day.night.length} 台机器夜里在转。`;
+}
+
+function fillFloors() {
+  const box = $("floors"); box.replaceChildren();
+  for (let f = 7; f >= 1; f--) {
+    box.append(el("div", { class: "f" }, f + " 楼"));
+    for (const z of [1, 2, 4, 5]) {
+      const a = day.areas.find(x => x.area === `${f}楼${z}区`);
+      if (!a) { box.append(el("div")); continue; }
+      const c = el("button", { class: "cell" + (a.advice === "建议调高" ? " raise" : ""), "aria-pressed": String(picked === a.area), onclick: () => { picked = a.area; fillFloors(); fillDetail(); } },
+        el("b", {}, z + " 区"), el("span", {}, a.plan ? `提前 ${lead(a)} 分钟` : "照现在的时间"),
+        el("span", {}, a.reading === null ? "没有可信读数" : `平时读数 ${a.reading.toFixed(1)} 度`));
+      box.append(c);
+    }
+  }
+}
+
+function drawCurve(title, values, colour, unit, low, high, guide) {
+  const W = 720, H = 170, L = 40, R = 12, T = 10, B = 24;
+  const x = i => L + (W - L - R) * i / 143, y = v => T + (H - T - B) * (high - v) / (high - low);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", tabindex: "0", "aria-label": title });
+  const step = [1, 2, 5, 10, 20, 50].find(k => (high - low) / k <= 5) || 100;
+  for (let v = low; v <= high; v += step) {
+    s.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)" }), svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, v));
+  }
+  for (const h of [0, 6, 12, 18, 24]) s.append(svg("text", { x: Math.min(x(h * 6), W - R), y: H - 6, "text-anchor": h === 24 ? "end" : "middle" }, h + " 点"));
+  if (guide) s.append(svg("line", { x1: L, x2: W - R, y1: y(guide), y2: y(guide), stroke: "var(--ink2)", "stroke-dasharray": "4 4" }), svg("text", { x: W - R, y: y(guide) - 5, "text-anchor": "end" }, guide + " 度"));
+  let d = "", open = false;
+  values.forEach((v, i) => { if (v === null) { open = false; return; } d += (open ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); open = true; });
+  s.append(svg("path", { d, fill: "none", stroke: colour, "stroke-width": 2, "stroke-linejoin": "round" }));
+  const hair = svg("line", { y1: T, y2: H - B, stroke: "var(--ink2)", visibility: "hidden" }); s.append(hair);
+  return { node: s, title, values, unit, colour, hair, x, L, R, W };
+}
+function link(charts) {
+  const tip = $("tip");
+  const show = (i, px, py) => {
+    i = Math.max(0, Math.min(143, i));
+    for (const c of charts) { c.hair.setAttribute("x1", c.x(i)); c.hair.setAttribute("x2", c.x(i)); c.hair.setAttribute("visibility", "visible"); }
+    tip.replaceChildren(el("div", {}, clock(i * 10)), ...charts.map(c => el("div", {}, el("b", {}, c.values[i] === null ? "没有读数" : `${c.values[i]} ${c.unit}`), " " + c.title)));
+    tip.style.display = "block";
+    tip.style.left = Math.min(px + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.max(8, py - tip.offsetHeight - 10) + "px";
+  };
+  const hide = () => { tip.style.display = "none"; for (const c of charts) c.hair.setAttribute("visibility", "hidden"); };
+  for (const c of charts) {
+    let at = 48;
+    c.node.addEventListener("pointermove", e => { const r = c.node.getBoundingClientRect(); at = Math.round(((e.clientX - r.left) / r.width * c.W - c.L) / (c.W - c.L - c.R) * 143); show(at, e.clientX, e.clientY); });
+    c.node.addEventListener("pointerleave", hide); c.node.addEventListener("blur", hide);
+    c.node.addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); at = Math.max(0, Math.min(143, at + (e.key === "ArrowRight" ? 1 : -1))); const r = c.node.getBoundingClientRect(); show(at, r.left + r.width * c.x(at) / c.W, r.top + 30); });
+  }
+}
+function fillDetail() {
+  const box = $("detail"); box.replaceChildren();
+  const a = day.areas.find(x => x.area === picked);
+  if (!a) { box.append(el("p", {}, "点上面任意一个区，看它前一个工作日的读数和空调功率。")); return; }
+  const c = day.curves[a.area], badSensor = a.advice.startsWith("温度计不可信");
+  box.append(el("b", {}, `${a.area}，${dayName(day.before)}`));
+  box.append(el("p", {}, a.reading === null ? a.advice + "。" : `上班时间读数一般在 ${a.reading.toFixed(1)} 度；${a.days} 个工作日里，大压缩机几乎没停的占 ${Math.round(a.nonstop_share * 100)}%。`));
+  if (a.plan) box.append(el("p", {}, `${dayName(day.day)}那天实际 ${a.plan.started} 开的，` + (a.plan.needed === null ? "60 分钟没降到 25 度。" : `用了 ${a.plan.needed} 分钟降到 25 度。`) + `单子上写的是提前 ${lead(a)} 分钟。`));
+  const charts = [];
+  if (!badSensor && c.temp.some(v => v !== null)) {
+    const t = c.temp.filter(v => v !== null);
+    const u = drawCurve("天花板温度计的读数", c.temp, "var(--temp)", "度", Math.floor(Math.min(...t, 20) / 2) * 2, Math.ceil(Math.max(...t, 28) / 2) * 2, 25);
+    charts.push(u); box.append(el("h3", {}, "天花板温度计的读数（度）"), u.node);
+  } else box.append(el("p", { class: "small" }, badSensor ? "温度计不可信，不画。" : "这一天没有温度读数。"));
+  const p = drawCurve("空调功率", c.kw, "var(--power)", "千瓦", 0, Math.max(4, Math.ceil(Math.max(...c.kw.filter(v => v !== null), 1) / 10) * 10));
+  charts.push(p); box.append(el("h3", {}, "空调功率（千瓦）"), p.node);
+  link(charts);
+  const rows = [];
+  for (let i = 0; i < 144; i += 6) rows.push(el("tr", {}, el("td", {}, clock(i * 10)), el("td", { class: "n" }, badSensor || c.temp[i] === null ? "—" : c.temp[i].toFixed(1)), el("td", { class: "n" }, c.kw[i] === null ? "—" : c.kw[i].toFixed(1))));
+  box.append(el("details", {}, el("summary", {}, "看数字"), el("table", {}, el("tr", {}, el("th", {}, "几点"), el("th", { class: "n" }, "读数（度）"), el("th", { class: "n" }, "功率（千瓦）")), ...rows)));
+}
+
+function setLine(a, d) {
+  const n = note(a), out = el("span", {});
+  const show = v => { const r = D.setpoint[d.direction][String(Number(v))]; out.textContent = v === "" || v === undefined ? "" : r ? `明天设 ${r[0]} 度。${r[1]}。` : "填 16 到 30 之间的数，可以带 0.5"; };
+  const input = el("input", { type: "number", min: 16, max: 30, step: 0.5, value: n.now || "", "aria-label": a.area + "现在设几度", oninput: e => { keep(a, { now: e.target.value }); show(e.target.value); } });
+  show(n.now);
+  return el("div", { class: "set" }, `想${d.direction === "warmer" ? "暖" : "凉"}一点。现在设`, input, "度", out);
+}
+function fillList() {
+  const box = $("list"); box.replaceChildren();
+  for (const a of day.areas) {
+    const d = decision(a), n = note(a), why = el("div", { class: "why" });
+    if (a.plan) why.append(el("p", {}, a.plan[version].why)); else why.append(el("p", {}, a.no_plan + "。"));
+    const tag = d.to_engineer ? ["ask", "交给工程师"] : d.direction === "none" ? (a.advice === "先去看一眼" ? ["look", "先去看一眼"] : a.advice === "建议调高" || a.advice === "不动" ? ["look", a.advice] : ["look", "没法判"]) : ["raise", d.direction === "warmer" ? "建议调高 1 度" : "建议调低 1 度"];
+    const reason = d.why || (a.advice === "先去看一眼" ? "读数一样偏冷，不过压缩机会停，说明已经到了设定的温度。去看一眼设的是几度" : a.advice);
+    why.append(el("p", {}, el("span", { class: "tag " + tag[0] }, tag[1]), reason + "。"));
+    if (d.direction !== "none") why.append(setLine(a, d));
+    const state = el("div", { class: "state" }, n.state || "还没确认");
+    const time = el("input", { type: "time", value: n.time || startAt(a) || "07:47", "aria-label": a.area + "开机时间" });
+    const mark = text => { keep(a, { state: text, time: time.value }); state.textContent = text; };
+    const act = el("div", { class: "act" }, time, el("button", { onclick: () => mark(time.value === startAt(a) ? "已确认，按建议" : `已改成 ${time.value}`) }, "确认"), el("button", { onclick: () => mark("交给工程师现场看") }, "先不改"), state);
+    box.append(el("div", { class: "row" }, el("div", { class: "area" }, a.area), el("div", { class: "when" }, startAt(a) || "不变", el("small", {}, a.plan ? `提前 ${lead(a)} 分钟` : "照现在的时间")), why, act));
+  }
+}
+function fillNight() {
+  $("night").replaceChildren(el("table", {}, el("tr", {}, ...["区", "机器", "28 晚里几晚", "每晚几小时", "每晚几千瓦时", "怎么办"].map((t, i) => el("th", i > 1 && i < 5 ? { class: "n" } : {}, t))),
+    ...day.night.map(n => el("tr", {}, el("td", {}, n.area), el("td", {}, n.unit), el("td", { class: "n" }, n.nights_on), el("td", { class: "n" }, n.usual_hours), el("td", { class: "n" }, n.kwh_per_night), el("td", {}, n.advice)))));
+}
+function fillSay() {
+  const box = $("say"); box.replaceChildren();
+  if (!D.comments) { $("say-title").remove(); return; }
+  box.append(el("p", {}, D.comments.intro), el("p", { class: "small" }, "点一条，看它被读成什么、单子会不会变。再点一次撤掉。"));
+  const list = el("div", { class: "say" });
+  D.comments.examples.forEach((x, i) => {
+    const on = said.includes(i), r = x.read;
+    list.append(el("button", { "aria-pressed": String(on), onclick: () => { said = on ? said.filter(k => k !== i) : [...said, i]; refresh(); } }, "“" + x.text + "”"));
+    if (!on) return;
+    const a = day.areas.find(y => y.area === r.area), d = a ? decision(a) : null;
+    list.append(el("div", { class: "panel" }, el("p", {}, `读成：${r.area || "没说哪个区"}，${{ warmer: "想暖一点", cooler: "想凉一点", none: "不用改温度" }[r.direction]}${r.strength ? "，" + { mild: "语气一般", strong: "语气重" }[r.strength] : ""}${r.needs_engineer ? "，要交给工程师" : ""}。`),
+      el("p", {}, d ? `单子上${a.area}现在是：${d.to_engineer ? "交给工程师" : { warmer: "建议调高 1 度", cooler: "建议调低 1 度", none: "不改温度" }[d.direction]}${d.why ? "，因为" + d.why : ""}。` : "没说是哪个区，或者那个区没有空调，单子不变，要回头问一句。")));
+  });
+  box.append(list);
+}
+function fillMethods() {
+  $("methods").replaceChildren(...D.methods.map(t => el("div", {}, el("p", {}, el("b", {}, t.title)), el("table", {}, el("tr", {}, ...["办法", "平均提前几分钟", "准时", "最差的那个区"].map((h, i) => el("th", i ? { class: "n" } : {}, h))), ...t.rows.map(r => el("tr", {}, ...r.map((v, i) => el("td", i ? { class: "n" } : {}, v)))), ), el("p", { class: "small" }, t.note))));
+}
+function exportCsv() {
+  const rows = [["日期", "区", "开机时间", "提前几分钟", "温度", "原因", "现在设几度", "确认"]];
+  for (const a of day.areas) { const n = note(a), d = decision(a); rows.push([day.day, a.area, n.time || startAt(a) || "不变", a.plan ? lead(a) : "", d.to_engineer ? "交给工程师" : { warmer: "调高1度", cooler: "调低1度", none: a.advice === "先去看一眼" ? "先去看一眼" : "不改" }[d.direction], d.why, n.now || "", n.state || "还没确认"]); }
+  const text = "﻿" + rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+  const link = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/csv" })), download: `空调单子_${day.day}.csv` });
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+function refresh() { fillSummary(); fillFloors(); fillDetail(); fillList(); fillNight(); fillSay(); }
+
+for (const d of D.days) $("day").append(el("option", { value: d.day }, dayName(d.day)));
+$("day").value = day.day;
+$("day").addEventListener("change", e => { day = D.days.find(d => d.day === e.target.value); refresh(); });
+for (const v of ["evening", "morning"]) $(v).addEventListener("click", () => { version = v; for (const k of ["evening", "morning"]) $(k).setAttribute("aria-pressed", String(k === v)); refresh(); });
+$("ready").addEventListener("change", refresh);
+$("export").addEventListener("click", exportCsv);
+$("source").append("数据：CU-BEMS，Pipattanasomporn 等，", el("a", { href: "https://doi.org/10.6084/m9.figshare.11726517" }, "figshare"), "，许可 ", el("a", { href: "https://creativecommons.org/licenses/by/4.0/" }, "CC BY 4.0"), "，改动：按分钟读数重新汇总。例子里的余量只用 2019 年 5 到 6 月定，这几天对它是没见过的。作者 Wenjie Luo，", el("a", { href: "https://github.com/LUOaini1213/office-cooling-planner" }, "代码和说明"), "。");
+picked = "7楼4区";
+fillMethods(); refresh();
+</script>
+</body>
+</html>
