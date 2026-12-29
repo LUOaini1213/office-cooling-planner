@@ -154,8 +154,8 @@ def values():
         "mutants": (load("mutation_check.json") or {}).get("total", "?"), "caught": (load("mutation_check.json") or {}).get("caught", "?"),
     }
     v.update(exam_values(exam, v))
-    v.update(comment_values([(t, r) for t, r in (("**练手，我自己这边写的**（AI 助手写的留言，规则和提示词照着它们改过，所以偏高）", load("comments_dev.json")),
-                                                 ("**练手，另一个模型写的**（gemma3:4b 照卡片写，AI 助手逐条核对答案；规则和提示词也看过它们）", load("comments_dev2.json"))) if r],
+    v.update(comment_values([(t, r) for t, r in (("**练手一，AI 助手写的 64 条**（规则和提示词照着它们改过，所以偏高）", load("comments_dev.json")),
+                                                 ("**练手二，另一个模型 gemma3:4b 写的 40 条**（AI 助手逐条核对过答案；规则和提示词也看过它们，同样偏高）", load("comments_dev2.json"))) if r],
                             load("comments_exam.json")))
     return v
 
