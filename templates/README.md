@@ -13,7 +13,7 @@
 
 ![网页](docs/img/page.png)
 
-下载以后双击 `docs/index.html` 就能看，不用联网。
+**在线打开：<https://luoaini1213.github.io/office-cooling-planner/>**，手机上也能看。下载以后双击 `docs/index.html`，不用联网。
 
 ## 几点开
 
